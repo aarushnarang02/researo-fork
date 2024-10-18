@@ -138,7 +138,7 @@ export const Navbar: React.FC = () => {
                 <Link href={`/${user.role}-profile/${user.id}`}>
                   <Button
                     variant="ghost"
-                    className="w-full text-left text-gray-600 hover:text-blue-600 hover:bg-blue-50"
+                    className="w-full text-left text-gray-600 hover:text-blue-600 hover:bg-blue-50 "
                   >
                     <User className="mr-2" size={18} /> Profile
                   </Button>
@@ -147,7 +147,7 @@ export const Navbar: React.FC = () => {
                 <Link href="/login">
                   <Button
                     variant="default"
-                    className="w-full bg-[#472014] text-white"
+                    className="w-full bg-[#472014] text-white hover:bg-[#8a5444]"
                   >
                     LOGIN/SIGNUP
                   </Button>
@@ -169,7 +169,7 @@ const NavLink: React.FC<{
   <Link href={to}>
     <Button
       variant="ghost"
-      className={`${className} hover:text-blue-600 hover:bg-blue-50 font-semibold text-lg`}
+      className={`${className} hover:bg-blue-50 font-semibold text-lg hover:text-[#472014]`}
     >
       {children}
     </Button>
@@ -184,7 +184,7 @@ const MobileNavLink: React.FC<{
   <Link href={to}>
     <Button
       variant="ghost"
-      className={`w-full text-left ${className} hover:text-blue-600 hover:bg-blue-50`}
+      className={`w-full text-left ${className} hover:text-[#472014] hover:bg-blue-50`}
     >
       {children}
     </Button>
