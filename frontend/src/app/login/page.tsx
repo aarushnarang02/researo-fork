@@ -3,11 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { LoginForm } from "@/components/shared/LoginForm";
 import { Footer } from "@/components/shared/Footer";
 import { motion } from "framer-motion";
 import NavbarWithBg from "@/components/shared/NavbarWithbg";
 import { LOGIN } from "../../../public";
+import LoginForm from "@/components/shared/LoginForm";
 
 const LoginPage: React.FC = () => {
   const router = useRouter();
@@ -78,7 +78,7 @@ const LoginPage: React.FC = () => {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="flex justify-center items-center"
               >
-                <LoginForm />
+                <LoginForm/>
               </motion.div>
             </div>
           </div>
