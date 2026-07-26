@@ -38,14 +38,11 @@ export const searchProfessors = async (req: Request, res: Response) => {
   try {
     const { query, field } = SearchQuerySchema.parse(req.query);
 
-    let whereClause: any = {
-      isApproved: true, // Only return approved professors
-    };
+    let whereClause: any = {};
 
-    // If no query is provided, return all approved professors
+    // If no query is provided, return all professors
     if (!query) {
       const allProfessors = await prisma.professor.findMany({
-        where: { isApproved: true },
         select: {
           id: true,
           fullName: true,
@@ -68,7 +65,6 @@ export const searchProfessors = async (req: Request, res: Response) => {
     // If a specific field is provided, search only that field
     if (field) {
       whereClause = {
-        isApproved: true,
         [field]: {
           contains: query,
           mode: "insensitive",
@@ -77,7 +73,6 @@ export const searchProfessors = async (req: Request, res: Response) => {
     } else {
       // If no specific field is provided, search across all specified fields
       whereClause = {
-        isApproved: true,
         OR: [
           {
             fullName: {
@@ -159,8 +154,7 @@ export const getProfessorById = async (req: Request, res: Response) => {
             title: true,
             content: true,
             comments: true,
-            likes: true,
-            dislikes: true,
+            blogLikes: true,
             createdAt: true,
           },
         },

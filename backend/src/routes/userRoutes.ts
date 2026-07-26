@@ -2,8 +2,11 @@ import { authMiddleware } from "./../middleware/authMiddleware";
 // routes/userRoutes.ts
 import express from "express";
 import multer from "multer";
+import path from "path";
+import fs from "fs";
 import { CloudinaryStorage } from "multer-storage-cloudinary";
 import { v2 as cloudinary } from "cloudinary";
+import { isCloudinaryConfigured } from "../config/cloudinary";
 import {
   updateStudent,
   updateProfessor,
@@ -12,16 +15,28 @@ import {
   type AuthenticatedRequest,
 } from "../controllers/userController";
 
-// Configure Cloudinary storage
-const storage = new CloudinaryStorage({
-  cloudinary: cloudinary,
-  params: {
-    public_id: (req, file) => `profile_images/${file.originalname}`,
-    // folder: "profile_images",
-  },
-});
-
-const upload = multer({ storage: storage });
+let upload: multer.Multer;
+if (isCloudinaryConfigured) {
+  const storage = new CloudinaryStorage({
+    cloudinary: cloudinary,
+    params: {
+      public_id: (req, file) => `profile_images/${Date.now()}_${file.originalname}`,
+    },
+  });
+  upload = multer({ storage });
+} else {
+  const diskStorage = multer.diskStorage({
+    destination: (req, file, cb) => {
+      const dir = path.join(process.cwd(), "uploads", "profiles");
+      fs.mkdirSync(dir, { recursive: true });
+      cb(null, dir);
+    },
+    filename: (req, file, cb) => {
+      cb(null, `${Date.now()}_${file.originalname.replace(/[^a-zA-Z0-9._-]/g, "_")}`);
+    },
+  });
+  upload = multer({ storage: diskStorage });
+}
 
 const router = express.Router();
 
@@ -45,13 +60,13 @@ router.put(
   "/professors/:id",
   authMiddleware,
   upload.single("profileImage"),
-  async (req, res) => { 
-    try { 
-      await updateProfessor(req, res);  
-    } catch (error) {  
-      console.error("Error in updating professor:", error);  
-      res.status(500).json({ error: "Internal server error" });  
-    }  
+  async (req, res) => {
+    try {
+      await updateProfessor(req, res);
+    } catch (error) {
+      console.error("Error in updating professor:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
   }
 );
 

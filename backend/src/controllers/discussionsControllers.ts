@@ -20,7 +20,7 @@ export const createDiscussion = async (req: Request, res: Response) => {
         description,
         category,
         subcategory,
-        student: { connect: { id: studentId } },
+        studentId: studentId,
       },
     });
 
@@ -247,7 +247,8 @@ export const searchDiscussions = async (req: Request, res: Response) => {
       },
     });
   } catch (error) {
-    res.status(500).json({ error: "Failed to search discussions" });
+    console.error("Error in searchDiscussions:", error);
+    res.status(500).json({ error: "Failed to search discussions", details: error instanceof Error ? error.message : "Unknown error" });
   }
 };
 

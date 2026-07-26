@@ -297,6 +297,12 @@ enum ProposalCategory {
   RND_PROJECT
 }
 
+enum ApplicantType {
+  STUDENT
+  PROFESSOR
+  BUSINESS
+}
+
 model Project {
   id       String           @id @default(cuid())
   topic    String?
@@ -308,6 +314,11 @@ model Project {
   // Common fields
   timeline DateTime?
   tags     String[]
+
+  // Multi-type collaboration support
+  allowedApplicantTypes ApplicantType[] @default([STUDENT])
+  professorCategory     String?
+  professorSubcategory  String?
 
   // Fields for academic opportunities
   eligibility           String?
@@ -321,6 +332,9 @@ model Project {
   techDescription       String?
   requirements          String?
   proposalFor           String?
+
+  // Custom fields for flexible project requirements
+  customFields          Json?
 
   // Relations to users
   professor   Professor? @relation(fields: [professorId], references: [id], onDelete: SetNull)
@@ -336,6 +350,18 @@ model Project {
   businessApplications  BusinessApplication[]
 
   notifications Notification[]
+  chatRooms     ChatRoom[] // Add chat rooms relation
+
+  // Project management relations
+  members      ProjectMember[]
+  documents    ProjectDocument[]
+  milestones   ProjectMilestone[]
+  tasks        ProjectTask[]
+  meetings     ProjectMeeting[]
+  actionItems  ProjectActionItem[]
+  budgetItems  ProjectBudgetItem[]
+  publications ProjectPublication[]
+  deliverables ProjectDeliverable[]
 
   superAdmin   SuperAdmin? @relation(fields: [superAdminId], references: [id])
   superAdminId String?
@@ -399,6 +425,152 @@ model BusinessApplication {
   status      ApplicationStatus @default(PENDING)
 
   @@unique([projectId, businessId])
+}
+
+// ============ Project Management Models ============
+
+model ProjectMember {
+  id            String   @id @default(cuid())
+  projectId     String
+  project       Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId        String
+  userType      UserRole
+  role          String   @default("member") // leader, admin, member, researcher, developer, etc.
+  canViewBudget Boolean  @default(false)
+  joinedAt      DateTime @default(now())
+
+  @@unique([projectId, userId])
+}
+
+model ProjectDocument {
+  id             String   @id @default(cuid())
+  projectId      String
+  project        Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  fileName       String
+  fileUrl        String
+  fileType       String
+  fileSize       Int?
+  description    String?
+  uploadedById   String
+  uploadedByType UserRole
+  uploadedByName String
+  createdAt      DateTime @default(now())
+}
+
+model ProjectMilestone {
+  id          String    @id @default(cuid())
+  projectId   String
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  targetDate  DateTime?
+  completedAt DateTime?
+  status      String    @default("pending")
+  orderIndex  Int       @default(0)
+  progress    Int       @default(0)
+  tasks       ProjectTask[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model ProjectTask {
+  id             String            @id @default(cuid())
+  projectId      String
+  project        Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  milestoneId    String?
+  milestone      ProjectMilestone? @relation(fields: [milestoneId], references: [id], onDelete: SetNull)
+  title          String
+  description    String?
+  assignedToId   String?
+  assignedToType UserRole?
+  assignedToName String?
+  status         String            @default("todo")
+  priority       String            @default("medium")
+  dueDate        DateTime?
+  completedAt    DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+}
+
+model ProjectMeeting {
+  id            String              @id @default(cuid())
+  projectId     String
+  project       Project             @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title         String
+  description   String?
+  meetingDate   DateTime
+  meetingLink   String?
+  duration      Int?
+  createdById   String
+  createdByName String?
+  notes         String?
+  actionItems   ProjectActionItem[]
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+}
+
+model ProjectActionItem {
+  id             String          @id @default(cuid())
+  projectId      String
+  project        Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  meetingId      String?
+  meeting        ProjectMeeting? @relation(fields: [meetingId], references: [id], onDelete: SetNull)
+  title          String
+  assignedToId   String?
+  assignedToType UserRole?
+  assignedToName String?
+  dueDate        DateTime?
+  status         String          @default("pending")
+  completedAt    DateTime?
+  createdAt      DateTime        @default(now())
+}
+
+model ProjectBudgetItem {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  category    String
+  description String
+  amount      Float
+  type        String
+  date        DateTime?
+  addedById   String
+  addedByName String?
+  receipt     String?
+  createdAt   DateTime @default(now())
+}
+
+model ProjectPublication {
+  id          String    @id @default(cuid())
+  projectId   String
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  authors     String
+  venue       String?
+  doi         String?
+  url         String?
+  publishDate DateTime?
+  status      String    @default("draft")
+  abstract    String?
+  addedById   String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model ProjectDeliverable {
+  id             String    @id @default(cuid())
+  projectId      String
+  project        Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title          String
+  description    String?
+  dueDate        DateTime?
+  submittedAt    DateTime?
+  status         String    @default("pending")
+  assignedToId   String?
+  assignedToName String?
+  documentId     String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 }
 
 enum Status {
@@ -498,6 +670,8 @@ enum NotificationType {
   PROFESSOR_TAG
   DISCUSSION_TAG
   PROFESSOR_APPROVAL
+  CONNECTION_REQUEST
+  CONNECTION_ACCEPTED
 }
 
 model Notification {
@@ -576,25 +750,70 @@ model ChatRoom {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // Define user types and IDs
-  userOneId   String
-  userOneType UserRole
-  userTwoId   String
-  userTwoType UserRole
+  // For individual chats (existing)
+  userOneId   String?
+  userOneType UserRole?
+  userTwoId   String?
+  userTwoType UserRole?
 
-  messages Message[]
+  // New fields for different chat types
+  chatType    ChatType @default(INDIVIDUAL)
+  projectId   String?  // For project chats
+  groupId     String?  // For custom groups
+  name        String?  // For group/project chat names
+  description String?
+
+  messages     Message[]
+  project      Project?          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  group        ChatGroup?        @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  participants ChatParticipant[]
 
   @@unique([userOneId, userTwoId])
+}
+
+// New model for custom chat groups
+model ChatGroup {
+  id            String   @id @default(cuid())
+  name          String
+  description   String?
+  imageUrl      String?
+  createdById   String
+  createdByType UserRole
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  chatRooms    ChatRoom[]
+  participants ChatParticipant[]
+}
+
+// Participants in chats (for groups and projects)
+model ChatParticipant {
+  id       String   @id @default(cuid())
+  userId   String
+  userType UserRole
+  role     String   @default("member") // admin, member
+  joinedAt DateTime @default(now())
+
+  chatRoom   ChatRoom?  @relation(fields: [chatRoomId], references: [id], onDelete: Cascade)
+  chatRoomId String?
+
+  group   ChatGroup? @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  groupId String?
+
+  @@unique([userId, chatRoomId])
+  @@unique([userId, groupId])
 }
 
 // Individual messages in a chat
 model Message {
   id        String   @id @default(cuid())
-  content   String // Text content
-  mediaUrls String[] // Array of media URLs (images, documents)
-  mediaType String? // Type of media (image, document, etc.)
+  content   String   // Text content
+  fileUrl   String?  // Single file URL
+  fileType  String?  // Type of file (image, document, etc.)
+  mediaUrls String[] // Array of media URLs (for backward compatibility)
+  mediaType String?  // Type of media (image, document, etc.)
 
-  senderId   String // ID of the sender
+  senderId   String   // ID of the sender
   senderType UserRole // Type of the sender (STUDENT, PROFESSOR, BUSINESS)
 
   chatRoom   ChatRoom @relation(fields: [chatRoomId], references: [id], onDelete: Cascade)
@@ -603,6 +822,12 @@ model Message {
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+enum ChatType {
+  INDIVIDUAL
+  PROJECT
+  GROUP
 }
 
 enum UserRole {
@@ -627,4 +852,118 @@ model UserBlock {
   @@unique([blockerUserId, blockedUserId])
   @@index([blockerUserId])
   @@index([blockedUserId])
+}
+
+enum ConnectionStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  BLOCKED
+}
+
+model Connection {
+  id                  String           @id @default(cuid())
+  userId              String
+  connectedUserId     String
+  userType            UserType
+  connectedUserType   UserType
+  status              ConnectionStatus @default(PENDING)
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+
+  @@unique([userId, connectedUserId])
+  @@index([userId])
+  @@index([connectedUserId])
+  @@index([status])
+  @@index([userId, status])
+}
+
+// Social Posts for feed
+model Post {
+  id          String     @id @default(cuid())
+  title       String?    // Title for discussions
+  content     String     // Text content of the post
+  postType    PostType   @default(POST) // Type: POST or DISCUSSION
+  mediaUrls   String[]   // Array of image/video URLs
+  mediaType   PostMediaType? // Type of media
+  linkUrl     String?    // External link (YouTube, article, etc.)
+  linkPreview Json?      // Cached link preview data (title, description, thumbnail)
+
+  // Author can be any user type
+  authorType  UserType
+  studentId   String?
+  professorId String?
+  businessId  String?
+
+  // Engagement
+  likes       Int        @default(0)
+  comments    PostComment[]
+  postLikes   PostLike[]
+
+  isPublic    Boolean    @default(true)
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([studentId])
+  @@index([professorId])
+  @@index([businessId])
+  @@index([createdAt])
+  @@index([postType])
+}
+
+model PostComment {
+  id              String        @id @default(cuid())
+  content         String
+  post            Post          @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId          String
+  authorType      UserType
+  authorId        String
+
+  // For threaded replies
+  parentId        String?
+  parent          PostComment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies         PostComment[] @relation("CommentReplies")
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([postId])
+  @@index([parentId])
+}
+
+model PostLike {
+  id        String   @id @default(cuid())
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId    String
+  userId    String
+  userType  UserType
+
+  @@unique([postId, userId, userType])
+}
+
+enum PostMediaType {
+  IMAGE
+  VIDEO
+  YOUTUBE
+  LINK
+}
+
+enum PostType {
+  POST
+  DISCUSSION
+}
+
+// Saved items (posts and projects) for users
+model SavedPost {
+  id        String   @id @default(cuid())
+  itemId    String
+  itemType  String   @default("POST") // "POST" or "PROJECT"
+  userId    String
+  userType  UserType
+  createdAt DateTime @default(now())
+
+  @@unique([itemId, userId, userType])
+  @@index([userId, userType])
+  @@index([itemId])
 }

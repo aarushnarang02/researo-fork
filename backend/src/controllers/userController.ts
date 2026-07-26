@@ -26,6 +26,14 @@ const safeJSONParse = (value: any) => {
   }
 };
 
+// Resolves multer file to a URL — works for both CloudinaryStorage (path = https://...) and diskStorage
+const getFileUrl = (file: Express.Multer.File | undefined): string | undefined => {
+  if (!file) return undefined;
+  if (file.path?.startsWith("http")) return file.path;
+  const backendUrl = process.env.BACKEND_URL || "http://localhost:5000";
+  return `${backendUrl}/uploads/profiles/${file.filename}`;
+};
+
 // Helper function to clean up uploaded file
 const cleanupUploadedFile = (file?: Express.Multer.File | { path: string }) => {
   if (file?.path) {
@@ -60,16 +68,7 @@ export const updateStudent = async (
         .json({ error: "Not authorized to update this profile" });
     }
 
-    // Handle file upload
-    let imageUrl: string | undefined = undefined;
-    if (file) {
-      try {
-        const result = await cloudinary.uploader.upload(file.path);
-        imageUrl = result.secure_url;
-      } finally {
-        cleanupUploadedFile(file);
-      }
-    }
+    const imageUrl = getFileUrl(file);
 
     // Parse nested arrays
     const education = safeJSONParse(userData.education);
@@ -110,7 +109,7 @@ export const updateStudent = async (
         //     status: highlight.status,
         //   })),
         // },
-        skills: Array.isArray(userData.skills) ? userData.skills : JSON.parse(userData.skills)
+        skills: safeJSONParse(userData.skills)
       },
       include: {
         education: true,
@@ -143,16 +142,7 @@ export const updateProfessor = async (
         .json({ error: "Not authorized to update this profile" });
     }
 
-    // Handle file upload
-    let photoUrl: string | undefined = undefined;
-    if (file) {
-      try {
-        const result = await cloudinary.uploader.upload(file.path);
-        photoUrl = result.secure_url;
-      } finally {
-        cleanupUploadedFile(file);
-      }
-    }
+    const photoUrl = getFileUrl(file);
 
     // Parse nested arrays
     const positions = safeJSONParse(userData.positions);
@@ -278,16 +268,7 @@ export const updateBusiness = async (
         .json({ error: "Not authorized to update this profile" });
     }
 
-    // Handle file upload
-    let profileImageUrl: string | undefined = undefined;
-    if (file) {
-      try {
-        const result = await cloudinary.uploader.upload(file.path);
-        profileImageUrl = result.secure_url;
-      } finally {
-        cleanupUploadedFile(file);
-      }
-    }
+    const profileImageUrl = getFileUrl(file);
 
     const updatedBusiness = await prisma.business.update({
       where: { id },

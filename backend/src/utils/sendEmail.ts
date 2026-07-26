@@ -1,6 +1,5 @@
 import nodemailer from 'nodemailer';
-import dotenv from "dotenv";
-dotenv.config();
+import { config } from '../config/app.config.ts';
 
 interface EmailOptions {
   to: string;
@@ -13,58 +12,55 @@ const isValidEmail = (email: string): boolean => {
   return emailRegex.test(email);
 };
 
-// Create a transporter using Hostinger SMTP
 const transporter = nodemailer.createTransport({
-  host: 'smtp.hostinger.com',
-  port: 465,
-  secure: true, // use SSL
+  host: config.smtp.host,
+  port: config.smtp.port,
+  secure: config.smtp.secure,
   auth: {
-    user: process.env.EMAIL_USER || 'admin@probestem.com',
-    pass: process.env.EMAIL_PASSWORD || '',
+    user: config.smtp.user,
+    pass: config.smtp.password,
   },
   tls: {
-    rejectUnauthorized: false
-  }
+    rejectUnauthorized: false,
+  },
 });
 
 export const sendEmail = async (options: EmailOptions): Promise<void> => {
   const { to, subject, html } = options;
-  const from = "admin@probestem.com";
+  const from = config.smtp.fromAddress;
 
   if (!to || !subject) {
-    throw new Error(
-      "Missing required fields: to and subject are required."
-    );
+    throw new Error('Missing required fields: to and subject are required.');
   }
 
   if (!isValidEmail(to) || !isValidEmail(from)) {
-    throw new Error("Invalid email format.");
+    throw new Error('Invalid email format.');
   }
 
   const mailOptions = {
     from: {
-      name: 'Probestem',
-      address: from
+      name: config.smtp.fromName,
+      address: from,
     },
     to,
     subject,
     html,
     headers: {
-      'X-Mailer': 'Probestem',
+      'X-Mailer': config.app.name,
       'X-Priority': '1',
       'X-MSMail-Priority': 'High',
-      'Importance': 'high',
-      'List-Unsubscribe': '<mailto:unsubscribe@probestem.com>',
-    }
+      Importance: 'high',
+      'List-Unsubscribe': `<mailto:unsubscribe@${config.smtp.fromAddress.split('@')[1]}>`,
+    },
   };
 
   try {
     await transporter.sendMail(mailOptions);
-    console.log("Email sent successfully");
+    console.log('Email sent successfully');
   } catch (error) {
-    console.error("Email sending error:", error);
+    console.error('Email sending error:', error);
     throw new Error(
-      error instanceof Error ? error.message : "Unknown error occurred"
+      error instanceof Error ? error.message : 'Unknown error occurred'
     );
   }
 };

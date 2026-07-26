@@ -1,293 +1,310 @@
-import type{ Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import { PrismaClient } from '@prisma/client';
+import jwt from 'jsonwebtoken';
+import fs from 'fs';
+import path from 'path';
 import { sendEmail } from '../utils/sendEmail.ts';
 import generateCode from '../utils/otp.ts';
+import { config } from '../config/app.config.ts';
 import cron from 'node-cron';
 
 const prisma = new PrismaClient();
 
-// Send email with code
+// ---------------------------------------------------------------------------
+// Shared branding helpers
+// ---------------------------------------------------------------------------
+const FRONTEND_URL  = process.env.FRONTEND_URL || config.app.url;
+const BRAND_NAME    = config.app.name;
+const BRAND_RED     = '#DC2626';
+const BRAND_DARK    = '#991B1B';
+const SUPPORT_EMAIL = config.smtp.fromAddress;
+
+/** Inline base64 logo so it renders in all email clients (no external URL needed). */
+const LOGO_DATA_URI = (() => {
+  try {
+    const logoPath = path.resolve(__dirname, '../../../frontend2/public/logo.png');
+    const buffer = fs.readFileSync(logoPath);
+    return `data:image/png;base64,${buffer.toString('base64')}`;
+  } catch {
+    return ''; // falls back to alt text if file not found
+  }
+})();
+
+/** Wraps any email body section in the shared outer chrome (header + footer). */
+const baseTemplate = (bodyHtml: string): string => `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #F3F4F6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #111827; }
+    a { color: ${BRAND_RED}; }
+    @media only screen and (max-width: 600px) {
+      .wrapper { padding: 16px !important; }
+      .card    { padding: 28px 20px !important; }
+    }
+  </style>
+</head>
+<body>
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#F3F4F6; padding: 40px 16px;">
+    <tr>
+      <td align="center">
+        <table width="100%" style="max-width:580px;" cellpadding="0" cellspacing="0" role="presentation">
+
+          <!-- ── HEADER ───────────────────────────────────────────── -->
+          <tr>
+            <td align="center" style="padding-bottom:24px;">
+              <img src="${LOGO_DATA_URI}" alt="${BRAND_NAME}" height="44" style="display:block; height:44px; max-width:180px; object-fit:contain;" />
+            </td>
+          </tr>
+
+          <!-- ── CARD ─────────────────────────────────────────────── -->
+          <tr>
+            <td class="card" style="background:#ffffff; border-radius:16px; padding:40px 36px; box-shadow:0 4px 24px rgba(0,0,0,0.07);">
+              ${bodyHtml}
+            </td>
+          </tr>
+
+          <!-- ── FOOTER ────────────────────────────────────────────── -->
+          <tr>
+            <td style="padding:28px 0 0; text-align:center; color:#9CA3AF; font-size:12px; line-height:1.6;">
+              <p>© ${new Date().getFullYear()} ${BRAND_NAME}. All rights reserved.</p>
+              <p style="margin-top:6px;">
+                Questions? Email us at
+                <a href="mailto:${SUPPORT_EMAIL}" style="color:#9CA3AF;">${SUPPORT_EMAIL}</a>
+              </p>
+              <p style="margin-top:6px;">
+                <a href="${FRONTEND_URL}" style="color:#9CA3AF; text-decoration:none;">Visit ${BRAND_NAME}</a>
+                &nbsp;·&nbsp;
+                <a href="mailto:unsubscribe@researo.com?subject=Unsubscribe" style="color:#9CA3AF; text-decoration:none;">Unsubscribe</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+`;
+
+// ---------------------------------------------------------------------------
+// Send OTP verification email
+// ---------------------------------------------------------------------------
 export const sendVerificationEmail = async (req: Request, res: Response) => {
-try {
-  const { email } = req.body;
-  if (!email) {
-    return res.status(400).json({ error: 'Email is required' });
-  }
+  try {
+    const { email } = req.body;
+    if (!email) {
+      return res.status(400).json({ error: 'Email is required' });
+    }
 
-  // Check if email already exists in the database
-  const existingEntry = await prisma.emailVerification.findUnique({ where: { email } });
-  if (existingEntry) {
-    await prisma.emailVerification.delete({ where: { email } });
-  }
-
-  const code = generateCode();
-  console.log('Generated code:', code);
-  const html = `
-  <!DOCTYPE html>
-  <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ProbeSTEM File Retrieval</title>
-    <style>
-      body {
-        font-family: 'Arial', sans-serif;
-        line-height: 1.6;
-        color: #333;
-        max-width: 600px;
-        margin: 0 auto;
-        padding: 20px;
-        background-color: #f4f4f4;
-      }
-      .container {
-        background-color: white;
-        border-radius: 10px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        padding: 30px;
-        text-align: center;
-      }
-      .logo {
-        color: #2c3e50;
-        font-size: 24px;
-        font-weight: bold;
-        margin-bottom: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .logo img {
-        height: 40px;
-        margin-right: 10px;
-      }
-      .code-container {
-        background-color: #f0f4f8;
-        border: 2px solid #3498db;
-        border-radius: 8px;
-        padding: 20px;
-        margin: 20px 0;
-        font-size: 24px;
-        font-weight: bold;
-        letter-spacing: 2px;
-        color: #2c3e50;
-      }
-      .instructions {
-        color: #34495e;
-        font-size: 14px;
-        margin-top: 20px;
-      }
-      .footer {
-        margin-top: 20px;
-        font-size: 12px;
-        color: #7f8c8d;
-        text-align: center;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <div class="logo">
-        ProbeSTEM
-      </div>
-      
-      <p>Your otp is ready for retrieval.</p>
-      
-      <div class="code-container">
-        ${code}
-      </div>
-      
-      <div class="instructions">
-        <p>Enter this code on our platform.</p>
-        <p><strong>Note:</strong> This code will expire after one minute.</p>
-      </div>
-      
-      <div class="footer">
-        © ${new Date().getFullYear()} ProbeSTEM. All rights reserved.
-      </div>
-    </div>
-  </body>
-  </html>
-  `;
-  await sendEmail({
-    to: email,
-    subject: 'Your Verification Code',
-    html
-  });
-
-  // Create a new entry in the database with automatic deletion
-  await prisma.emailVerification.create({
-    data: {
-      email,
-      code,
-      expiresAt: new Date(Date.now() + 60000), // 30 seconds from now
-    },
-  });
-
-  res.status(200).json({ message: 'Verification email sent successfully' });
-} catch (error) {
-  console.error('Error sending verification email:', error);
-  res.status(500).json({ error: 'Internal Server Error' });
-}
-};
-
-// Validate the code
-export const validateCode = async (req: Request, res: Response) => {
-try {
-  const { email, code } = req.body;
-  if (!email || !code) {
-    return res.status(400).json({ error: 'Email and code are required' });
-  }
-
-  const entry = await prisma.emailVerification.findUnique({ 
-    where: { 
-      email,
-      expiresAt: { gt: new Date() } // Check if not expired
-    } 
-  });
-
-  if (entry && entry.code === code) {
-    await prisma.emailVerification.delete({ where: { email } });
-    return res.status(200).json({ message: 'Code verified successfully' });
-  } else {
-    if (entry) {
+    // Delete any existing entry for this email (allows resend)
+    const existingEntry = await prisma.emailVerification.findUnique({ where: { email } });
+    if (existingEntry) {
       await prisma.emailVerification.delete({ where: { email } });
     }
-    return res.status(400).json({ error: 'Invalid code or email' });
+
+    const code = generateCode();
+    const expiresAt = new Date(Date.now() + config.otp.expiryMs);
+    const expiryMinutes = Math.round(config.otp.expiryMs / 60000);
+
+    const html = baseTemplate(`
+      <!-- Icon -->
+      <div style="text-align:center; margin-bottom:28px;">
+        <div style="display:inline-flex; align-items:center; justify-content:center; width:60px; height:60px; background:#FEF2F2; border-radius:50%;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z" fill="${BRAND_RED}"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Heading -->
+      <h1 style="text-align:center; font-size:22px; font-weight:700; color:#111827; margin-bottom:8px;">
+        Verify your email address
+      </h1>
+      <p style="text-align:center; color:#6B7280; font-size:15px; line-height:1.6; margin-bottom:32px;">
+        Enter the code below in the ${BRAND_NAME} app to confirm your email address and complete your sign-up.
+      </p>
+
+      <!-- OTP Code -->
+      <div style="background:#FEF2F2; border:2px solid #FECACA; border-radius:12px; padding:28px 20px; text-align:center; margin-bottom:28px;">
+        <p style="font-size:12px; font-weight:600; letter-spacing:0.08em; color:#9CA3AF; text-transform:uppercase; margin-bottom:12px;">Your verification code</p>
+        <div style="font-size:42px; font-weight:800; letter-spacing:12px; color:${BRAND_RED}; font-variant-numeric:tabular-nums;">
+          ${code}
+        </div>
+        <p style="font-size:13px; color:#6B7280; margin-top:14px;">
+          Expires in <strong style="color:#374151;">${expiryMinutes} minutes</strong>
+        </p>
+      </div>
+
+      <!-- Divider -->
+      <hr style="border:none; border-top:1px solid #F3F4F6; margin:0 0 24px;" />
+
+      <!-- Security notice -->
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="flex-shrink:0; width:36px; height:36px; background:#F9FAFB; border-radius:8px; display:flex; align-items:center; justify-content:center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM12 11.99H19C18.47 16.11 15.72 19.78 12 20.93V12H5V6.3L12 3.19V11.99Z" fill="#6B7280"/>
+          </svg>
+        </div>
+        <p style="font-size:13px; color:#6B7280; line-height:1.6; margin:0;">
+          <strong style="color:#374151;">Didn't request this?</strong><br/>
+          You can safely ignore this email. Someone may have entered your email address by mistake. Your account is secure.
+        </p>
+      </div>
+    `);
+
+    await sendEmail({ to: email, subject: `Your ${config.app.name} verification code`, html });
+
+    await prisma.emailVerification.create({
+      data: { email, code, expiresAt },
+    });
+
+    res.status(200).json({ message: 'Verification email sent successfully' });
+  } catch (error) {
+    console.error('Error sending verification email:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
   }
-} catch (error) {
-  console.error('Error validating code:', error);
-  res.status(500).json({ error: 'Internal Server Error' });
-}
 };
 
-// Optional: Add a cleanup job to remove expired entries
+// ---------------------------------------------------------------------------
+// Validate OTP and return a short-lived "verified email" token
+// ---------------------------------------------------------------------------
+export const validateCode = async (req: Request, res: Response) => {
+  try {
+    const { email, code } = req.body;
+    if (!email || !code) {
+      return res.status(400).json({ error: 'Email and code are required' });
+    }
+
+    const entry = await prisma.emailVerification.findUnique({ where: { email } });
+
+    if (!entry) {
+      return res.status(400).json({ error: 'No verification code found. Please request a new one.' });
+    }
+
+    // Check expiry
+    if (new Date() > entry.expiresAt) {
+      await prisma.emailVerification.delete({ where: { email } });
+      return res.status(400).json({ error: 'Code has expired. Please request a new one.' });
+    }
+
+    // Wrong code — do NOT delete, allow the user to retry
+    if (entry.code !== code) {
+      return res.status(400).json({ error: 'Invalid code. Please try again.' });
+    }
+
+    // OTP is correct — delete it so it can't be reused
+    await prisma.emailVerification.delete({ where: { email } });
+
+    // Issue a short-lived token that proves this email was verified.
+    // The signup endpoint will require this token.
+    const verifiedToken = jwt.sign(
+      { email, verified: true },
+      config.jwt.verifiedEmailSecret,
+      { expiresIn: config.jwt.verifiedEmailExpiresIn } as any
+    );
+
+    return res.status(200).json({
+      message: 'Email verified successfully',
+      verifiedToken,
+    });
+  } catch (error) {
+    console.error('Error validating code:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
+// ---------------------------------------------------------------------------
+// Cleanup expired OTP entries (called by cron / manually)
+// ---------------------------------------------------------------------------
 export const cleanupExpiredVerifications = async () => {
   try {
     await prisma.emailVerification.deleteMany({
-      where: {
-        expiresAt: { lt: new Date() }
-      }
+      where: { expiresAt: { lt: new Date() } },
     });
   } catch (error) {
     console.error('Error cleaning up expired verifications:', error);
   }
 };
 
+// ---------------------------------------------------------------------------
+// Welcome email (called after successful signup)
+// ---------------------------------------------------------------------------
 export const sendWelcomeEmail = async (req: Request, res: Response) => {
   try {
     const { email } = req.body;
-    console.log(email);
     if (!email) {
       return res.status(400).json({ error: 'Email is required' });
     }
 
-    const html = `
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Welcome to Probe STEM</title>
-      <style>
-        body {
-          font-family: 'Arial', sans-serif;
-          line-height: 1.6;
-          color: #333;
-          max-width: 600px;
-          margin: 0 auto;
-          padding: 20px;
-          background-color: #f4f4f4;
-        }
-        .container {
-          background-color: white;
-          border-radius: 10px;
-          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-          padding: 30px;
-        }
-        .logo {
-          color: #2c3e50;
-          font-size: 24px;
-          font-weight: bold;
-          margin-bottom: 20px;
-          text-align: center;
-        }
-        .content {
-          color: #34495e;
-          font-size: 14px;
-        }
-        .highlight {
-          font-weight: bold;
-          color: #2c3e50;
-        }
-        .mission {
-          font-style: italic;
-          margin: 20px 0;
-          color: #34495e;
-        }
-        .next-steps {
-          background-color: #f8f9fa;
-          padding: 15px;
-          border-radius: 5px;
-          margin: 20px 0;
-        }
-        .footer {
-          margin-top: 20px;
-          font-size: 12px;
-          color: #7f8c8d;
-          text-align: center;
-          font-style: italic;
-        }
-      </style>
-    </head>
-    <body>
-      <div class="container">
-        <div class="logo">
-          Probe STEM
-        </div>
-        
-        <div class="content">
-          <p>Dear User,</p>
-          
-          <p>We're thrilled to welcome you to <span class="highlight">Probe STEM</span>, where innovation meets collaboration! By joining our platform, you're becoming a vital part of a global network dedicated to bridging the gap between academia and industry, driving the next wave of innovation in STEM.</p>
-          
-          <p>At Probe STEM, you'll find:</p>
-          <ul>
-            <li><strong>Collaborative Opportunities:</strong> Partner with students, educators, and industry experts from around the world.</li>
-            <li><strong>Inspiring Community:</strong> Connect with like-minded individuals passionate about transforming ideas into impactful solutions.</li>
-          </ul>
-          
-          <div class="mission">
-            <p>Our mission is simple but profound: <strong>Connecting global thinkers to inspire impactful collaborations.</strong> Together, we'll redefine the boundaries of what's possible in science and technology.</p>
-          </div>
-          
-          <div class="next-steps">
-            <p><strong>What's Next?</strong></p>
-            <ol>
-              <li>Log in to your account and explore the features.</li>
-              <li>Start connecting with peers and mentors.</li>
-              <li>Share your research ideas and collaborate on exciting projects.</li>
-            </ol>
-          </div>
-          
-          <p>If you have any questions or need assistance, feel free to reach out to us at <a href="mailto:probestem2024@gmail.com">probestem2024@gmail.com</a></p>
-          
-          <p>Let's make groundbreaking discoveries together!</p>
-          
-          <p>Warm regards,<br>
-          The Probe STEM Team</p>
-        </div>
-        
-        <div class="footer">
-          Empowering Innovators, bridging worlds.
-        </div>
+    const html = baseTemplate(`
+      <!-- Hero banner -->
+      <div style="background:linear-gradient(135deg, ${BRAND_RED} 0%, ${BRAND_DARK} 100%); border-radius:12px; padding:36px 28px; text-align:center; margin-bottom:32px;">
+        <div style="font-size:36px; margin-bottom:10px;">🎉</div>
+        <h1 style="color:#ffffff; font-size:24px; font-weight:800; margin-bottom:8px; line-height:1.3;">
+          Welcome to ${BRAND_NAME}!
+        </h1>
+        <p style="color:rgba(255,255,255,0.85); font-size:15px; line-height:1.6; margin:0;">
+          Your account is ready. Let's get you started.
+        </p>
       </div>
-    </body>
-    </html>
-    `;
+
+      <!-- Intro -->
+      <p style="font-size:15px; color:#374151; line-height:1.7; margin-bottom:28px;">
+        Hi there — welcome aboard! We're excited to have you join <strong>${BRAND_NAME}</strong>, the platform where students, professors, and industry partners come together to collaborate, innovate, and grow.
+      </p>
+
+      <!-- Feature highlights -->
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:28px;">
+        <tr>
+          <td style="padding:14px; background:#F9FAFB; border-radius:10px; margin-bottom:10px; border-left:4px solid ${BRAND_RED}; display:block; margin-bottom:10px;">
+            <p style="font-size:14px; font-weight:600; color:#111827; margin:0 0 4px;">🔗 Connect &amp; Network</p>
+            <p style="font-size:13px; color:#6B7280; margin:0; line-height:1.5;">Discover and connect with researchers, professors, and industry professionals worldwide.</p>
+          </td>
+        </tr>
+        <tr><td style="height:10px;"></td></tr>
+        <tr>
+          <td style="padding:14px; background:#F9FAFB; border-radius:10px; border-left:4px solid ${BRAND_RED}; display:block;">
+            <p style="font-size:14px; font-weight:600; color:#111827; margin:0 0 4px;">🚀 Join Projects</p>
+            <p style="font-size:13px; color:#6B7280; margin:0; line-height:1.5;">Browse open research and industry projects, apply to collaborate, and build your portfolio.</p>
+          </td>
+        </tr>
+        <tr><td style="height:10px;"></td></tr>
+        <tr>
+          <td style="padding:14px; background:#F9FAFB; border-radius:10px; border-left:4px solid ${BRAND_RED}; display:block;">
+            <p style="font-size:14px; font-weight:600; color:#111827; margin:0 0 4px;">💬 Discuss &amp; Share</p>
+            <p style="font-size:13px; color:#6B7280; margin:0; line-height:1.5;">Post ideas, join discussions, and share your work with a global research community.</p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- CTA button -->
+      <div style="text-align:center; margin-bottom:32px;">
+        <a href="${FRONTEND_URL}"
+           style="display:inline-block; background:${BRAND_RED}; color:#ffffff; text-decoration:none; font-size:15px; font-weight:700; padding:14px 36px; border-radius:10px; letter-spacing:0.02em;">
+          Go to your dashboard →
+        </a>
+      </div>
+
+      <!-- Divider -->
+      <hr style="border:none; border-top:1px solid #F3F4F6; margin:0 0 24px;" />
+
+      <p style="font-size:13px; color:#9CA3AF; line-height:1.6; text-align:center; margin:0;">
+        Need help? Reply to this email or reach us at
+        <a href="mailto:${SUPPORT_EMAIL}" style="color:${BRAND_RED};">${SUPPORT_EMAIL}</a>.<br/>
+        We typically respond within one business day.
+      </p>
+    `);
 
     await sendEmail({
       to: email,
-      subject: 'Welcome to Probe STEM – Empowering Global Innovators!',
-      html
+      subject: `Welcome to ${config.app.name} – Empowering Global Innovators!`,
+      html,
     });
 
     res.status(200).json({ message: 'Welcome email sent successfully' });
@@ -297,145 +314,99 @@ export const sendWelcomeEmail = async (req: Request, res: Response) => {
   }
 };
 
+// ---------------------------------------------------------------------------
+// Weekly reminder emails (cron-scheduled)
+// ---------------------------------------------------------------------------
+const generateReminderHTML = () => baseTemplate(`
+  <!-- Header line -->
+  <div style="width:48px; height:4px; background:${BRAND_RED}; border-radius:2px; margin-bottom:24px;"></div>
 
-const generateDailyEmailHTML = (userType: 'STUDENT' | 'PROFESSOR' | 'BUSINESS', userName: string = '') => {
-  return `
-  <!DOCTYPE html>
-  <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Notification Reminder from Probe STEM ⭐</title>
-    <style>
-      body {
-        font-family: 'Arial', sans-serif;
-        line-height: 1.6;
-        color: #ffffff;
-        background-color: #1a1f24;
-        max-width: 600px;
-        margin: 0 auto;
-        padding: 20px;
-      }
-      .container {
-        padding: 20px;
-      }
-      .content {
-        font-size: 14px;
-      }
-      .link {
-        color: #3498db;
-        text-decoration: none;
-      }
-      p {
-        margin: 10px 0;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <div class="content">
-        <p>Dear user,</p>
-        
-        <p>We noticed you might have missed some exciting updates and activities on Probe STEM! 🌐✨</p>
-        
-        <p>Don't miss out on connecting with global thinkers, exploring new opportunities, and making impactful collaborations. Log in now at <a href="https://probestem.com" class="link">probestem.com</a> to catch up on all the latest.</p>
-        
-        <p>Together, let's drive innovation forward! 🚀</p>
-        
-        <p>Warm regards,<br>
-        The Probe STEM Team</p>
-      </div>
-    </div>
-  </body>
-  </html>
-  `;
-};
+  <h2 style="font-size:20px; font-weight:700; color:#111827; margin-bottom:12px; line-height:1.3;">
+    You've got things waiting on ${BRAND_NAME} 👋
+  </h2>
+  <p style="font-size:15px; color:#374151; line-height:1.7; margin-bottom:28px;">
+    It's been a little while! Here's a quick look at what's happening on the platform — jump back in to stay connected with your network.
+  </p>
+
+  <!-- Activity cards -->
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:28px;">
+    <tr>
+      <td width="48%" style="padding:16px; background:#FEF2F2; border-radius:10px; vertical-align:top;">
+        <p style="font-size:22px; margin:0 0 6px;">📬</p>
+        <p style="font-size:13px; font-weight:700; color:#111827; margin:0 0 4px;">New messages</p>
+        <p style="font-size:12px; color:#6B7280; margin:0; line-height:1.5;">Check your inbox for replies and new conversations.</p>
+      </td>
+      <td width="4%"></td>
+      <td width="48%" style="padding:16px; background:#FEF2F2; border-radius:10px; vertical-align:top;">
+        <p style="font-size:22px; margin:0 0 6px;">🔔</p>
+        <p style="font-size:13px; font-weight:700; color:#111827; margin:0 0 4px;">Notifications</p>
+        <p style="font-size:12px; color:#6B7280; margin:0; line-height:1.5;">You may have pending connection requests or project updates.</p>
+      </td>
+    </tr>
+    <tr><td colspan="3" style="height:12px;"></td></tr>
+    <tr>
+      <td width="48%" style="padding:16px; background:#FEF2F2; border-radius:10px; vertical-align:top;">
+        <p style="font-size:22px; margin:0 0 6px;">💼</p>
+        <p style="font-size:13px; font-weight:700; color:#111827; margin:0 0 4px;">Open projects</p>
+        <p style="font-size:12px; color:#6B7280; margin:0; line-height:1.5;">New research and industry projects are looking for collaborators.</p>
+      </td>
+      <td width="4%"></td>
+      <td width="48%" style="padding:16px; background:#FEF2F2; border-radius:10px; vertical-align:top;">
+        <p style="font-size:22px; margin:0 0 6px;">🌐</p>
+        <p style="font-size:13px; font-weight:700; color:#111827; margin:0 0 4px;">Discussions</p>
+        <p style="font-size:12px; color:#6B7280; margin:0; line-height:1.5;">Join ongoing conversations and share your perspective.</p>
+      </td>
+    </tr>
+  </table>
+
+  <!-- CTA -->
+  <div style="text-align:center; margin-bottom:32px;">
+    <a href="${FRONTEND_URL}"
+       style="display:inline-block; background:${BRAND_RED}; color:#ffffff; text-decoration:none; font-size:15px; font-weight:700; padding:14px 36px; border-radius:10px;">
+      Catch up on ${BRAND_NAME} →
+    </a>
+  </div>
+
+  <hr style="border:none; border-top:1px solid #F3F4F6; margin:0 0 20px;" />
+  <p style="font-size:12px; color:#9CA3AF; text-align:center; line-height:1.6; margin:0;">
+    You're receiving this because you have an account on ${BRAND_NAME}.<br/>
+    To stop these emails, <a href="mailto:unsubscribe@researo.com?subject=Unsubscribe" style="color:#9CA3AF;">unsubscribe here</a>.
+  </p>
+`);
 
 export const sendDailyReminderEmails = async () => {
   try {
-    // Fetch all users from different tables
     const [students, professors, businesses] = await Promise.all([
-      prisma.student.findMany({
-        select: {
-          id: true,
-          email: true,
-          fullName: true
-        }
-      }),
-      prisma.professor.findMany({
-        where: {
-          isApproved: true // Only send to approved professors
-        },
-        select: {
-          id: true,
-          email: true,
-          fullName: true
-        }
-      }),
-      prisma.business.findMany({
-        select: {
-          id: true,
-          email: true,
-          companyName: true
-        }
-      })
+      prisma.student.findMany({ select: { id: true, email: true, fullName: true } }),
+      prisma.professor.findMany({ where: { isApproved: true }, select: { id: true, email: true, fullName: true } }),
+      prisma.business.findMany({ select: { id: true, email: true, companyName: true } }),
     ]);
 
-    // Send emails to students
-    const studentEmails = students.map(student =>
+    const allEmails = [
+      ...students.map(u => u.email),
+      ...professors.map(u => u.email),
+      ...businesses.map(u => u.email),
+    ].map(to =>
       sendEmail({
-        to: student.email,
-        subject: 'A Notification Reminder from Probe STEM 🌟',
-        html: generateDailyEmailHTML('STUDENT', student.fullName)
+        to,
+        subject: `A Notification Reminder from ${config.app.name}`,
+        html: generateReminderHTML(),
       })
     );
 
-    // Send emails to professors
-    const professorEmails = professors.map(professor =>
-      sendEmail({
-        to: professor.email,
-        subject: 'A Notification Reminder from Probe STEM 🌟',
-        html: generateDailyEmailHTML('PROFESSOR', professor.fullName)
-      })
-    );
+    await Promise.all(allEmails);
 
-    // Send emails to businesses
-    const businessEmails = businesses.map(business =>
-      sendEmail({
-        to: business.email,
-        subject: 'A Notification Reminder from Probe STEM 🌟',
-        html: generateDailyEmailHTML('BUSINESS', business.companyName)
-      })
-    );
-
-    // Send all emails concurrently
-    await Promise.all([
-      ...studentEmails,
-      ...professorEmails,
-      ...businessEmails
-    ]);
-
-    const totalEmails = students.length + professors.length + businesses.length;
-    console.log(`Successfully sent ${totalEmails} daily reminder emails`);
-    
-    return {
-      success: true,
-      emailsSent: {
-        total: totalEmails,
-        students: students.length,
-        professors: professors.length,
-        businesses: businesses.length
-      }
-    };
-
+    const total = students.length + professors.length + businesses.length;
+    console.log(`Sent ${total} reminder emails`);
+    return { success: true, emailsSent: { total, students: students.length, professors: professors.length, businesses: businesses.length } };
   } catch (error) {
-    console.error('Error sending daily reminder emails:', error);
+    console.error('Error sending reminder emails:', error);
     throw error;
   }
 };
 
 export const scheduleWeeklyEmails = () => {
-  // This will run every Monday at 18:00 (6:00 PM)
+  // Every Monday at 18:00
   cron.schedule('0 18 * * 1', async () => {
     try {
       await sendDailyReminderEmails();

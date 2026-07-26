@@ -7,7 +7,7 @@ import {
   voteDiscussion,
   searchDiscussions,
   getDiscussionById,
-} from "../controllers/discussionsControllers.ts";
+} from "../controllers/discussionsControllers";
 
 const router = express.Router();
 

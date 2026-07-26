@@ -3,6 +3,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { PrismaClient } from "@prisma/client";
 import cloudinary from "../config/cloudinary";
+import { config } from "../config/app.config.ts";
 import type {
   StudentData,
   ProfessorData,
@@ -20,16 +21,33 @@ interface FileRequest extends Request {
 }
 
 const generateToken = (id: string, role: UserRole) => {
-  return jwt.sign({ id, role }, process.env.JWT_SECRET as string, {
-    expiresIn: "1d",
-  });
+  return jwt.sign({ id, role }, config.jwt.secret, {
+    expiresIn: config.jwt.expiresIn,
+  } as any);
+};
+
+/**
+ * Validates a verifiedToken issued by emailController.validateCode.
+ * Returns the verified email on success, or null on failure.
+ */
+const getVerifiedEmail = (token: string): string | null => {
+  try {
+    const payload = jwt.verify(token, config.jwt.verifiedEmailSecret) as any;
+    if (payload?.verified === true && typeof payload?.email === "string") {
+      return payload.email as string;
+    }
+    return null;
+  } catch {
+    return null;
+  }
 };
 
 const checkEmailAcrossRoles = async (email: string) => {
+  const normalizedEmail = email.toLowerCase().trim();
   const [student, professor, business] = await Promise.all([
-    prisma.student.findUnique({ where: { email } }),
-    prisma.professor.findUnique({ where: { email } }),
-    prisma.business.findUnique({ where: { email } })
+    prisma.student.findUnique({ where: { email: normalizedEmail } }),
+    prisma.professor.findUnique({ where: { email: normalizedEmail } }),
+    prisma.business.findUnique({ where: { email: normalizedEmail } })
   ]);
 
   return {
@@ -48,6 +66,21 @@ export const studentSignup = async (req: Request, res: Response) => {
 
     if (!userData.email) {
       return res.status(400).json({ error: "Email is required" });
+    }
+
+    userData.email = userData.email.toLowerCase().trim();
+
+    if (userData.email.length > 254) {
+      return res.status(400).json({ error: "Email address is too long" });
+    }
+    if (userData.password && userData.password.length > 128) {
+      return res.status(400).json({ error: "Password is too long (max 128 characters)" });
+    }
+
+    // Require a valid "email verified" token before creating the account
+    const verifiedEmail = getVerifiedEmail(userData.verifiedToken || "");
+    if (!verifiedEmail || verifiedEmail !== userData.email) {
+      return res.status(400).json({ error: "Email not verified. Please complete OTP verification first." });
     }
 
     const existingUser = await prisma.student.findUnique({
@@ -134,6 +167,21 @@ export const professorSignup = async (req: FileRequest, res: Response) => {
     // Validate required fields
     if (!userData.email) {
       return res.status(400).json({ error: "Email is required" });
+    }
+
+    userData.email = userData.email.toLowerCase().trim();
+
+    if (userData.email.length > 254) {
+      return res.status(400).json({ error: "Email address is too long" });
+    }
+    if (userData.password && userData.password.length > 128) {
+      return res.status(400).json({ error: "Password is too long (max 128 characters)" });
+    }
+
+    // Require a valid "email verified" token before creating the account
+    const verifiedEmail = getVerifiedEmail(userData.verifiedToken || "");
+    if (!verifiedEmail || verifiedEmail !== userData.email) {
+      return res.status(400).json({ error: "Email not verified. Please complete OTP verification first." });
     }
 
     // Check for existing user
@@ -319,6 +367,21 @@ export const businessSignup = async (req: Request, res: Response) => {
       return res.status(400).json({ error: "Email is required" });
     }
 
+    userData.email = userData.email.toLowerCase().trim();
+
+    if (userData.email.length > 254) {
+      return res.status(400).json({ error: "Email address is too long" });
+    }
+    if (userData.password && userData.password.length > 128) {
+      return res.status(400).json({ error: "Password is too long (max 128 characters)" });
+    }
+
+    // Require a valid "email verified" token before creating the account
+    const verifiedEmail = getVerifiedEmail(userData.verifiedToken || "");
+    if (!verifiedEmail || verifiedEmail !== userData.email) {
+      return res.status(400).json({ error: "Email not verified. Please complete OTP verification first." });
+    }
+
     const existingUser = await prisma.business.findUnique({
       where: { email: userData.email },
     });
@@ -404,11 +467,8 @@ export const adminSignup = async (req: Request, res: Response) => {
 
 export const signin = async (req: Request, res: Response) => {
   try {
-    const {
-      email,
-      password,
-      role,
-    }: { email: string; password: string; role: UserRole } = req.body;
+    const { email: rawEmail, password, role }: { email: string; password: string; role: UserRole } = req.body;
+    const email = rawEmail?.toLowerCase().trim();
 
     let user;
     switch (role) {

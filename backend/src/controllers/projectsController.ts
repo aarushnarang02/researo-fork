@@ -7,12 +7,14 @@ import {
   ProposalCategory,
   Status,
   NotificationType,
+  ApplicantType,
 } from "@prisma/client";
 import { createNotification } from "./notificationController";
 import { v2 as cloudinary } from "cloudinary";
 import type { UploadApiResponse } from "cloudinary";
 import streamifier from "streamifier";
 import { addDays, isAfter, subDays } from 'date-fns'
+import { ensureProjectChatRoom, addProjectChatParticipant } from '../utils/projectChatHelper'
 
 // Configure Cloudinary
 cloudinary.config({
@@ -110,6 +112,8 @@ export const createProfessorProject = async (req: Request, res: Response) => {
       )
     );
 
+    try { await ensureProjectChatRoom(project.id, project.topic, professorId, 'professor'); } catch (e) { console.error('Error auto-creating project chat:', e); }
+
     res.status(201).json(project);
   } catch (error) {
     console.error("Error creating professor project:", error);
@@ -185,6 +189,7 @@ export const createStudentProject = async (req: Request, res: Response) => {
       );
     }
 
+    try { await ensureProjectChatRoom(project.id, project.topic, professorId, 'professor'); } catch (e) { console.error('Error auto-creating project chat:', e); }
 
     res.status(201).json(project);
   } catch (error) {
@@ -258,6 +263,8 @@ export const createIndustryProject = async (req: Request, res: Response) => {
       );
     }
 
+    try { await ensureProjectChatRoom(project.id, project.topic, professorId, 'professor'); } catch (e) { console.error('Error auto-creating project chat:', e); }
+
     res.status(201).json(project);
   } catch (error) {
     console.error("Error creating industry project:", error);
@@ -268,31 +275,68 @@ export const createIndustryProject = async (req: Request, res: Response) => {
 // Get projects by type
 export const getProjectsByType = async (req: Request, res: Response) => {
   try {
-      const { type, category } = req.query;
+      const { type, category, userRole } = req.query;
       const currentDate = new Date();
       const tenDaysAgo = subDays(currentDate, 30);
 
-      let whereClause: any = {
-          type: type as ProjectType,
-          category: category as ProposalCategory
-      };
+      let whereClause: any = {};
 
-      whereClause.deadline = {
-          gte: tenDaysAgo
-      };
+      // Add type filter if provided
+      if (type) {
+          whereClause.type = type as ProjectType;
+      }
+
+      // Add category filter if provided
+      if (category) {
+          whereClause.category = category as ProposalCategory;
+      }
+
+      // Show all projects in the feed regardless of user role.
+      // The allowedApplicantTypes restriction is enforced at the apply endpoint,
+      // not at the feed/listing level.
+
+      // Only apply deadline filter if we want to show active projects
+      // For now, let's comment this out to show all projects
+      // whereClause.deadline = {
+      //     gte: tenDaysAgo
+      // };
 
       const projects = await prisma.project.findMany({
           where: whereClause,
           include: {
               professor: {
                   select: {
+                      id: true,
                       fullName: true,
                       email: true,
                       phoneNumber: true,
                       university: true,
                       department: true,
+                      photoUrl: true,
                   },
               },
+              business: {
+                  select: {
+                      id: true,
+                      companyName: true,
+                      email: true,
+                      phoneNumber: true,
+                      industry: true,
+                      profileImageUrl: true,
+                  },
+              },
+              student: {
+                  select: {
+                      id: true,
+                      fullName: true,
+                      email: true,
+                      university: true,
+                      imageUrl: true,
+                  },
+              },
+              professorApplications: true,
+              studentApplications: true,
+              businessApplications: true,
           },
           orderBy: {
               createdAt: 'desc'
@@ -302,6 +346,75 @@ export const getProjectsByType = async (req: Request, res: Response) => {
   } catch (error) {
       console.error("Error fetching projects:", error);
       res.status(500).json({ error: "Failed to fetch projects" });
+  }
+};
+
+// Get project by ID
+export const getProjectById = async (req: Request, res: Response) => {
+  try {
+    const { projectId } = req.params;
+
+    const project = await prisma.project.findUnique({
+      where: { id: projectId },
+    });
+
+    if (!project) {
+      return res.status(404).json({ error: "Project not found" });
+    }
+
+    // Fetch related user data separately to avoid Prisma relation issues
+    let relatedUser = null;
+    if (project.professorId) {
+      relatedUser = await prisma.professor.findUnique({
+        where: { id: project.professorId },
+        select: {
+          id: true,
+          fullName: true,
+          email: true,
+          phoneNumber: true,
+          university: true,
+          department: true,
+        },
+      });
+    } else if (project.businessId) {
+      relatedUser = await prisma.business.findUnique({
+        where: { id: project.businessId },
+        select: {
+          id: true,
+          companyName: true,
+          email: true,
+          phoneNumber: true,
+          location: true,
+        },
+      });
+    } else if (project.studentId) {
+      relatedUser = await prisma.student.findUnique({
+        where: { id: project.studentId },
+        select: {
+          id: true,
+          fullName: true,
+          email: true,
+          phoneNumber: true,
+          course: true,
+          university: true,
+        },
+      });
+    }
+
+    // Fetch team members so frontend can show Manage button for enrolled students
+    const members = await prisma.projectMember.findMany({
+      where: { projectId },
+      select: { userId: true, userType: true, role: true },
+    });
+
+    res.status(200).json({
+      ...project,
+      user: relatedUser,
+      members,
+    });
+  } catch (error) {
+    console.error("Error fetching project:", error);
+    res.status(500).json({ error: "Failed to fetch project" });
   }
 };
 
@@ -316,6 +429,33 @@ export const getProjectsByType = async (req: Request, res: Response) => {
     // Base query object with common includes
     const baseQueryObject = {
       include: {
+        professor: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            phoneNumber: true,
+            university: true,
+            department: true,
+          },
+        },
+        business: {
+          select: {
+            id: true,
+            companyName: true,
+            email: true,
+            phoneNumber: true,
+            industry: true,
+          },
+        },
+        student: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            university: true,
+          },
+        },
         professorApplications: {
           select: {
             id: true,
@@ -443,6 +583,21 @@ export const getRecentProjects = async (req: Request, res: Response) => {
                       department: true,
                   },
               },
+              business: {
+                  select: {
+                      companyName: true,
+                      email: true,
+                      phoneNumber: true,
+                      industry: true,
+                  },
+              },
+              student: {
+                  select: {
+                      fullName: true,
+                      email: true,
+                      university: true,
+                  },
+              },
           },
           orderBy: {
               createdAt: 'desc' // Get the most recent projects first
@@ -465,6 +620,7 @@ export const applyForProject = async (req: Request, res: Response) => {
       applicantType,
       name,
       email,
+      phoneNumber,
       description,
       resume,
     } = req.body;
@@ -489,6 +645,7 @@ export const applyForProject = async (req: Request, res: Response) => {
             professorId: applicantId,
             name,
             email,
+            phoneNumber,
             description,
             resume,
           },
@@ -510,6 +667,7 @@ export const applyForProject = async (req: Request, res: Response) => {
             studentId: applicantId,
             name,
             email,
+            phoneNumber,
             description,
             resume,
           },
@@ -531,6 +689,7 @@ export const applyForProject = async (req: Request, res: Response) => {
             businessId: applicantId,
             name,
             email,
+            phoneNumber,
             description,
             resume,
           },
@@ -605,15 +764,12 @@ export const getProjectApplications = async (req: Request, res: Response) => {
     const applications = await prisma.$transaction([
       prisma.professorApplication.findMany({
         where: { projectId },
-        include: { project: true },
       }),
       prisma.studentApplication.findMany({
         where: { projectId },
-        include: { project: true },
       }),
       prisma.businessApplication.findMany({
         where: { projectId },
-        include: { project: true },
       }),
     ]);
 
@@ -696,6 +852,8 @@ export const createRDProject = async (req: Request, res: Response) => {
       );
     }
 
+    try { await ensureProjectChatRoom(project.id, project.topic, businessId, 'business'); } catch (e) { console.error('Error auto-creating project chat:', e); }
+
     res.status(201).json(project);
   } catch (error) {
     console.error("Error creating R&D project:", error);
@@ -767,6 +925,8 @@ export const createInternshipProject = async (req: Request, res: Response) => {
         "project"
       );
     }
+
+    try { await ensureProjectChatRoom(project.id, project.topic, businessId, 'business'); } catch (e) { console.error('Error auto-creating project chat:', e); }
 
     res.status(201).json(project);
   } catch (error) {
@@ -841,10 +1001,303 @@ export const createStudentProposal = async (req: Request, res: Response) => {
       );
     }
 
+    try { await ensureProjectChatRoom(project.id, project.topic, studentId, 'student'); } catch (e) { console.error('Error auto-creating project chat:', e); }
+
     res.status(201).json(project);
   } catch (error) {
     console.error("Error creating student proposal:", error);
     res.status(500).json({ error: "Failed to create student proposal" });
+  }
+};
+
+// Create multi-type collaboration project
+export const createMultiTypeProject = async (req: Request, res: Response) => {
+  try {
+    const {
+      creatorId,
+      creatorType, // 'professor' or 'business'
+      allowedApplicantTypes, // Array: ['STUDENT', 'PROFESSOR', 'BUSINESS']
+      topic,
+      techDescription,
+      tags,
+      duration,
+      deadline,
+      isFunded,
+      fundDetails,
+      // Student-specific fields
+      eligibility,
+      desirable,
+      // Professor-specific fields
+      professorCategory,
+      professorSubcategory,
+      // Industry-specific fields
+      requirements,
+      // Custom fields
+      customFields,
+    } = req.body;
+
+    // Validate required fields
+    if (!creatorId || !creatorType || !allowedApplicantTypes || !Array.isArray(allowedApplicantTypes)) {
+      return res.status(400).json({
+        error: "Missing required fields: creatorId, creatorType, and allowedApplicantTypes"
+      });
+    }
+
+    // Determine project type and category based on creator
+    let projectType: ProjectType;
+    let projectCategory: ProposalCategory;
+    let creatorField: any = {};
+
+    if (creatorType === 'professor') {
+      projectType = ProjectType.PROFESSOR_PROJECT;
+      // Use a generic category for multi-type projects
+      projectCategory = allowedApplicantTypes.includes('STUDENT')
+        ? ProposalCategory.STUDENT_OPPORTUNITY
+        : ProposalCategory.PROFESSOR_COLLABORATION;
+      creatorField = { professorId: creatorId };
+
+      // Verify professor exists
+      const professor = await prisma.professor.findUnique({
+        where: { id: creatorId },
+      });
+      if (!professor) {
+        return res.status(404).json({ error: "Professor not found" });
+      }
+    } else if (creatorType === 'business') {
+      projectType = ProjectType.BUSINESS_PROJECT;
+      projectCategory = allowedApplicantTypes.includes('STUDENT')
+        ? ProposalCategory.INTERNSHIP
+        : ProposalCategory.RND_PROJECT;
+      creatorField = { businessId: creatorId };
+
+      // Verify business exists
+      const business = await prisma.business.findUnique({
+        where: { id: creatorId },
+      });
+      if (!business) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+    } else {
+      return res.status(400).json({ error: "Invalid creator type" });
+    }
+
+    // Create the project with all collaboration types
+    const project = await prisma.project.create({
+      data: {
+        ...creatorField,
+        topic,
+        techDescription,
+        type: projectType,
+        category: projectCategory,
+        status: Status.OPEN,
+        tags: tags || [],
+        duration,
+        deadline: deadline ? new Date(deadline) : null,
+        isFunded: isFunded || false,
+        fundDetails,
+        // Multi-type fields
+        allowedApplicantTypes,
+        professorCategory,
+        professorSubcategory,
+        // Student fields
+        eligibility,
+        desirable,
+        // Industry fields
+        requirements,
+        // Custom fields
+        customFields,
+      },
+      include: {
+        professor: true,
+        business: true,
+      },
+    });
+
+    // Send notifications based on allowed applicant types
+    const notificationContent = `New collaboration opportunity: ${topic}`;
+
+    if (allowedApplicantTypes.includes('STUDENT')) {
+      // Notify all students
+      const students = await prisma.student.findMany();
+      await Promise.all(
+        students.map((student) =>
+          createNotification(
+            "PROJECT_APPLICATION",
+            notificationContent,
+            student.id,
+            "student",
+            "/projects",
+            project.id,
+            "project"
+          ).catch((error) => {
+            console.error(`Failed to notify student ${student.id}:`, error);
+          })
+        )
+      );
+    }
+
+    if (allowedApplicantTypes.includes('PROFESSOR')) {
+      // Notify professors (optionally filter by category/subcategory)
+      const professors = await prisma.professor.findMany({
+        where: {
+          isApproved: true,
+          id: { not: creatorType === 'professor' ? creatorId : undefined }
+        },
+      });
+      await Promise.all(
+        professors.map((professor) =>
+          createNotification(
+            "PROJECT_APPLICATION",
+            notificationContent,
+            professor.id,
+            "professor",
+            "/projects",
+            project.id,
+            "project"
+          ).catch((error) => {
+            console.error(`Failed to notify professor ${professor.id}:`, error);
+          })
+        )
+      );
+    }
+
+    if (allowedApplicantTypes.includes('BUSINESS')) {
+      // Notify businesses
+      const businesses = await prisma.business.findMany({
+        where: {
+          id: { not: creatorType === 'business' ? creatorId : undefined }
+        },
+      });
+      await Promise.all(
+        businesses.map((business) =>
+          createNotification(
+            "PROJECT_APPLICATION",
+            notificationContent,
+            business.id,
+            "business",
+            "/projects",
+            project.id,
+            "project"
+          ).catch((error) => {
+            console.error(`Failed to notify business ${business.id}:`, error);
+          })
+        )
+      );
+    }
+
+    try { await ensureProjectChatRoom(project.id, project.topic, creatorId, creatorType); } catch (e) { console.error('Error auto-creating project chat:', e); }
+
+    res.status(201).json(project);
+  } catch (error) {
+    console.error("Error creating multi-type project:", error);
+    res.status(500).json({ error: "Failed to create multi-type project" });
+  }
+};
+
+// Update project
+export const updateProject = async (req: Request, res: Response) => {
+  try {
+    const { projectId } = req.params;
+    const {
+      allowedApplicantTypes,
+      topic,
+      techDescription,
+      tags,
+      duration,
+      deadline,
+      isFunded,
+      fundDetails,
+      category,
+      eligibility,
+      desirable,
+      professorCategory,
+      professorSubcategory,
+      requirements,
+      customFields,
+    } = req.body;
+
+    // Verify project exists
+    const existingProject = await prisma.project.findUnique({
+      where: { id: projectId },
+      include: {
+        professor: true,
+        business: true,
+        student: true,
+      },
+    });
+
+    if (!existingProject) {
+      return res.status(404).json({ error: "Project not found" });
+    }
+
+    // Build update data object
+    const updateData: any = {
+      topic,
+      techDescription,
+      tags,
+      duration,
+      deadline: deadline ? new Date(deadline) : null,
+      isFunded,
+      fundDetails,
+      category,
+      allowedApplicantTypes,
+      eligibility,
+      desirable,
+      professorCategory,
+      professorSubcategory,
+      requirements,
+      customFields,
+    };
+
+    // Remove undefined fields
+    Object.keys(updateData).forEach(key => {
+      if (updateData[key] === undefined) {
+        delete updateData[key];
+      }
+    });
+
+    // Update project
+    const updatedProject = await prisma.project.update({
+      where: { id: projectId },
+      data: updateData,
+      include: {
+        professor: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            phoneNumber: true,
+            university: true,
+            department: true,
+            photoUrl: true,
+          },
+        },
+        business: {
+          select: {
+            id: true,
+            companyName: true,
+            email: true,
+            phoneNumber: true,
+            industry: true,
+            profileImageUrl: true,
+          },
+        },
+        student: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            university: true,
+            imageUrl: true,
+          },
+        },
+      },
+    });
+
+    res.json(updatedProject);
+  } catch (error) {
+    console.error("Error updating project:", error);
+    res.status(500).json({ error: "Failed to update project" });
   }
 };
 
@@ -944,6 +1397,39 @@ export const assignParticipant = async (req: Request, res: Response) => {
         selectedApplicationId: applicationId,
       },
     });
+
+    // Auto-create ProjectMember for the accepted applicant
+    if (applicantId) {
+      try {
+        await prisma.projectMember.upsert({
+          where: { projectId_userId: { projectId, userId: applicantId } },
+          create: { projectId, userId: applicantId, userType: applicantType, role: 'member' },
+          update: {},
+        });
+        // Also ensure the project leader is a member
+        const leaderId = project.professorId || project.businessId || project.studentId;
+        const leaderType = project.professorId ? 'professor' : project.businessId ? 'business' : 'student';
+        if (leaderId) {
+          await prisma.projectMember.upsert({
+            where: { projectId_userId: { projectId, userId: leaderId } },
+            create: { projectId, userId: leaderId, userType: leaderType as any, role: 'leader', canViewBudget: true },
+            update: {},
+          });
+        }
+        // Auto-add chat participants for the project chat room
+        try {
+          await ensureProjectChatRoom(projectId, project.topic, leaderId!, leaderType as any);
+          await addProjectChatParticipant(projectId, applicantId, applicantType);
+          if (leaderId) {
+            await addProjectChatParticipant(projectId, leaderId, leaderType as any, 'admin');
+          }
+        } catch (chatErr) {
+          console.error('Error auto-adding chat participant:', chatErr);
+        }
+      } catch (e) {
+        console.error('Error auto-creating project member:', e);
+      }
+    }
 
     // Create notification for the selected participant
     let notificationContent = `
@@ -1522,35 +2008,80 @@ export const getAppliedProjects = async (req: Request, res: Response) => {
     }
 
     let applications;
-    
+
     // Get applications based on user type
     switch (userType) {
       case 'student':
         applications = await prisma.studentApplication.findMany({
           where: { studentId: userId },
-          select: { projectId: true }
+          select: { projectId: true, status: true, id: true, createdAt: true }
         });
         break;
       case 'professor':
         applications = await prisma.professorApplication.findMany({
           where: { professorId: userId },
-          select: { projectId: true }
+          select: { projectId: true, status: true, id: true, createdAt: true }
         });
         break;
       case 'business':
         applications = await prisma.businessApplication.findMany({
           where: { businessId: userId },
-          select: { projectId: true }
+          select: { projectId: true, status: true, id: true, createdAt: true }
         });
         break;
       default:
         return res.status(400).json({ error: "Invalid user type" });
     }
 
-    // Extract project IDs from applications
+    // Extract project IDs and fetch full project data
     const projectIds = applications.map(app => app.projectId);
+    const applicationMap = new Map(
+      applications.map(app => [app.projectId, { status: app.status, applicationId: app.id, appliedAt: app.createdAt }])
+    );
 
-    res.status(200).json(projectIds);
+    const projects = await prisma.project.findMany({
+      where: { id: { in: projectIds } },
+      include: {
+        professor: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            university: true,
+            department: true,
+            photoUrl: true,
+          },
+        },
+        business: {
+          select: {
+            id: true,
+            companyName: true,
+            email: true,
+            industry: true,
+            profileImageUrl: true,
+          },
+        },
+        student: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            university: true,
+            imageUrl: true,
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    const projectsWithApplicationStatus = projects.map(project => ({
+      ...project,
+      applicationStatus: applicationMap.get(project.id)?.status,
+      applicationId: applicationMap.get(project.id)?.applicationId,
+      appliedAt: applicationMap.get(project.id)?.appliedAt,
+    }));
+
+    res.status(200).json(projectsWithApplicationStatus);
   } catch (error) {
     console.error("Error fetching applied projects:", error);
     res.status(500).json({ error: "Failed to fetch applied projects" });

@@ -17,6 +17,8 @@ export interface UserData {
   fullName: string;
   email: string;
   password: string;
+  /** Short-lived JWT issued after OTP verification. Required on all signup endpoints. */
+  verifiedToken: string;
 }
 
 export interface StudentData extends UserData {

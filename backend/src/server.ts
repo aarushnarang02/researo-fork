@@ -1,4 +1,5 @@
 import express from "express";
+import path from "path";
 import dotenv from "dotenv";
 import cors from "cors";
 import { Server } from 'socket.io';
@@ -32,6 +33,12 @@ import userRoutes from "./routes/userRoutes";
 import patentRoutes from "./routes/patentRoutes";
 import emailRoutes from "./routes/emailRoutes";
 import chatRoutes from "./routes/chatRoutes"
+import searchRoutes from "./routes/search";
+import suggestionsRoutes from "./routes/suggestions";
+import connectionsRoutes from "./routes/connections";
+import trendingRoutes from "./routes/trending";
+import postRoutes from "./routes/postRoutes";
+import analysisRoutes from "./routes/analysisRoutes";
 // import { scheduleProjectCleanup } from "./controllers/projectsController";
 
 dotenv.config();
@@ -72,34 +79,67 @@ io.use((socket, next) => {
 // Add a Map to track online users
 const onlineUsers = new Map();
 
+// Export onlineUsers so other modules can access it
+export { onlineUsers };
+
 io.on('connection', (socket) => {
   const userId = socket.data.userId;
+  const userType = socket.data.userType;
+  
+  // Store user connection
   connectedUsers.set(userId, socket.id);
+  onlineUsers.set(userId, { userType, socketId: socket.id, connectedAt: new Date() });
 
-  // console.log(`User connected: ${userId}, Socket ID: ${socket.id}`);
+  console.log(`User ${userId} (${userType}) connected. Total online: ${onlineUsers.size}`);
 
   // Join a room specific to the user
   socket.join(userId);
 
-  // Handle sending messages
-socket.on('sendMessage', async (messageData) => {
-  const { chatRoomId, senderId, receiverId } = messageData;
-  
-  // Append createdAt field with the current date and time
-  messageData.createdAt = new Date().toISOString(); // ISO string for a standard date-time format
-  
-  // Get receiver's socket ID
-  const receiverSocketId = connectedUsers.get(receiverId);
-  
-  if (receiverSocketId) {
-    // Emit to specific user
-    io.to(receiverSocketId).emit('receiveMessage', messageData);
-  }
-  
-  // Also emit to sender for consistency
-  socket.emit('receiveMessage', messageData);
-});
+  // Broadcast that this user is now online
+  socket.broadcast.emit('userStatusUpdate', { userId, isOnline: true, userType });
 
+  // Send current online users to the newly connected user
+  const currentOnlineUsers = {};
+  onlineUsers.forEach((userData, id) => {
+    if (id !== userId) { // Don't include self
+      currentOnlineUsers[id] = { isOnline: true, userType: userData.userType };
+    }
+  });
+  socket.emit('initialOnlineUsers', currentOnlineUsers);
+
+  // Handle sending messages
+  socket.on('sendMessage', async (messageData) => {
+    const { chatRoomId, senderId, receiverId, participantIds } = messageData;
+
+    // Append createdAt field with the current date and time
+    messageData.createdAt = new Date().toISOString();
+
+    if (participantIds && Array.isArray(participantIds)) {
+      // Group message: broadcast to all participants except sender
+      participantIds.forEach((participantId: string) => {
+        if (participantId !== senderId) {
+          const participantSocketId = connectedUsers.get(participantId);
+          if (participantSocketId) {
+            io.to(participantSocketId).emit('receiveMessage', messageData);
+          }
+        }
+      });
+    } else if (receiverId) {
+      // Individual message: send to specific receiver
+      const receiverSocketId = connectedUsers.get(receiverId);
+      if (receiverSocketId) {
+        io.to(receiverSocketId).emit('receiveMessage', messageData);
+      }
+    }
+  });
+
+  // Handle read receipts - notify sender that their messages were read
+  socket.on('messagesRead', ({ chatRoomId, readerId, senderId }) => {
+    const senderSocketId = connectedUsers.get(senderId);
+    if (senderSocketId) {
+      io.to(senderSocketId).emit('messagesRead', { chatRoomId, readerId });
+    }
+  });
 
   // Handle typing status with improved targeting
   socket.on('typing', ({ userId, chatRoomId, isTyping }) => {
@@ -110,36 +150,18 @@ socket.on('sendMessage', async (messageData) => {
     });
   });
 
-  // Handle user coming online
-  socket.on('userOnline', ({ userId }) => {
-    onlineUsers.set(userId, true);
-    // Broadcast to all connected clients that this user is online
-    io.emit('userStatusUpdate', { userId, isOnline: true });
-  });
-
-  // Handle user going offline
-  socket.on('userOffline', ({ userId }) => {
-    onlineUsers.delete(userId);
-    // Broadcast to all connected clients that this user is offline
-    io.emit('userStatusUpdate', { userId, isOnline: false });
-  });
-
+  // Handle disconnect
   socket.on('disconnect', () => {
     const userId = socket.data.userId;
+    console.log(`User ${userId} disconnected. Total online: ${onlineUsers.size - 1}`);
+    
+    // Remove from tracking
     connectedUsers.delete(userId);
     onlineUsers.delete(userId);
+    
     // Broadcast offline status when user disconnects
-    io.emit('userStatusUpdate', { userId, isOnline: false });
+    socket.broadcast.emit('userStatusUpdate', { userId, isOnline: false });
   });
-
-  // When a new user connects, send them the current online users
-  const onlineUsersArray = Array.from(onlineUsers.keys());
-  socket.emit('initialOnlineUsers', 
-    onlineUsersArray.reduce((acc, userId) => {
-      acc[userId] = true;
-      return acc;
-    }, {})
-  );
 });
 
 // Register Prisma Adapter
@@ -514,9 +536,9 @@ const setupAdminPanel = async () => {
           },
         },
       },
-      {
-        resource: { model: getModelByName("FAQ"), client: prisma },
-      },
+      // {
+      //   resource: { model: getModelByName("FAQ"), client: prisma },
+      // },
       {
         resource: { model: getModelByName("Patent"), client: prisma },
         options: {
@@ -729,6 +751,7 @@ const startApp = async () => {
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   app.use(express.static('src/public')); // Serve static files from the public directory
+  app.use('/uploads', express.static(path.join(process.cwd(), 'uploads'))); // Serve local uploads (fallback when Cloudinary not configured)
 
   // API Routes
   app.use("/api/auth", authRoutes);
@@ -748,6 +771,12 @@ const startApp = async () => {
   app.use("/api/patents", patentRoutes);
   app.use("/api/email", emailRoutes);
   app.use("/api/chat",chatRoutes);
+  app.use("/api/search", searchRoutes);
+  app.use("/api/suggestions", suggestionsRoutes);
+  app.use("/api/connections", connectionsRoutes);
+  app.use("/api/trending", trendingRoutes);
+  app.use("/api/posts", postRoutes);
+  app.use("/api/analysis", analysisRoutes);
 
   // Default route
   app.get("/", (req, res) => {
@@ -770,7 +799,7 @@ const startApp = async () => {
   });
 
   // Start server using httpServer instead of app.listen
-  httpServer.listen(PORT, () => {
+  httpServer.listen(PORT, "0.0.0.0", () => {
     console.log(`Server is running on port ${PORT}`);
     console.log(`Socket.IO server is running on port ${PORT}`);
     console.log(

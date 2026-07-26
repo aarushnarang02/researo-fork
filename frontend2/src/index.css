@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cal+Sans&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 180 37% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 180 37% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 180 37% 12%;
+    --primary: 37 91% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 37 40% 96%;
+    --secondary-foreground: 180 37% 18%;
+    --muted: 37 30% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 37 40% 96%;
+    --accent-foreground: 180 37% 18%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 37 20% 89%;
+    --input: 37 20% 89%;
+    --ring: 37 91% 55%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 180 40% 8%;
+    --foreground: 180 10% 95%;
+    --card: 180 35% 12%;
+    --card-foreground: 180 10% 95%;
+    --popover: 180 40% 8%;
+    --popover-foreground: 180 10% 95%;
+    --primary: 37 91% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 180 30% 17%;
+    --secondary-foreground: 180 10% 95%;
+    --muted: 180 30% 17%;
+    --muted-foreground: 180 15% 65%;
+    --accent: 180 30% 17%;
+    --accent-foreground: 180 10% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 180 30% 17%;
+    --input: 180 30% 17%;
+    --ring: 37 91% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Cal Sans font */
+.font-cal {
+  font-family: 'Cal Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: 0em;
+  font-weight: 600;
+}
+
+
+/* Upgrade all flat primary buttons to gradient */
+button.bg-amber-500,
+a.bg-amber-500,
+button.bg-orange-500,
+a.bg-orange-500 {
+  background: linear-gradient(135deg, #F5A623, #D4871A) !important;
+}
+button.bg-amber-500:hover,
+a.bg-amber-500:hover,
+button.bg-orange-500:hover,
+a.bg-orange-500:hover {
+  background: linear-gradient(135deg, #D4871A, #B36B0F) !important;
+}
+
+/* Cal.com card shadow — applies to any bg-white rounded card */
+.bg-white.rounded-2xl.shadow-none,
+.bg-white.rounded-3xl.shadow-none,
+.bg-white.rounded-xl.shadow-none,
+.bg-white.rounded-2xl.border-0,
+.bg-white.rounded-3xl.border-0 {
+  box-shadow: 0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05);
+}
+
+/* Custom Researo Styles */
+
+/* Brand colors for Researo */
+:root {
+  --researo-primary: #DC2626;
+  --researo-secondary: #1C3D3D;
+  --researo-accent: #b91c1c;
+  --researo-text: #1A2B2B;
+  --researo-bg: #ffffff;
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(245, 166, 35, 0); }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.6s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 4s ease-in-out infinite 1.5s;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 8s linear infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+}
+
+/* Stagger delay utilities */
+.stagger-1 { animation-delay: 0.1s; opacity: 0; }
+.stagger-2 { animation-delay: 0.2s; opacity: 0; }
+.stagger-3 { animation-delay: 0.3s; opacity: 0; }
+.stagger-4 { animation-delay: 0.4s; opacity: 0; }
+.stagger-5 { animation-delay: 0.5s; opacity: 0; }
+.stagger-6 { animation-delay: 0.6s; opacity: 0; }
+.stagger-1.animate-fade-in-up,
+.stagger-2.animate-fade-in-up,
+.stagger-3.animate-fade-in-up,
+.stagger-4.animate-fade-in-up,
+.stagger-5.animate-fade-in-up,
+.stagger-6.animate-fade-in-up {
+  animation-fill-mode: both;
+}
+
+/* Gradient backgrounds */
+.researo-gradient {
+  background: linear-gradient(135deg, var(--researo-primary) 0%, var(--researo-accent) 100%);
+}
+
+.researo-gradient-text {
+  background: linear-gradient(135deg, var(--researo-primary) 0%, var(--researo-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--researo-primary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--researo-accent);
+}
+
+/* Button hover effects */
+.researo-btn-primary {
+  @apply bg-red-600 hover:bg-red-700 text-white font-medium px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg;
+}
+
+.researo-btn-secondary {
+  @apply bg-gray-800 hover:bg-gray-700 text-white font-medium px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg;
+}
+
+.researo-btn-outline {
+  @apply border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white font-medium px-6 py-3 rounded-lg transition-all duration-300;
+}
+
+/* Card styles */
+.researo-card {
+  @apply bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100;
+}
+
+/* Typography */
+.researo-heading {
+  @apply text-slate-800 font-bold;
+}
+
+.researo-text {
+  @apply text-gray-700 leading-relaxed;
+}

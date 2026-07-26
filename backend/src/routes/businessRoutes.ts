@@ -3,7 +3,7 @@ import {
   getBusinessById,
   searchBusinesses,
   updateBusiness,
-} from "../controllers/businessControllers.ts";
+} from "../controllers/businessControllers";
 
 const router = express.Router();
 
