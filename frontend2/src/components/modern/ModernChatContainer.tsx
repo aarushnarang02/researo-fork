@@ -10,6 +10,8 @@ interface ModernChatContainerProps {
   isSidebarMinimized?: boolean;
   onSidebarMinimizedChange?: (minimized: boolean) => void;
   embedded?: boolean;
+  /** Lifts the unread total so the header can render the badge. */
+  onUnreadChange?: (count: number) => void;
 }
 
 const ModernChatContainer: React.FC<ModernChatContainerProps> = ({
@@ -17,6 +19,7 @@ const ModernChatContainer: React.FC<ModernChatContainerProps> = ({
   isSidebarMinimized: isSidebarMinimizedProp,
   onSidebarMinimizedChange,
   embedded = false,
+  onUnreadChange,
 }) => {
   const [openChats, setOpenChats] = useState<any[]>([]);
   const [minimizedChats, setMinimizedChats] = useState<any[]>([]);
@@ -27,6 +30,34 @@ const ModernChatContainer: React.FC<ModernChatContainerProps> = ({
   const [totalUnread, setTotalUnread] = useState(0);
 
   const isSidebarMinimized = isSidebarMinimizedProp ?? localSidebarMinimized;
+
+  // Keep the header's badge in sync with the unread total.
+  useEffect(() => {
+    onUnreadChange?.(totalUnread);
+  }, [totalUnread, onUnreadChange]);
+
+  // Seed from the server. The counter only ever incremented from live socket
+  // events, so anything that arrived while the tab was closed, reloading, or
+  // before the socket connected was invisible — the badge sat at zero.
+  useEffect(() => {
+    if (!currentUser?.id) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const token = localStorage.getItem('token');
+        const res = await fetch(`${API_URL}/chat/messages/unread/${currentUser.id}`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok || cancelled) return;
+        const { unreadCount } = await res.json();
+        setTotalUnread(unreadCount || 0);
+      } catch {
+        // Leave the badge at its current value if this fails.
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [currentUser?.id]);
+
   const setIsSidebarMinimized = (val: boolean) => {
     setLocalSidebarMinimized(val);
     onSidebarMinimizedChange?.(val);
@@ -76,16 +107,18 @@ const ModernChatContainer: React.FC<ModernChatContainerProps> = ({
     return () => window.removeEventListener('open-direct-chat', handleOpenDirectChat);
   }, [currentUser]);
 
-  // Track unread count for the collapsed pill
+  // Track unread count for the header badge. No longer gated on the panel
+  // being collapsed: with it open on one chat, a message for a different
+  // chat still needs to register.
   useEffect(() => {
     const handleNewMessage = (messageData: any) => {
-      if (isSidebarMinimized && messageData.senderId !== currentUser?.id) {
+      if (messageData.senderId !== currentUser?.id) {
         setTotalUnread(prev => prev + 1);
       }
     };
     socketService.on('newMessage', handleNewMessage);
     return () => socketService.off('newMessage', handleNewMessage);
-  }, [isSidebarMinimized, currentUser?.id]);
+  }, [currentUser?.id]);
 
   // Update online status in open chats when it changes
   useEffect(() => {
@@ -179,23 +212,24 @@ const ModernChatContainer: React.FC<ModernChatContainerProps> = ({
   const sidebarPanel = (
     <div
       className={embedded
-        ? 'w-[317px] flex-shrink-0 h-full rounded-3xl overflow-hidden flex flex-col shadow-2xl shadow-black/30'
-        : 'fixed top-0 right-0 w-[352px] h-screen shadow-2xl z-40 flex flex-col'
+        // Hidden below xl: as a third column it left no usable width for the
+        // feed. Messages stay reachable from the nav on smaller screens.
+        ? 'hidden xl:flex w-[317px] flex-shrink-0 h-full rounded-3xl overflow-hidden flex-col shadow-2xl shadow-black/30 bg-white'
+        : 'fixed top-0 right-0 w-full max-w-[352px] h-screen shadow-2xl z-40 flex flex-col bg-white'
       }
-      style={{ background: '#ffffff' }}
     >
       {/* Messages header */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-orange-100 flex-shrink-0" style={{ background: '#FFF3E8' }}>
-        <h2 className="font-cal tracking-tight text-[1.25rem]" style={{ color: '#1C3D3D' }}>Messages</h2>
+      <div className="flex items-center justify-between px-5 py-4 border-b border-mustard-100 flex-shrink-0 bg-mustard-50">
+        <h2 className="font-display tracking-tight text-2xl text-navy-800">Messages</h2>
         <button
           onClick={() => setIsSidebarMinimized(true)}
           className="p-2 rounded-lg transition-colors"
           style={{ color: '#1C3D3D99' }}
-          onMouseEnter={e => (e.currentTarget.style.color = '#1C3D3D')}
+          onMouseEnter={e => (e.currentTarget.style.color = '#0D2340')}
           onMouseLeave={e => (e.currentTarget.style.color = '#1C3D3D99')}
           title="Collapse Messages"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-[1.1rem] w-[1.1rem]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
         </button>
@@ -215,50 +249,13 @@ const ModernChatContainer: React.FC<ModernChatContainerProps> = ({
     </div>
   );
 
-  // Collapsed floating pill — shown for both embedded and fixed modes
-  const userAvatar = currentUser?.avatar || currentUser?.photoUrl || currentUser?.imageUrl || currentUser?.profileImageUrl || null;
-  const userInitial = (currentUser?.fullName || currentUser?.companyName || currentUser?.name || '?')[0]?.toUpperCase();
-
+  // Collapsed state renders no affordance of its own. The header's Messages
+  // icon is the single entry point now — a floating pill plus a header icon
+  // would be two controls for one feature.
   const collapsedButton = (
     <>
       {/* Zero-width placeholder keeps the flex row layout intact when embedded */}
       {embedded && <div className="flex-shrink-0 w-0" />}
-
-      {/* Floating pill */}
-      <div className="fixed bottom-6 right-12 z-50">
-        <button
-          onClick={() => setIsSidebarMinimized(false)}
-          className="flex items-center gap-3 pl-3 pr-5 py-2 rounded-2xl shadow-2xl transition-all hover:brightness-110 active:scale-[0.98]"
-          style={{ background: '#0D2020', color: 'white' }}
-          title="Open Messaging"
-        >
-          {/* Avatar with online dot */}
-          <div className="relative flex-shrink-0">
-            <div className="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #F5A623, #e8941a)' }}>
-              {userAvatar
-                ? <img src={userAvatar} alt="" className="w-full h-full object-cover" />
-                : <span className="font-bold text-[0.95rem] text-white">{userInitial}</span>
-              }
-            </div>
-            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-400 rounded-full border-2" style={{ borderColor: '#0D2020' }} />
-          </div>
-
-          {/* Label */}
-          <span className="font-semibold text-[0.95rem] text-white">Messaging</span>
-
-          {/* Unread badge */}
-          {totalUnread > 0 && (
-            <span className="bg-red-500 text-white text-[0.72rem] font-bold px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center leading-none">
-              {totalUnread > 9 ? '9+' : totalUnread}
-            </span>
-          )}
-
-          {/* Expand arrow */}
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-          </svg>
-        </button>
-      </div>
     </>
   );
 
@@ -305,7 +302,7 @@ const ModernChatContainer: React.FC<ModernChatContainerProps> = ({
                   </div>
                   <span className="truncate">{chatTitle}</span>
                   {chat.unreadCount > 0 && (
-                    <span className="bg-white text-amber-600 text-xs rounded-full px-1 min-w-[16px] text-center font-medium">
+                    <span className="bg-white text-amber-600 text-xs rounded-full px-1 min-w-4 text-center font-medium">
                       {chat.unreadCount}
                     </span>
                   )}

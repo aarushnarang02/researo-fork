@@ -60,19 +60,27 @@ const ModernChatSidebar: React.FC<ModernChatSidebarProps> = ({
     // Listen for new messages to update unread counts in real-time
     const handleNewMessage = (messageData: any) => {
       if (messageData.senderId === currentUser.id) return; // Skip own messages
-      if (openChatIds.includes(messageData.chatRoomId)) return; // Skip if chat window is open
 
       setChatData(prev => {
-        const updateUnread = (chats: any[]) =>
-          chats.map(chat =>
-            chat.id === messageData.chatRoomId
-              ? { ...chat, unreadCount: (chat.unreadCount || 0) + 1 }
-              : chat
-          );
+        // Move the conversation to the front and bump its unread count, so
+        // new activity surfaces immediately instead of waiting for a refetch.
+        // Hoisting runs even when the chat window is open — the ordering
+        // should still be right underneath it.
+        const hoist = (chats: any[]) => {
+          const i = chats.findIndex(c => c.id === messageData.chatRoomId);
+          if (i === -1) return chats;
+          const isOpen = openChatIds.includes(messageData.chatRoomId);
+          const updated = {
+            ...chats[i],
+            unreadCount: isOpen ? chats[i].unreadCount : (chats[i].unreadCount || 0) + 1,
+            updatedAt: messageData.createdAt || new Date().toISOString()
+          };
+          return [updated, ...chats.slice(0, i), ...chats.slice(i + 1)];
+        };
         return {
-          individual: updateUnread(prev.individual),
-          projects: updateUnread(prev.projects),
-          groups: updateUnread(prev.groups)
+          individual: hoist(prev.individual),
+          projects: hoist(prev.projects),
+          groups: hoist(prev.groups)
         };
       });
     };
@@ -345,7 +353,7 @@ const ModernChatSidebar: React.FC<ModernChatSidebarProps> = ({
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <span className="text-[0.95rem] font-semibold text-gray-600">
+                  <span className="text-lg font-semibold text-gray-600">
                     {(chat.otherUser?.name || chat.otherUser?.fullName || chat.otherUser?.companyName)?.[0]?.toUpperCase()}
                   </span>
                 )}
@@ -371,7 +379,7 @@ const ModernChatSidebar: React.FC<ModernChatSidebarProps> = ({
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between">
-              <p className="text-[0.95rem] font-medium text-gray-900 truncate">
+              <p className="text-lg font-medium text-gray-900 truncate">
                 {activeTab === 'individual'
                   ? (chat.otherUser?.name || chat.otherUser?.fullName || chat.otherUser?.companyName)
                   : activeTab === 'projects'
@@ -380,14 +388,14 @@ const ModernChatSidebar: React.FC<ModernChatSidebarProps> = ({
                 }
               </p>
               {chat.unreadCount > 0 && (
-                <span className="bg-amber-500 text-white text-[0.75rem] rounded-full px-2 py-0.5 min-w-[22px] text-center font-medium">
+                <span className="bg-amber-500 text-white text-xs rounded-full px-2 py-0.5 min-w-5 text-center font-medium">
                   {chat.unreadCount}
                 </span>
               )}
             </div>
 
             <div className="flex items-center justify-between mt-1">
-              <p className="text-[0.8rem] text-gray-500 truncate">
+              <p className="text-sm text-gray-500 truncate">
                 {activeTab === 'individual' && (
                   <>
                     {chat.otherUser?.role && (
@@ -455,7 +463,7 @@ const ModernChatSidebar: React.FC<ModernChatSidebarProps> = ({
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`flex-1 py-2.5 rounded-xl text-[0.98rem] font-medium transition-all flex flex-col items-center justify-center gap-1 ${
+                className={`flex-1 py-2.5 rounded-xl text-lg font-medium transition-all flex flex-col items-center justify-center gap-1 ${
                   activeTab === tab
                     ? 'bg-amber-500 text-white shadow-sm'
                     : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100'
@@ -464,7 +472,7 @@ const ModernChatSidebar: React.FC<ModernChatSidebarProps> = ({
                 <Icon className="w-4 h-4 stroke-[2.5]" />
                 <span>{labels[tab]}</span>
                 {unread > 0 && (
-                  <span className="bg-gray-200 text-gray-600 text-xs rounded-full px-1.5 min-w-[18px] text-center leading-5">
+                  <span className="bg-gray-200 text-gray-600 text-xs rounded-full px-1.5 min-w-4 text-center leading-5">
                     {unread}
                   </span>
                 )}
@@ -481,7 +489,7 @@ const ModernChatSidebar: React.FC<ModernChatSidebarProps> = ({
             placeholder={`Search ${activeTab}...`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-gray-100 border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-amber-500 text-[0.9rem] text-gray-900 placeholder-gray-400"
+            className="w-full pl-10 pr-4 py-2.5 bg-gray-100 border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-amber-500 text-base text-gray-900 placeholder-gray-400"
           />
         </div>
 
@@ -489,9 +497,9 @@ const ModernChatSidebar: React.FC<ModernChatSidebarProps> = ({
         {activeTab === 'groups' && (
           <button
             onClick={onCreateGroup}
-            className="w-full mt-2.5 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl transition-all text-[0.9rem] font-medium flex items-center justify-center gap-2"
+            className="w-full mt-2.5 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl transition-all text-base font-medium flex items-center justify-center gap-2"
           >
-            <Plus className="w-[1.1rem] h-[1.1rem]" />
+            <Plus className="w-4 h-4" />
             Create Group
           </button>
         )}
@@ -514,8 +522,8 @@ const ModernChatSidebar: React.FC<ModernChatSidebarProps> = ({
               return (
                 <div className="flex flex-col items-center justify-center h-32 text-gray-400 text-center p-6">
                   <MessageCircle className="w-12 h-12 mx-auto mb-3 text-gray-300" />
-                  <p className="text-[0.95rem]">No connections yet</p>
-                  <p className="text-[0.8rem] mt-1 text-gray-400">Connect with others to chat</p>
+                  <p className="text-lg">No connections yet</p>
+                  <p className="text-sm mt-1 text-gray-400">Connect with others to chat</p>
                 </div>
               );
             }
@@ -533,7 +541,7 @@ const ModernChatSidebar: React.FC<ModernChatSidebarProps> = ({
                 <div key={key}>
                   <button
                     onClick={() => toggleCategory(key)}
-                    className="w-full px-4 py-2.5 text-[0.78rem] font-semibold text-gray-400 uppercase tracking-wider flex items-center justify-between hover:text-gray-600 transition-colors"
+                    className="w-full px-4 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center justify-between hover:text-gray-600 transition-colors"
                   >
                     <div className="flex items-center gap-2">
                       <span>{label}</span>
@@ -565,14 +573,14 @@ const ModernChatSidebar: React.FC<ModernChatSidebarProps> = ({
             {activeTab === 'projects' ? (
               <>
                 <Briefcase className="w-12 h-12 mx-auto mb-3 text-gray-300" />
-                <p className="text-[0.95rem]">No project chats yet</p>
-                <p className="text-[0.8rem] mt-1 text-gray-400">Join projects to start chatting</p>
+                <p className="text-lg">No project chats yet</p>
+                <p className="text-sm mt-1 text-gray-400">Join projects to start chatting</p>
               </>
             ) : (
               <>
                 <Users className="w-12 h-12 mx-auto mb-3 text-gray-300" />
-                <p className="text-[0.95rem]">No group chats yet</p>
-                <p className="text-[0.8rem] mt-1 text-gray-400">Create a group to get started</p>
+                <p className="text-lg">No group chats yet</p>
+                <p className="text-sm mt-1 text-gray-400">Create a group to get started</p>
               </>
             )}
           </div>

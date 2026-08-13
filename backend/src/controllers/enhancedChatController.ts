@@ -231,7 +231,10 @@ export const getUserChats = async (req: Request, res: Response) => {
           },
           select: { id: true }
         }
-      }
+      },
+      // Most recent conversation first. sendMessage touches updatedAt so a
+      // new message moves its room to the top.
+      orderBy: { updatedAt: 'desc' }
     });
 
     // Project chats (user is a ChatParticipant)
@@ -269,7 +272,8 @@ export const getUserChats = async (req: Request, res: Response) => {
           },
           select: { id: true }
         }
-      }
+      },
+      orderBy: { updatedAt: 'desc' }
     });
 
     // Group chats
@@ -308,7 +312,8 @@ export const getUserChats = async (req: Request, res: Response) => {
           },
           select: { id: true }
         }
-      }
+      },
+      orderBy: { updatedAt: 'desc' }
     });
 
     // Process individual chats to include other user info
