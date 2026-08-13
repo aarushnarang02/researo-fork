@@ -337,7 +337,7 @@ const DeliverablesTab: React.FC<DeliverablesTabProps> = ({ project, currentUser 
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-gray-900">Deliverables</h2>
+          <h2 className="text-xl font-semibold text-gray-900">Deliverables</h2>
           <p className="text-sm text-gray-500 mt-1">
             {deliverables.length} deliverable{deliverables.length !== 1 ? 's' : ''} total
           </p>
@@ -368,23 +368,23 @@ const DeliverablesTab: React.FC<DeliverablesTabProps> = ({ project, currentUser 
       {deliverables.length > 0 && (
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
           <div className="bg-white rounded-xl border border-gray-200 p-3 text-center">
-            <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
+            <p className="text-2xl font-semibold text-gray-900">{stats.total}</p>
             <p className="text-xs text-gray-500 mt-1">Total</p>
           </div>
           <div className="bg-white rounded-xl border border-gray-200 p-3 text-center">
-            <p className="text-2xl font-bold text-gray-500">{stats.pending}</p>
+            <p className="text-2xl font-semibold text-gray-500">{stats.pending}</p>
             <p className="text-xs text-gray-500 mt-1">Pending</p>
           </div>
           <div className="bg-white rounded-xl border border-gray-200 p-3 text-center">
-            <p className="text-2xl font-bold text-blue-600">{stats.in_progress}</p>
+            <p className="text-2xl font-semibold text-blue-600">{stats.in_progress}</p>
             <p className="text-xs text-gray-500 mt-1">In Progress</p>
           </div>
           <div className="bg-white rounded-xl border border-gray-200 p-3 text-center">
-            <p className="text-2xl font-bold text-yellow-600">{stats.submitted}</p>
+            <p className="text-2xl font-semibold text-yellow-600">{stats.submitted}</p>
             <p className="text-xs text-gray-500 mt-1">Submitted</p>
           </div>
           <div className="bg-white rounded-xl border border-gray-200 p-3 text-center">
-            <p className="text-2xl font-bold text-green-600">{stats.approved}</p>
+            <p className="text-2xl font-semibold text-green-600">{stats.approved}</p>
             <p className="text-xs text-gray-500 mt-1">Approved</p>
           </div>
         </div>
@@ -426,7 +426,7 @@ const DeliverablesTab: React.FC<DeliverablesTabProps> = ({ project, currentUser 
                 <div className="flex items-start justify-between">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center space-x-3 mb-2">
-                      <h3 className="text-base font-bold text-gray-900 truncate">
+                      <h3 className="text-base font-semibold text-gray-900 truncate">
                         {del.title}
                       </h3>
                       <span
@@ -586,7 +586,7 @@ const DeliverablesTab: React.FC<DeliverablesTabProps> = ({ project, currentUser 
                 <Send className="h-5 w-5 text-red-600" />
               </div>
               <div>
-                <h3 className="font-bold text-gray-900">Submit Deliverable</h3>
+                <h3 className="font-semibold text-gray-900">Submit Deliverable</h3>
                 <p className="text-sm text-gray-500 truncate max-w-xs">{submitModal.title}</p>
               </div>
             </div>
@@ -646,7 +646,7 @@ const DeliverablesTab: React.FC<DeliverablesTabProps> = ({ project, currentUser 
           />
           <div className="relative bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="sticky top-0 bg-white border-b border-gray-200 rounded-t-2xl px-6 py-4 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-gray-900">
+              <h3 className="text-lg font-semibold text-gray-900">
                 {editingDel ? 'Edit Deliverable' : 'Add Deliverable'}
               </h3>
               <button

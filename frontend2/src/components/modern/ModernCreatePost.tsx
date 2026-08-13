@@ -222,11 +222,11 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
   const currentPostType = postTypes.find(t => t.id === postType) || postTypes[0];
 
   return (
-    <div className="bg-white rounded-3xl overflow-hidden hover:shadow-lg transition-shadow duration-200" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(220,38,38,0.1), 0 4px 8px rgba(34,42,53,0.05)' }}>
+    <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden hover:shadow-lg transition-shadow duration-200" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(220,38,38,0.1), 0 4px 8px rgba(34,42,53,0.05)' }}>
       <div className="p-6">
         {/* User Avatar and Input */}
         <div className="flex items-start space-x-4">
-          <div className="w-14 h-14 rounded-full overflow-hidden flex-shrink-0 bg-gray-100">
+          <div className="w-14 h-14 rounded-full overflow-hidden flex-shrink-0 bg-gray-100 ring-2 ring-navy-300 ring-offset-2 ring-offset-white">
             {avatar ? (
               <img
                 src={avatar}
@@ -235,7 +235,7 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500 to-amber-600">
-                <span className="text-white font-bold text-[1.13rem]">{name[0]?.toUpperCase()}</span>
+                <span className="text-white font-semibold text-2xl">{name[0]?.toUpperCase()}</span>
               </div>
             )}
           </div>
@@ -244,11 +244,11 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
             <div className="relative mb-3">
               <button
                 onClick={() => setShowTypeDropdown(!showTypeDropdown)}
-                className="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors text-[0.92rem] font-medium text-gray-700"
+                className="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors text-base font-medium text-gray-700"
               >
-                <currentPostType.icon className="h-[1.21rem] w-[1.21rem]" />
+                <currentPostType.icon className="h-5 w-5" />
                 <span>{currentPostType.label}</span>
-                <ChevronDown className={`h-[1.21rem] w-[1.21rem] transition-transform ${showTypeDropdown ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`h-5 w-5 transition-transform ${showTypeDropdown ? 'rotate-180' : ''}`} />
               </button>
 
               {showTypeDropdown && (
@@ -264,10 +264,10 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
                         postType === type.id ? 'bg-amber-50 text-amber-600' : 'text-gray-700'
                       }`}
                     >
-                      <type.icon className="h-[1.21rem] w-[1.21rem]" />
+                      <type.icon className="h-5 w-5" />
                       <div className="text-left">
-                        <div className="text-[1.09rem] font-medium">{type.label}</div>
-                        <div className="text-[0.83rem] text-gray-500">{type.description}</div>
+                        <div className="text-lg font-medium">{type.label}</div>
+                        <div className="text-sm text-gray-500">{type.description}</div>
                       </div>
                     </button>
                   ))}
@@ -284,9 +284,9 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
                   value={postTitle}
                   onChange={(e) => setPostTitle(e.target.value)}
                   maxLength={CONTENT_LIMITS.DISCUSSION_TITLE_INPUT}
-                  className="w-full mb-1 pb-2 border-b border-gray-200 outline-none text-[1.38rem] font-bold placeholder-gray-400 text-gray-900"
+                  className="w-full mb-1 pb-2 border-b border-gray-200 outline-none text-3xl font-semibold placeholder-gray-400 text-gray-900"
                 />
-                <p className="text-[0.83rem] text-gray-400 text-right mb-1">{postTitle.length}/{CONTENT_LIMITS.DISCUSSION_TITLE_INPUT}</p>
+                <p className="text-sm text-gray-400 text-right mb-1">{postTitle.length}/{CONTENT_LIMITS.DISCUSSION_TITLE_INPUT}</p>
               </>
             )}
 
@@ -303,10 +303,10 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
               onChange={(e) => setPostContent(e.target.value)}
               rows={postType === 'discussion' ? 4 : 3}
               maxLength={postType === 'discussion' ? CONTENT_LIMITS.DISCUSSION_CONTENT_INPUT : CONTENT_LIMITS.POST_CONTENT_INPUT}
-              className="w-full resize-none border-none outline-none text-[1.09rem] placeholder-gray-400 text-gray-900 leading-relaxed max-h-48 overflow-y-auto"
+              className="w-full resize-none border-none outline-none text-lg placeholder-gray-400 text-gray-900 leading-relaxed max-h-48 overflow-y-auto"
             />
             {postContent.length > 0 && (
-              <p className="text-[0.83rem] text-gray-400 text-right mt-1">
+              <p className="text-sm text-gray-400 text-right mt-1">
                 {postContent.length}/{postType === 'discussion' ? CONTENT_LIMITS.DISCUSSION_CONTENT_INPUT : CONTENT_LIMITS.POST_CONTENT_INPUT}
               </p>
             )}
@@ -315,7 +315,7 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
 
         {/* Error Message */}
         {error && (
-          <div className="mt-4 p-3 bg-amber-100 text-amber-700 rounded-lg text-[0.92rem]">
+          <div className="mt-4 p-3 bg-amber-100 text-amber-700 rounded-lg text-base">
             {error}
           </div>
         )}
@@ -401,7 +401,7 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
                 placeholder="Paste a YouTube link or any URL..."
                 value={linkUrl}
                 onChange={(e) => handleLinkChange(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 text-[1.09rem]"
+                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 text-lg"
               />
             </div>
             <button
@@ -437,19 +437,19 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
         <div className="mt-4 pt-4 border-t border-gray-100">
           {(postType === 'post' || postType === 'discussion') ? (
             /* Regular Post/Discussion Options */
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-1">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-1">
                 <button
                   onClick={() => fileInputRef.current?.click()}
                   disabled={mediaFiles.length >= MAX_MEDIA}
                   className={`flex items-center space-x-2 px-4 py-2 rounded-xl font-medium transition-all duration-200 ${
                     mediaFiles.length >= MAX_MEDIA
-                      ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                      : 'bg-blue-50 hover:bg-blue-100 text-blue-600'
+                      ? 'bg-ink-100 text-ink-400 cursor-not-allowed'
+                      : 'bg-ink-100 hover:bg-ink-200 text-ink-700'
                   }`}
                 >
-                  <Image className="h-[1.21rem] w-[1.21rem]" />
-                  <span className="text-[1.09rem] font-semibold">Photo</span>
+                  <Image className="h-5 w-5" />
+                  <span className="text-lg font-semibold">Photo</span>
                 </button>
 
                 <button
@@ -457,12 +457,12 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
                   disabled={mediaFiles.length >= MAX_MEDIA}
                   className={`flex items-center space-x-2 px-4 py-2 rounded-xl font-medium transition-all duration-200 ${
                     mediaFiles.length >= MAX_MEDIA
-                      ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                      : 'bg-green-50 hover:bg-green-100 text-green-600'
+                      ? 'bg-ink-100 text-ink-400 cursor-not-allowed'
+                      : 'bg-ink-100 hover:bg-ink-200 text-ink-700'
                   }`}
                 >
-                  <Video className="h-[1.21rem] w-[1.21rem]" />
-                  <span className="text-[1.09rem] font-semibold">Video</span>
+                  <Video className="h-5 w-5" />
+                  <span className="text-lg font-semibold">Video</span>
                 </button>
 
                 <button
@@ -470,12 +470,12 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
                   disabled={!!youtubePreview}
                   className={`flex items-center space-x-2 px-4 py-2 rounded-xl font-medium transition-all duration-200 ${
                     youtubePreview
-                      ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                      : 'bg-orange-50 hover:bg-orange-100 text-orange-600'
+                      ? 'bg-ink-100 text-ink-400 cursor-not-allowed'
+                      : 'bg-ink-100 hover:bg-ink-200 text-ink-700'
                   }`}
                 >
-                  <Link2 className="h-[1.21rem] w-[1.21rem]" />
-                  <span className="text-[1.09rem] font-semibold">Link</span>
+                  <Link2 className="h-5 w-5" />
+                  <span className="text-lg font-semibold">Link</span>
                 </button>
               </div>
 
@@ -483,40 +483,40 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
               <button
                 onClick={handleSubmit}
                 disabled={!canPost || loading}
-                className={`px-8 py-2.5 rounded-xl text-[1.09rem] font-semibold transition-all duration-200 flex items-center space-x-2 ${
+                className={`px-8 py-2.5 rounded-xl text-lg font-semibold transition-all duration-200 flex items-center space-x-2 ${
                   canPost && !loading
-                    ? 'bg-gradient-to-r from-amber-600 to-amber-700 hover:from-red-700 hover:to-red-800 text-white shadow-lg hover:shadow-xl'
-                    : 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                    ? 'bg-navy-600 hover:bg-navy-700 text-white shadow-sm'
+                    : 'bg-ink-100 text-ink-400 cursor-not-allowed'
                 }`}
               >
-                {loading && <Loader2 className="h-[1.21rem] w-[1.21rem] animate-spin" />}
+                {loading && <Loader2 className="h-5 w-5 animate-spin" />}
                 <span>{loading ? (postType === 'discussion' ? 'Posting...' : 'Posting...') : (postType === 'discussion' ? 'Start Discussion' : 'Post')}</span>
               </button>
             </div>
           ) : (
             /* Project Options */
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center space-x-3">
-                <span className="text-[1.09rem] font-medium text-gray-600">Looking for:</span>
+                <span className="text-lg font-medium text-gray-600">Looking for:</span>
                 <button
                   onClick={handleCreateProject}
-                  className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-amber-50 text-amber-600 hover:bg-amber-100 transition-all text-[1.09rem] font-medium"
+                  className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-amber-50 text-amber-600 hover:bg-amber-100 transition-all text-lg font-medium"
                 >
-                  <GraduationCap className="h-[1.21rem] w-[1.21rem]" />
+                  <GraduationCap className="h-5 w-5" />
                   <span>Students</span>
                 </button>
                 <button
                   onClick={handleCreateProject}
-                  className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-purple-50 text-purple-600 hover:bg-purple-100 transition-all text-[1.09rem] font-medium"
+                  className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-purple-50 text-purple-600 hover:bg-purple-100 transition-all text-lg font-medium"
                 >
-                  <User className="h-[1.21rem] w-[1.21rem]" />
+                  <User className="h-5 w-5" />
                   <span>Professors</span>
                 </button>
                 <button
                   onClick={handleCreateProject}
-                  className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-green-50 text-green-600 hover:bg-green-100 transition-all text-[1.09rem] font-medium"
+                  className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-green-50 text-green-600 hover:bg-green-100 transition-all text-lg font-medium"
                 >
-                  <Building2 className="h-[1.21rem] w-[1.21rem]" />
+                  <Building2 className="h-5 w-5" />
                   <span>Industries</span>
                 </button>
               </div>
@@ -524,9 +524,9 @@ const ModernCreatePost: React.FC<ModernCreatePostProps> = ({ currentUser, onPost
               {/* Start Project Button */}
               <button
                 onClick={handleCreateProject}
-                className="px-8 py-2.5 rounded-xl text-[1.09rem] font-semibold transition-all duration-200 flex items-center space-x-2 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-red-700 hover:to-red-800 text-white shadow-lg hover:shadow-xl"
+                className="px-8 py-2.5 rounded-xl text-lg font-semibold transition-all duration-200 flex items-center space-x-2 bg-navy-600 hover:bg-navy-700 text-white shadow-sm"
               >
-                <Briefcase className="h-[1.21rem] w-[1.21rem]" />
+                <Briefcase className="h-5 w-5" />
                 <span>Start Project</span>
               </button>
             </div>

@@ -416,18 +416,18 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
 
             <div className="flex-1 min-w-0">
               <h3
-                className="text-[1.13rem] font-bold text-gray-900 truncate cursor-pointer hover:text-amber-600 transition-colors"
+                className="text-2xl font-semibold text-gray-900 truncate cursor-pointer hover:text-amber-600 transition-colors"
                 onClick={handleViewProfile}
               >
                 {getDisplayName(user)}
               </h3>
-              <p className="text-[1.09rem] text-teal-600 mt-1">
+              <p className="text-lg text-teal-600 mt-1">
                 {user.title || `${getDisplayRole(user)}`}
                 {user.university && ` at ${user.university}`}
                 {user.position && ` · ${user.position}`}
               </p>
               {user.mutualConnections ? (
-                <p className="text-[0.83rem] text-gray-500 mt-2 flex items-center">
+                <p className="text-sm text-gray-500 mt-2 flex items-center">
                   <Users className="w-3 h-3 mr-1" />
                   {user.mutualConnections} mutual connections
                 </p>
@@ -443,14 +443,14 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
                 <>
                   <button
                     onClick={() => handleAcceptRequest(user.connectionId || user.id)}
-                    className="flex items-center space-x-2 px-4 py-2.5 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-full hover:from-green-700 hover:to-emerald-700 transition-all duration-200 text-[0.92rem] font-semibold shadow-sm"
+                    className="flex items-center space-x-2 px-4 py-2.5 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-full hover:from-green-700 hover:to-emerald-700 transition-all duration-200 text-base font-semibold shadow-sm"
                   >
                     <UserCheck className="w-4 h-4" />
                     <span>Accept</span>
                   </button>
                   <button
                     onClick={() => handleDeclineRequest(user.connectionId || user.id)}
-                    className="flex items-center space-x-2 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-all duration-200 text-[0.92rem] font-semibold"
+                    className="flex items-center space-x-2 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-all duration-200 text-base font-semibold"
                   >
                     <UserX className="w-4 h-4" />
                     <span>Reject</span>
@@ -461,20 +461,20 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
               {/* Discover tab: Connect / Pending / Blocked */}
               {showConnectButton && (
                 isPending ? (
-                  <button disabled className="flex items-center space-x-2 px-4 py-2.5 bg-gray-100 text-gray-500 rounded-full text-[0.92rem] font-semibold cursor-default">
+                  <button disabled className="flex items-center space-x-2 px-4 py-2.5 bg-gray-100 text-gray-500 rounded-full text-base font-semibold cursor-default">
                     <Clock className="w-4 h-4" />
                     <span>Request Sent</span>
                   </button>
                 ) : !canConnect ? (
-                  <button disabled title={retryReason} className="flex items-center space-x-2 px-4 py-2.5 bg-gray-100 text-gray-400 rounded-full text-[0.92rem] font-semibold cursor-not-allowed">
+                  <button disabled title={retryReason} className="flex items-center space-x-2 px-4 py-2.5 bg-gray-100 text-gray-400 rounded-full text-base font-semibold cursor-not-allowed">
                     <UserX className="w-4 h-4" />
                     <span>Can't Connect</span>
                   </button>
                 ) : (
                   <button
                     onClick={() => handleConnect(userId, (user as any).userType || userRole?.toUpperCase())}
-                    className="flex items-center space-x-2 px-4 py-2.5 text-white rounded-full transition-all duration-200 text-[0.92rem] font-semibold shadow-sm"
-                    style={{ background: 'linear-gradient(135deg, #F5A623, #e8941a)' }}
+                    className="flex items-center space-x-2 px-4 py-2.5 text-white rounded-full transition-all duration-200 text-base font-semibold shadow-sm"
+                    style={{ background: 'linear-gradient(135deg, #DDB03A, #DDB03A)' }}
                   >
                     <UserPlus className="w-4 h-4" />
                     <span>Connect</span>
@@ -486,7 +486,7 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
               {showConnectionActions && (
                 <button
                   onClick={() => handleRemoveConnection(userId)}
-                  className="flex items-center space-x-2 px-4 py-2.5 bg-gray-100 text-gray-600 rounded-full hover:bg-amber-50 hover:text-amber-600 transition-all duration-200 text-[0.92rem] font-semibold"
+                  className="flex items-center space-x-2 px-4 py-2.5 bg-gray-100 text-gray-600 rounded-full hover:bg-amber-50 hover:text-amber-600 transition-all duration-200 text-base font-semibold"
                 >
                   <UserMinus className="w-4 h-4" />
                   <span>Disconnect</span>
@@ -554,15 +554,15 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
   return (
     <div className="space-y-6">
       {/* Header card */}
-      <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
-        <div className="p-6" style={{ background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+        <div className="p-6" style={{ background: 'linear-gradient(135deg, #EFF4FA 0%, #DCE7F3 100%)' }}>
           <div className="flex items-center gap-4">
-            <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, #2563eb, #1d4ed8)' }}>
-              <Users className="h-[1.3rem] w-[1.3rem] text-white" />
+            <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}>
+              <Users className="h-5 w-5 text-white" />
             </div>
             <div>
-              <h2 className="text-[1.38rem] font-cal font-bold text-blue-900">My Network</h2>
-              <p className="text-[1.09rem] text-blue-700/70">Grow and manage your professional connections</p>
+              <h2 className="text-3xl font-display font-semibold text-blue-900">My Network</h2>
+              <p className="text-lg text-blue-700/70">Grow and manage your professional connections</p>
             </div>
           </div>
         </div>
@@ -570,7 +570,7 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
         <div className="px-6 py-4 flex items-center gap-3 flex-wrap">
           <button
             onClick={() => setActiveTab('connections')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold transition-colors ${
               activeTab === 'connections'
                 ? 'bg-blue-700 text-white shadow-sm'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -578,7 +578,7 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
           >
             <UserCheck className="h-4 w-4" />
             <span>My Connections</span>
-            <span className={`text-[0.78rem] font-bold px-1.5 py-0.5 rounded-full ${activeTab === 'connections' ? 'bg-white/30 text-white' : 'bg-gray-200 text-gray-500'}`}>
+            <span className={`text-xs font-semibold px-1.5 py-0.5 rounded-full ${activeTab === 'connections' ? 'bg-white/30 text-white' : 'bg-gray-200 text-gray-500'}`}>
               {(() => {
                 if (connections && typeof connections === 'object' && !Array.isArray(connections)) {
                   const c = connections as any;
@@ -590,7 +590,7 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
           </button>
           <button
             onClick={() => setActiveTab('discover')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold transition-colors ${
               activeTab === 'discover'
                 ? 'bg-blue-700 text-white shadow-sm'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -598,13 +598,13 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
           >
             <Search className="h-4 w-4" />
             <span>Discover</span>
-            <span className={`text-[0.78rem] font-bold px-1.5 py-0.5 rounded-full ${activeTab === 'discover' ? 'bg-white/30 text-white' : 'bg-gray-200 text-gray-500'}`}>
+            <span className={`text-xs font-semibold px-1.5 py-0.5 rounded-full ${activeTab === 'discover' ? 'bg-white/30 text-white' : 'bg-gray-200 text-gray-500'}`}>
               {availableUsers.length}
             </span>
           </button>
           <button
             onClick={() => setActiveTab('pending')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold transition-colors ${
               activeTab === 'pending'
                 ? 'bg-blue-700 text-white shadow-sm'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -613,7 +613,7 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
             <Clock className="h-4 w-4" />
             <span>Pending</span>
             {pendingRequests.length > 0 && (
-              <span className={`text-[0.78rem] font-bold px-1.5 py-0.5 rounded-full ${activeTab === 'pending' ? 'bg-white/30 text-white' : 'bg-amber-500 text-white'}`}>
+              <span className={`text-xs font-semibold px-1.5 py-0.5 rounded-full ${activeTab === 'pending' ? 'bg-white/30 text-white' : 'bg-amber-500 text-white'}`}>
                 {pendingRequests.length}
               </span>
             )}
@@ -622,9 +622,9 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
       </div>
 
       {/* Content card */}
-      <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
         {/* Search and Filters */}
-        <div className="p-6 border-b border-gray-100">
+        <div className="p-6 border-b border-navy-300">
           <div className="flex items-center space-x-4">
             <div className="flex-1 relative">
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
@@ -633,7 +633,7 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
                 placeholder="Search connections..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 focus:bg-white transition-all duration-200"
+                className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-navy-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 focus:bg-white transition-all duration-200"
               />
             </div>
             <div className="flex items-center space-x-2">
@@ -641,7 +641,7 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
               <select
                 value={filterType}
                 onChange={(e) => setFilterType(e.target.value as any)}
-                className="border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 focus:bg-white transition-all duration-200 font-medium text-[0.92rem]"
+                className="border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 focus:bg-white transition-all duration-200 font-medium text-base"
               >
                 <option value="all">All Types</option>
                 <option value="student">Students</option>
@@ -674,12 +674,12 @@ const NetworkSection: React.FC<NetworkSectionProps> = ({ currentUser, onViewProf
             <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <Users className="w-8 h-8 text-amber-600" />
             </div>
-            <h3 className="text-[1.13rem] font-bold text-gray-900 mb-2">
+            <h3 className="text-2xl font-semibold text-gray-900 mb-2">
               {activeTab === 'connections' && 'No connections yet'}
               {activeTab === 'discover' && 'No people to discover'}
               {activeTab === 'pending' && 'No pending requests'}
             </h3>
-            <p className="text-[0.92rem] text-gray-600 max-w-sm mx-auto">
+            <p className="text-base text-gray-600 max-w-sm mx-auto">
               {activeTab === 'connections' && 'Start connecting with people to build your professional network'}
               {activeTab === 'discover' && 'Check back later for new people to connect with'}
               {activeTab === 'pending' && 'You have no pending connection requests at the moment'}

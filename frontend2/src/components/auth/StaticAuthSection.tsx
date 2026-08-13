@@ -289,7 +289,7 @@ const StaticAuthSection = () => {
             {error && (
               <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-xs flex items-start justify-between gap-2">
                 <span>{error}</span>
-                <button type="button" onClick={() => setError('')} className="shrink-0 text-red-400 hover:text-red-600">
+                <button type="button" onClick={() => setError('')} className="shrink-0 text-danger-400 hover:text-danger-600">
                   <X size={14} />
                 </button>
               </div>
@@ -300,7 +300,7 @@ const StaticAuthSection = () => {
               {/* ════════════════════ LOGIN ════════════════════ */}
               {activeTab === 'login' && (
                 <motion.div key="login" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 10 }}>
-                  <h3 className="text-xl font-bold text-gray-900 mb-1 text-center">Sign In</h3>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-1 text-center">Sign In</h3>
                   <p className="text-gray-600 mb-4 text-center text-sm">Enter your credentials to access your account</p>
 
                   <form onSubmit={handleLogin} className="space-y-4">

@@ -196,7 +196,7 @@ const SignupPage = () => {
   if (isAuthLoading) {
     return (
       <div className="flex items-center justify-center h-screen researo-gradient">
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-white text-xl font-caveat">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-white text-xl font-display">
           Loading...
         </motion.div>
       </div>
@@ -205,7 +205,7 @@ const SignupPage = () => {
 
   // ─── Render ──────────────────────────────────────────────────────────────
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
+    <div className="flex flex-col min-h-screen bg-cream">
       <Navbar />
 
       <main className="flex-grow flex items-center justify-center py-24 px-4">
@@ -213,8 +213,8 @@ const SignupPage = () => {
 
           {/* Left illustration */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="flex-1 text-center md:text-left"
           >
@@ -224,7 +224,7 @@ const SignupPage = () => {
               className="w-full max-w-lg mx-auto rounded-2xl shadow-xl"
             />
             <div className="mt-8">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
+              <h2 className="text-3xl md:text-4xl font-semibold text-slate-800 mb-4">
                 Join the {APP_NAME} Community
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed">
@@ -235,8 +235,8 @@ const SignupPage = () => {
 
           {/* Right: form card */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="flex-1 w-full max-w-md"
           >
@@ -264,9 +264,9 @@ const SignupPage = () => {
 
                 {/* ── Step 1: Email + type ─────────────────────────────── */}
                 {step === 1 && (
-                  <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+                  <motion.div key="step1" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -20 }}>
                     <div className="text-center mb-6">
-                      <h1 className="text-2xl font-bold text-slate-800">Create Account</h1>
+                      <h1 className="text-2xl font-semibold text-slate-800">Create Account</h1>
                       <p className="text-gray-500 text-sm mt-1">Enter your email to get started</p>
                     </div>
 
@@ -328,9 +328,9 @@ const SignupPage = () => {
 
                 {/* ── Step 2: OTP ──────────────────────────────────────── */}
                 {step === 2 && (
-                  <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+                  <motion.div key="step2" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -20 }}>
                     <div className="text-center mb-6">
-                      <h1 className="text-2xl font-bold text-slate-800">Check your inbox</h1>
+                      <h1 className="text-2xl font-semibold text-slate-800">Check your inbox</h1>
                       <p className="text-gray-500 text-sm mt-1">
                         We sent a 6-digit code to<br />
                         <span className="font-semibold text-slate-700">{email}</span>
@@ -370,9 +370,9 @@ const SignupPage = () => {
 
                 {/* ── Step 3: Account details ───────────────────────────── */}
                 {step === 3 && (
-                  <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+                  <motion.div key="step3" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -20 }}>
                     <div className="text-center mb-6">
-                      <h1 className="text-2xl font-bold text-slate-800">Almost there!</h1>
+                      <h1 className="text-2xl font-semibold text-slate-800">Almost there!</h1>
                       <p className="text-gray-500 text-sm mt-1">Fill in your details to complete signup</p>
                     </div>
 

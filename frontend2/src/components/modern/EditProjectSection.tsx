@@ -210,7 +210,7 @@ const EditProjectSection: React.FC<EditProjectSectionProps> = ({ projectId, onBa
 
   if (loadingProject) {
     return (
-      <div className="bg-white rounded-3xl p-12">
+      <div className="bg-white rounded-3xl border border-navy-300 p-12">
         <div className="flex items-center justify-center">
           <Loader className="h-8 w-8 animate-spin text-amber-600" />
         </div>
@@ -220,7 +220,7 @@ const EditProjectSection: React.FC<EditProjectSectionProps> = ({ projectId, onBa
 
   if (error && !project) {
     return (
-      <div className="bg-white rounded-3xl p-12">
+      <div className="bg-white rounded-3xl border border-navy-300 p-12">
         <div className="text-center">
           <p className="text-amber-600 text-lg mb-4">{error}</p>
           <button
@@ -235,9 +235,9 @@ const EditProjectSection: React.FC<EditProjectSectionProps> = ({ projectId, onBa
   }
 
   return (
-    <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+    <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
       {/* Header */}
-      <div className="px-8 py-6 border-b border-green-100" style={{ background: 'linear-gradient(135deg, #f0fdf4, #dcfce7)' }}>
+      <div className="px-8 py-6 border-b border-green-100" style={{ background: 'linear-gradient(135deg, #ECFDF3, #D1FADF)' }}>
         <button
           onClick={onBack}
           className="flex items-center text-gray-600 hover:text-gray-900 mb-4 transition-colors"
@@ -246,11 +246,11 @@ const EditProjectSection: React.FC<EditProjectSectionProps> = ({ projectId, onBa
           <span className="font-medium">Back to Projects</span>
         </button>
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'linear-gradient(135deg, #16a34a, #15803d)' }}>
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'linear-gradient(135deg, #12B76A, #15803d)' }}>
             <Edit className="h-5 w-5 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-cal text-gray-900">Edit Project</h1>
+            <h1 className="text-2xl font-display text-gray-900">Edit Project</h1>
             <p className="text-gray-600 mt-1">Update your project details</p>
           </div>
         </div>
@@ -558,7 +558,7 @@ const EditProjectSection: React.FC<EditProjectSectionProps> = ({ projectId, onBa
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-3 text-white rounded-xl transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2" style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+            className="px-6 py-3 text-white rounded-xl transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2" style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
           >
             <Save className="h-5 w-5" />
             <span>{loading ? 'Updating...' : 'Update Project'}</span>

@@ -1,6 +1,7 @@
 // API Configuration - dynamically uses the current hostname so it works
 // both on localhost and when accessed via IP address
-const API_HOST = `${window.location.protocol}//${window.location.hostname}:5000`;
+const API_PORT = import.meta.env.VITE_API_PORT ?? "5000";
+const API_HOST = `${window.location.protocol}//${window.location.hostname}:${API_PORT}`;
 export const API_URL = `${API_HOST}/api`;
 export const SOCKET_URL = API_HOST;
 

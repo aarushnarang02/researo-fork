@@ -45,7 +45,7 @@ const ContactPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       
       <main>
@@ -62,13 +62,13 @@ const ContactPage = () => {
               
               {/* Contact Form */}
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
                 viewport={{ once: true }}
               >
                 <div className="researo-card p-8">
-                  <h2 className="text-3xl font-bold text-slate-800 mb-6">Send Us a Message</h2>
+                  <h2 className="text-3xl font-semibold text-slate-800 mb-6">Send Us a Message</h2>
                   
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div>
@@ -154,14 +154,14 @@ const ContactPage = () => {
 
               {/* Contact Info */}
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
                 viewport={{ once: true }}
                 className="space-y-8"
               >
                 <div>
-                  <h2 className="text-3xl font-bold text-slate-800 mb-6">Contact Information</h2>
+                  <h2 className="text-3xl font-semibold text-slate-800 mb-6">Contact Information</h2>
                   <p className="text-lg text-gray-600 mb-8">
                     Reach out to us through any of these channels. We're here to help!
                   </p>
@@ -203,7 +203,7 @@ const ContactPage = () => {
                 </div>
 
                 <div className="researo-card p-6 mt-8">
-                  <h3 className="text-xl font-bold text-slate-800 mb-4">Office Hours</h3>
+                  <h3 className="text-xl font-semibold text-slate-800 mb-4">Office Hours</h3>
                   <div className="space-y-2 text-gray-600">
                     <div className="flex justify-between">
                       <span>Monday - Friday</span>

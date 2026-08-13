@@ -239,7 +239,7 @@ const PublicationsTab: React.FC<PublicationsTabProps> = ({ project, currentUser 
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-gray-900">Publications</h2>
+          <h2 className="text-xl font-semibold text-gray-900">Publications</h2>
           <p className="text-sm text-gray-500 mt-1">
             {publications.length} publication{publications.length !== 1 ? 's' : ''} total
           </p>
@@ -274,7 +274,7 @@ const PublicationsTab: React.FC<PublicationsTabProps> = ({ project, currentUser 
               key={s.value}
               className="bg-white rounded-xl border border-gray-200 p-3 text-center"
             >
-              <p className="text-2xl font-bold text-gray-900">
+              <p className="text-2xl font-semibold text-gray-900">
                 {statusCounts[s.value] || 0}
               </p>
               <p className="text-xs text-gray-500 mt-1">{s.label}</p>
@@ -312,7 +312,7 @@ const PublicationsTab: React.FC<PublicationsTabProps> = ({ project, currentUser 
               <div className="flex items-start justify-between">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center space-x-3 mb-2">
-                    <h3 className="text-base font-bold text-gray-900 truncate">
+                    <h3 className="text-base font-semibold text-gray-900 truncate">
                       {pub.title}
                     </h3>
                     <span
@@ -451,7 +451,7 @@ const PublicationsTab: React.FC<PublicationsTabProps> = ({ project, currentUser 
           />
           <div className="relative bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="sticky top-0 bg-white border-b border-gray-200 rounded-t-2xl px-6 py-4 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-gray-900">
+              <h3 className="text-lg font-semibold text-gray-900">
                 {editingPub ? 'Edit Publication' : 'Add Publication'}
               </h3>
               <button

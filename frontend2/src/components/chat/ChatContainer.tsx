@@ -155,7 +155,7 @@ const ChatContainer: React.FC<ChatContainerProps> = ({ currentUser }) => {
                   </div>
                   <span className="truncate">{chatTitle}</span>
                   {chat.unreadCount > 0 && (
-                    <span className="bg-red-500 text-white text-xs rounded-full px-1 min-w-[16px] text-center">
+                    <span className="bg-red-500 text-white text-xs rounded-full px-1 min-w-4 text-center">
                       {chat.unreadCount}
                     </span>
                   )}

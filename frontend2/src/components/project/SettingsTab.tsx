@@ -143,7 +143,7 @@ const SettingsTab: React.FC<SettingsTabProps> = ({ project, currentUser, onProje
 
   return (
     <div className="space-y-6 max-w-3xl">
-      <h2 className="text-2xl font-bold text-gray-900">Project Settings</h2>
+      <h2 className="text-2xl font-semibold text-gray-900">Project Settings</h2>
 
       {/* General Settings */}
       <div className="bg-white rounded-xl border border-gray-200 p-6">

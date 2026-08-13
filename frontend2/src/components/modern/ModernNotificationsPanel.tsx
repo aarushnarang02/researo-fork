@@ -180,16 +180,16 @@ const ModernNotificationsPanel: React.FC<ModernNotificationsPanelProps> = ({ onC
   return (
     <div className="space-y-6">
       {/* Header Card */}
-      <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
-        <div className="p-6 rounded-3xl" style={{ background: 'linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+        <div className="p-6 rounded-3xl" style={{ background: 'linear-gradient(135deg, #EFF4FA 0%, #EFF4FA 100%)' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}>
-                <Bell className="h-[1.3rem] w-[1.3rem] text-white" />
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}>
+                <Bell className="h-5 w-5 text-white" />
               </div>
               <div>
-                <h2 className="text-[1.38rem] font-cal font-bold text-red-900">Notifications</h2>
-                <p className="text-[1.09rem] text-red-700/70">
+                <h2 className="text-3xl font-display font-semibold text-red-900">Notifications</h2>
+                <p className="text-lg text-red-700/70">
                   {unreadCount > 0 ? `${unreadCount} unread` : 'All caught up!'}
                 </p>
               </div>
@@ -207,25 +207,25 @@ const ModernNotificationsPanel: React.FC<ModernNotificationsPanelProps> = ({ onC
       </div>
 
       {/* Content Card */}
-      <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
         {/* Filter Tabs */}
         <div className="px-6 py-4 border-b border-gray-100 flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setFilter('all')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold transition-colors ${
               filter === 'all'
                 ? 'bg-red-600 text-white shadow-sm'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             }`}
           >
             <span>All</span>
-            <span className={`text-[0.78rem] font-bold px-1.5 py-0.5 rounded-full ${filter === 'all' ? 'bg-white/30 text-white' : 'bg-gray-200 text-gray-500'}`}>
+            <span className={`text-xs font-semibold px-1.5 py-0.5 rounded-full ${filter === 'all' ? 'bg-white/30 text-white' : 'bg-gray-200 text-gray-500'}`}>
               {notifications.length}
             </span>
           </button>
           <button
             onClick={() => setFilter('unread')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold transition-colors ${
               filter === 'unread'
                 ? 'bg-red-600 text-white shadow-sm'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -233,21 +233,21 @@ const ModernNotificationsPanel: React.FC<ModernNotificationsPanelProps> = ({ onC
           >
             <span>Unread</span>
             {unreadCount > 0 && (
-              <span className={`text-[0.78rem] font-bold px-1.5 py-0.5 rounded-full ${filter === 'unread' ? 'bg-white/30 text-white' : 'bg-red-500 text-white'}`}>
+              <span className={`text-xs font-semibold px-1.5 py-0.5 rounded-full ${filter === 'unread' ? 'bg-white/30 text-white' : 'bg-red-500 text-white'}`}>
                 {unreadCount}
               </span>
             )}
           </button>
           <button
             onClick={() => setFilter('read')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold transition-colors ${
               filter === 'read'
                 ? 'bg-red-600 text-white shadow-sm'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             }`}
           >
             <span>Read</span>
-            <span className={`text-[0.78rem] font-bold px-1.5 py-0.5 rounded-full ${filter === 'read' ? 'bg-white/30 text-white' : 'bg-gray-200 text-gray-500'}`}>
+            <span className={`text-xs font-semibold px-1.5 py-0.5 rounded-full ${filter === 'read' ? 'bg-white/30 text-white' : 'bg-gray-200 text-gray-500'}`}>
               {notifications.length - unreadCount}
             </span>
           </button>
@@ -258,7 +258,7 @@ const ModernNotificationsPanel: React.FC<ModernNotificationsPanelProps> = ({ onC
           <div className="px-6 py-3 border-b border-gray-100">
             <button
               onClick={handleMarkAllAsRead}
-              className="flex items-center space-x-2 text-[0.92rem] text-red-600 hover:text-red-700 font-medium"
+              className="flex items-center space-x-2 text-base text-red-600 hover:text-red-700 font-medium"
             >
               <CheckCheck className="h-4 w-4" />
               <span>Mark all as read</span>
@@ -333,7 +333,7 @@ const ModernNotificationsPanel: React.FC<ModernNotificationsPanelProps> = ({ onC
                       {content ? (
                         <>
                           <div className="flex items-start justify-between mb-1">
-                            <p className={`text-[1.09rem] ${!notification.isRead ? 'font-semibold text-gray-900' : 'text-gray-700'}`}>
+                            <p className={`text-lg ${!notification.isRead ? 'font-semibold text-gray-900' : 'text-gray-700'}`}>
                               <span className="font-semibold">{content.name}</span>
                               {' '}
                               {content.action === 'sent' ? 'sent you a connection request' :
@@ -345,7 +345,7 @@ const ModernNotificationsPanel: React.FC<ModernNotificationsPanelProps> = ({ onC
                             )}
                           </div>
                           {content.title && (
-                            <p className="text-[0.92rem] text-teal-600 mb-1">
+                            <p className="text-base text-teal-600 mb-1">
                               {content.title}
                             </p>
                           )}
@@ -353,7 +353,7 @@ const ModernNotificationsPanel: React.FC<ModernNotificationsPanelProps> = ({ onC
                       ) : (
                         <>
                           <div className="flex items-start justify-between mb-1">
-                            <p className={`text-[1.09rem] ${!notification.isRead ? 'font-semibold text-gray-900' : 'text-gray-700'}`}>
+                            <p className={`text-lg ${!notification.isRead ? 'font-semibold text-gray-900' : 'text-gray-700'}`}>
                               {notification.message || notification.content}
                             </p>
                             {!notification.isRead && (
@@ -364,7 +364,7 @@ const ModernNotificationsPanel: React.FC<ModernNotificationsPanelProps> = ({ onC
                       )}
 
                       <div className="flex items-center justify-between mt-1">
-                        <div className="flex items-center text-[0.83rem] text-gray-500">
+                        <div className="flex items-center text-sm text-gray-500">
                           <Clock className="w-3 h-3 mr-1" />
                           <span>{formatTimeAgo(notification.createdAt)}</span>
                         </div>
@@ -375,7 +375,7 @@ const ModernNotificationsPanel: React.FC<ModernNotificationsPanelProps> = ({ onC
                               e.stopPropagation();
                               handleMarkAsRead(notification.id);
                             }}
-                            className="text-[0.83rem] text-red-600 hover:text-red-700 font-medium flex items-center space-x-1 px-2.5 py-1 rounded-full hover:bg-red-50 transition-colors"
+                            className="text-sm text-red-600 hover:text-red-700 font-medium flex items-center space-x-1 px-2.5 py-1 rounded-full hover:bg-red-50 transition-colors"
                           >
                             <Check className="w-3 h-3" />
                             <span>Mark read</span>

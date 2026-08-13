@@ -397,7 +397,7 @@ const ProjectsPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       
       {/* Hero Section */}
@@ -442,7 +442,7 @@ const ProjectsPage: React.FC = () => {
           <div className="relative max-w-2xl">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
             <input
-              className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none bg-white"
+              className="w-full pl-10 pr-4 py-3 border border-navy-300 rounded-lg focus:ring-2 focus:ring-navy-600 focus:border-transparent outline-none bg-white"
               placeholder="Search projects by title, description, or tags..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -496,7 +496,7 @@ const ProjectsPage: React.FC = () => {
         {!loading && !error && (
           <>
             <div className="mb-6">
-              <h2 className="text-2xl font-bold text-gray-900">
+              <h2 className="text-2xl font-semibold text-gray-900">
                 {tabs.find(tab => tab.id === activeTab)?.label} ({filteredProjects.length})
                 {filteredProjects.length > 0 && (
                   <span className="text-base font-normal text-gray-600 ml-2">

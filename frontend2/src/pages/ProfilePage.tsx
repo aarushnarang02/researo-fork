@@ -35,7 +35,7 @@ const ProfilePage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-cream">
         <Navbar />
         <main className="pt-20 py-12">
           <div className="flex items-center justify-center min-h-[400px]">
@@ -52,12 +52,12 @@ const ProfilePage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <main className="pt-20 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <h1 className="text-4xl font-bold text-slate-800 mb-2">My Profile</h1>
+            <h1 className="text-4xl font-semibold text-slate-800 mb-2">My Profile</h1>
             <p className="text-gray-600">Manage your profile information and settings.</p>
           </div>
           

@@ -127,10 +127,10 @@ export const Navbar: React.FC = () => {
   };
 
   // Dynamic styling variables based on scroll position
-  const linkTextColor = isScrolled ? "text-[#472014]" : "text-white";
+  const linkTextColor = isScrolled ? "text-[#0F2A4A]" : "text-white";
   const bgColor = isScrolled ? "bg-white shadow-md" : "";
-  const dropdownBgColor = isScrolled ? "bg-white" : "bg-[#472014]";
-  const dropdownTextColor = isScrolled ? "text-[#472014]" : "text-white";
+  const dropdownBgColor = isScrolled ? "bg-white" : "bg-[#0F2A4A]";
+  const dropdownTextColor = isScrolled ? "text-[#0F2A4A]" : "text-white";
 
   // Profile Button component for logged-in users
   const ProfileButton = () => (
@@ -242,7 +242,7 @@ export const Navbar: React.FC = () => {
               >
                 WEBINARS
                 {hasNewWebinar && (
-                  <span className="ml-1 text-xs font-bold text-red-600 bg-white rounded-md px-1 animate-pulse">NEW</span>
+                  <span className="ml-1 text-xs font-semibold text-red-600 bg-white rounded-md px-1 animate-pulse">NEW</span>
                 )}
               </NavLink>
             </div>
@@ -264,7 +264,7 @@ export const Navbar: React.FC = () => {
               <Link href="/login">
                 <Button
                   variant="default"
-                  className="bg-[#472014] text-white font-semibold"
+                  className="bg-[#0F2A4A] text-white font-semibold"
                 >
                   LOGIN
                 </Button>
@@ -288,7 +288,7 @@ export const Navbar: React.FC = () => {
                 <MobileNavLink to="/webinars" className={linkTextColor}>
                     WEBINARS
                     {hasNewWebinar && (
-                      <span className="ml-1 text-xs font-bold text-red-600 animate-pulse">NEW</span>
+                      <span className="ml-1 text-xs font-semibold text-red-600 animate-pulse">NEW</span>
                     )}
                 </MobileNavLink>
               </div>
@@ -331,7 +331,7 @@ export const Navbar: React.FC = () => {
                 <Link href="/login">
                   <Button
                     variant="default"
-                    className="w-full bg-[#472014] text-white hover:bg-[#8a5444]"
+                    className="w-full bg-[#0F2A4A] text-white hover:bg-[#2F5A8C]"
                   >
                     LOGIN
                   </Button>
@@ -354,7 +354,7 @@ const NavLink: React.FC<{
   <Link href={to}>
     <Button
       variant="ghost"
-      className={`${className} hover:bg-opacity-10 hover:bg-blue-100 hover:text-[#472014] font-semibold text-sm`}
+      className={`${className} hover:bg-opacity-10 hover:bg-blue-100 hover:text-[#0F2A4A] font-semibold text-sm`}
     >
       {children}
     </Button>
@@ -370,7 +370,7 @@ const MobileNavLink: React.FC<{
   <Link href={to}>
     <Button
       variant="ghost"
-      className={`w-full text-left ${className} hover:bg-opacity-10 hover:bg-blue-100 hover:text-[#472014]`}
+      className={`w-full text-left ${className} hover:bg-opacity-10 hover:bg-blue-100 hover:text-[#0F2A4A]`}
     >
       {children}
     </Button>

@@ -127,7 +127,7 @@ const DiscussionDetailsModal: React.FC<DiscussionDetailsModalProps> = ({
             >
               {/* Header */}
               <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-gray-800">Discussion Details</h2>
+                <h2 className="text-2xl font-semibold text-gray-800">Discussion Details</h2>
                 <button
                   onClick={onClose}
                   className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -145,7 +145,7 @@ const DiscussionDetailsModal: React.FC<DiscussionDetailsModalProps> = ({
                   </div>
                 ) : error ? (
                   <div className="text-center py-12">
-                    <div className="text-red-600 mb-4">⚠️ {error}</div>
+                    <div className="text-danger-600 mb-4">⚠️ {error}</div>
                     <button
                       onClick={fetchDiscussionDetails}
                       className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
@@ -159,7 +159,7 @@ const DiscussionDetailsModal: React.FC<DiscussionDetailsModalProps> = ({
                     <div>
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex-1">
-                          <h1 className="text-3xl font-bold text-gray-900 mb-4">
+                          <h1 className="text-3xl font-semibold text-gray-900 mb-4">
                             {discussion.title}
                           </h1>
                           
@@ -244,7 +244,7 @@ const DiscussionDetailsModal: React.FC<DiscussionDetailsModalProps> = ({
                     {/* Answers Section */}
                     {discussion.answers && discussion.answers.length > 0 && (
                       <div>
-                        <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                        <h3 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
                           <MessageCircle className="w-6 h-6 mr-2" />
                           Answers ({discussion.answers.length})
                         </h3>

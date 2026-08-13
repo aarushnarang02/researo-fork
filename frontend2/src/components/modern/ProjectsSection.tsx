@@ -395,23 +395,23 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
   return (
     <div className="space-y-6">
       {/* Header card */}
-      <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
-        <div className="p-6" style={{ background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+        <div className="p-6" style={{ background: 'linear-gradient(135deg, #ECFDF3 0%, #D1FADF 100%)' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, #16a34a, #15803d)' }}>
-                <Briefcase className="h-[1.3rem] w-[1.3rem] text-white" />
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, #12B76A, #15803d)' }}>
+                <Briefcase className="h-5 w-5 text-white" />
               </div>
               <div>
-                <h2 className="text-[1.38rem] font-cal font-bold text-green-900">Projects</h2>
-                <p className="text-[1.09rem] text-green-700/70">Browse and manage project opportunities</p>
+                <h2 className="text-3xl font-display font-semibold text-green-900">Projects</h2>
+                <p className="text-lg text-green-700/70">Browse and manage project opportunities</p>
               </div>
             </div>
             {canCreateProject && (
               <button
                 onClick={() => setCreatingProject(true)}
                 className="flex items-center space-x-2 px-5 py-2 text-white rounded-full transition-colors font-medium"
-                style={{ background: 'linear-gradient(135deg, #F5A623, #e8941a)' }}
+                style={{ background: 'linear-gradient(135deg, #DDB03A, #DDB03A)' }}
               >
                 <Plus className="h-4 w-4" />
                 <span>Create Project</span>
@@ -423,7 +423,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
         <div className="px-6 py-4 flex items-center gap-3">
           <button
             onClick={() => setActiveTab('browse')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold transition-colors ${
               activeTab === 'browse'
                 ? 'bg-green-700 text-white shadow-sm'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -434,7 +434,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
           </button>
           <button
             onClick={() => setActiveTab('my-projects')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold transition-colors ${
               activeTab === 'my-projects'
                 ? 'bg-green-700 text-white shadow-sm'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -447,7 +447,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
       </div>
 
       {/* Content card */}
-      <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
       <div className="p-6">
         {activeTab === 'browse' ? (
           <>
@@ -460,7 +460,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
                   placeholder="Search projects by topic, tags, or creator..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+                  className="w-full pl-10 pr-4 py-3 border border-navy-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-600/20 focus:border-navy-600"
                 />
               </div>
               <button
@@ -579,23 +579,23 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
                             };
                             const s = sMap[project.status?.toUpperCase()] ?? { pill: 'bg-gray-100 text-gray-600', dot: 'bg-gray-400' };
                             return (
-                              <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.83rem] font-medium ${s.pill}`}>
+                              <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium ${s.pill}`}>
                                 <span className={`w-1.5 h-1.5 rounded-full ${s.dot}`} />
                                 {project.status}
                               </span>
                             );
                           })()}
-                          <h3 className="text-[1.38rem] font-semibold text-gray-900 mt-1 break-words line-clamp-2">
+                          <h3 className="text-3xl font-semibold text-gray-900 mt-1 break-words line-clamp-2">
                             {project.topic || 'Untitled Project'}
                           </h3>
-                          <p className="text-[1.09rem] text-teal-600">
+                          <p className="text-lg text-teal-600">
                             {creator.name} · {creator.subtitle}
                           </p>
                         </div>
                       </div>
 
                       {/* Description */}
-                      <p className="text-[1.09rem] text-gray-600 mt-3 break-words" style={{ wordBreak: 'break-word', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' as const, overflow: 'hidden' }}>
+                      <p className="text-lg text-gray-600 mt-3 break-words" style={{ wordBreak: 'break-word', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' as const, overflow: 'hidden' }}>
                         {truncate(sanitizeText(project.techDescription || project.content || 'No description available'), CONTENT_LIMITS.PROJECT_DESC_DISPLAY)}
                       </p>
 
@@ -603,13 +603,13 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
                       {project.tags && project.tags.length > 0 && (
                         <div className="flex flex-wrap gap-2 mt-3">
                           {project.tags.slice(0, 4).map((tag, i) => (
-                            <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg text-[0.83rem]">
-                              <Hash className="h-[0.85rem] w-[0.85rem]" />
+                            <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg text-sm">
+                              <Hash className="h-3.5 w-3.5" />
                               {tag}
                             </span>
                           ))}
                           {project.tags.length > 4 && (
-                            <span className="px-2.5 py-1 bg-gray-100 text-gray-500 rounded-lg text-[0.83rem]">
+                            <span className="px-2.5 py-1 bg-gray-100 text-gray-500 rounded-lg text-sm">
                               +{project.tags.length - 4} more
                             </span>
                           )}
@@ -633,8 +633,8 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
                                   {item.icon}
                                 </div>
                                 <div className="min-w-0">
-                                  <p className="text-[0.72rem] text-gray-500 font-medium uppercase tracking-wide">{item.label}</p>
-                                  <p className={`text-[0.88rem] font-semibold truncate ${item.valueClass || 'text-gray-900'}`}>{item.value}</p>
+                                  <p className="text-xs text-gray-500 font-medium uppercase tracking-wide">{item.label}</p>
+                                  <p className={`text-base font-semibold truncate ${item.valueClass || 'text-gray-900'}`}>{item.value}</p>
                                 </div>
                               </div>
                             ))}
@@ -646,28 +646,28 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
                       <div className="flex items-center gap-3 mt-4">
                         <button
                           onClick={() => handleViewProject(project)}
-                          className="flex items-center space-x-1.5 px-4 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-colors text-[0.92rem]"
+                          className="flex items-center space-x-1.5 px-4 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-colors text-base"
                         >
-                          <Eye className="h-[1.05rem] w-[1.05rem]" />
+                          <Eye className="h-4 w-4" />
                           <span>View Details</span>
                         </button>
                         {canApply(project) ? (
                           <button
                             onClick={() => handleApply(project)}
-                            className="flex items-center space-x-1.5 px-5 py-2 text-white rounded-full transition-colors text-[0.92rem] font-medium"
-                            style={{ background: 'linear-gradient(135deg, #F5A623, #e8941a)' }}
+                            className="flex items-center space-x-1.5 px-5 py-2 text-white rounded-full transition-colors text-base font-medium"
+                            style={{ background: 'linear-gradient(135deg, #DDB03A, #DDB03A)' }}
                           >
-                            <Send className="h-[1.05rem] w-[1.05rem]" />
+                            <Send className="h-4 w-4" />
                             <span>Apply Now</span>
                           </button>
                         ) : hasApplied ? (
-                          <span className="flex items-center space-x-1.5 px-4 py-2 bg-green-100 text-green-700 rounded-full text-[0.92rem] font-medium">
-                            <CheckCircle className="h-[1.05rem] w-[1.05rem]" />
+                          <span className="flex items-center space-x-1.5 px-4 py-2 bg-green-100 text-green-700 rounded-full text-base font-medium">
+                            <CheckCircle className="h-4 w-4" />
                             <span>Applied</span>
                           </span>
                         ) : deadlinePassed ? (
-                          <span className="flex items-center space-x-1.5 px-4 py-2 bg-gray-100 text-gray-500 rounded-full text-[0.92rem]">
-                            <AlertCircle className="h-[1.05rem] w-[1.05rem]" />
+                          <span className="flex items-center space-x-1.5 px-4 py-2 bg-gray-100 text-gray-500 rounded-full text-base">
+                            <AlertCircle className="h-4 w-4" />
                             <span>Deadline Passed</span>
                           </span>
                         ) : null}
@@ -684,10 +684,10 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
             {/* Created Projects Section - For professors, businesses, and students */}
             {(currentUser?.role === 'professor' || currentUser?.role === 'business' || currentUser?.role === 'student') && (
               <div>
-                <h3 className="text-[1.15rem] font-semibold text-gray-900 mb-4 flex items-center space-x-2 font-cal">
-                  <FileText className="h-[1.15rem] w-[1.15rem] text-green-600" />
+                <h3 className="text-2xl font-semibold text-gray-900 mb-4 flex items-center space-x-2 font-display">
+                  <FileText className="h-5 w-5 text-green-600" />
                   <span>Projects I Created</span>
-                  <span className="px-2 py-0.5 bg-amber-100 text-amber-600 rounded-full text-[0.85rem]">
+                  <span className="px-2 py-0.5 bg-amber-100 text-amber-600 rounded-full text-base">
                     {myCreatedProjects.length}
                   </span>
                 </h3>
@@ -723,27 +723,27 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
                       >
                         <div className="flex items-center justify-between">
                           <div>
-                            <h4 className="font-semibold text-[1.05rem] text-gray-900">{project.topic || 'Untitled'}</h4>
-                            <p className="text-[0.9rem] text-gray-500">
+                            <h4 className="font-semibold text-lg text-gray-900">{project.topic || 'Untitled'}</h4>
+                            <p className="text-base text-gray-500">
                               {getCategoryLabel(project.category)} • Created {new Date(project.createdAt).toLocaleDateString()}
                             </p>
                           </div>
                           <div className="flex items-center space-x-3">
-                            <span className={`px-2.5 py-1 rounded-full text-[0.82rem] font-medium ${getStatusColor(project.status)}`}>
+                            <span className={`px-2.5 py-1 rounded-full text-sm font-medium ${getStatusColor(project.status)}`}>
                               {project.status}
                             </span>
                             <button
                               onClick={() => handleViewProject(project)}
                               className="text-gray-400 hover:text-gray-600"
                             >
-                              <Eye className="h-[1.15rem] w-[1.15rem]" />
+                              <Eye className="h-5 w-5" />
                             </button>
                             <button
                               onClick={() => {
                                 if (onManage) onManage(project.id);
                                 else navigate(`/projects/manage/${project.id}`);
                               }}
-                              className="flex items-center gap-1.5 px-3.5 py-2 bg-green-600 hover:bg-green-700 text-white text-[0.85rem] font-semibold rounded-lg transition-colors"
+                              className="flex items-center gap-1.5 px-3.5 py-2 bg-green-600 hover:bg-green-700 text-white text-base font-semibold rounded-lg transition-colors"
                             >
                               <FolderOpen className="h-4 w-4" />
                               Enter Workspace
@@ -751,9 +751,9 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
                           </div>
                         </div>
                         {/* Applications count */}
-                        <div className="flex items-center space-x-4 mt-3 text-[0.9rem] text-gray-500">
+                        <div className="flex items-center space-x-4 mt-3 text-base text-gray-500">
                           <span className="flex items-center space-x-1.5">
-                            <Users className="h-[1.05rem] w-[1.05rem]" />
+                            <Users className="h-4 w-4" />
                             <span>
                               {(project.professorApplications?.length || 0) +
                                 (project.studentApplications?.length || 0) +
@@ -770,10 +770,10 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
 
             {/* Applied Projects Section */}
             <div>
-              <h3 className="text-[1.15rem] font-semibold text-gray-900 mb-4 flex items-center space-x-2 font-cal">
-                <Send className="h-[1.15rem] w-[1.15rem] text-blue-600" />
+              <h3 className="text-2xl font-semibold text-gray-900 mb-4 flex items-center space-x-2 font-display">
+                <Send className="h-5 w-5 text-blue-600" />
                 <span>Projects I Applied To</span>
-                <span className="px-2 py-0.5 bg-blue-100 text-blue-600 rounded-full text-[0.85rem]">
+                <span className="px-2 py-0.5 bg-blue-100 text-blue-600 rounded-full text-base">
                   {myAppliedProjects.length}
                 </span>
               </h3>
@@ -835,12 +835,12 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
                               )}
                             </div>
                             <div className="min-w-0">
-                              <h4 className="font-semibold text-[1.05rem] text-gray-900 truncate">{project.topic || 'Untitled'}</h4>
-                              <p className="text-[0.9rem] text-gray-500">{creator.name}</p>
+                              <h4 className="font-semibold text-lg text-gray-900 truncate">{project.topic || 'Untitled'}</h4>
+                              <p className="text-base text-gray-500">{creator.name}</p>
                             </div>
                           </div>
                           {/* Application status badge */}
-                          <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[0.82rem] font-medium shrink-0 ${cfg.bg} ${cfg.text}`}>
+                          <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-sm font-medium shrink-0 ${cfg.bg} ${cfg.text}`}>
                             <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
                             {cfg.label}
                           </div>
@@ -849,22 +849,22 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
                         {/* Status message */}
                         <div className="mt-3">
                           {isAccepted && (
-                            <p className="text-[0.9rem] text-green-700 mb-3">
+                            <p className="text-base text-green-700 mb-3">
                               Congratulations! You've been accepted. You can now access the project workspace, upload files, view checkpoints, and collaborate with the team.
                             </p>
                           )}
                           {isInReview && (
-                            <p className="text-[0.9rem] text-blue-600 mb-3">
+                            <p className="text-base text-blue-600 mb-3">
                               Your application is being reviewed by the project team. You'll be notified once a decision is made.
                             </p>
                           )}
                           {!isAccepted && !isInReview && !isRejected && (
-                            <p className="text-[0.9rem] text-amber-600 mb-3">
+                            <p className="text-base text-amber-600 mb-3">
                               Your application is awaiting review. The project team will get back to you soon.
                             </p>
                           )}
                           {isRejected && (
-                            <p className="text-[0.9rem] text-amber-600 mb-1">
+                            <p className="text-base text-amber-600 mb-1">
                               Your application was not selected for this project. Keep exploring other opportunities!
                             </p>
                           )}
@@ -872,13 +872,13 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
 
                         {/* Applied date + action */}
                         <div className="flex items-center justify-between mt-2">
-                          <span className="text-[0.82rem] text-gray-400">
+                          <span className="text-sm text-gray-400">
                             Applied {project.appliedAt ? new Date(project.appliedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : new Date(project.createdAt).toLocaleDateString()}
                           </span>
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => handleViewProject(project)}
-                              className="text-[0.85rem] text-gray-500 hover:text-gray-700 flex items-center gap-1.5"
+                              className="text-base text-gray-500 hover:text-gray-700 flex items-center gap-1.5"
                             >
                               <Eye className="h-4 w-4" />
                               Details
@@ -886,7 +886,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentUser, shouldCr
                             {isAccepted && (
                               <button
                                 onClick={() => navigate(`/dashboard?tab=projects&project=${project.id}`)}
-                                className="flex items-center gap-1.5 px-3.5 py-2 bg-green-600 hover:bg-green-700 text-white text-[0.85rem] font-semibold rounded-lg transition-colors"
+                                className="flex items-center gap-1.5 px-3.5 py-2 bg-green-600 hover:bg-green-700 text-white text-base font-semibold rounded-lg transition-colors"
                               >
                                 <FolderOpen className="h-4 w-4" />
                                 Enter Workspace
@@ -1042,10 +1042,10 @@ const ApplyProjectModal: React.FC<ApplyProjectModalProps> = ({ project, currentU
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl w-full max-w-lg">
         {/* Header */}
-        <div className="p-6 text-white rounded-t-2xl" style={{ background: 'linear-gradient(135deg, #16a34a, #15803d)' }}>
+        <div className="p-6 text-white rounded-t-2xl" style={{ background: 'linear-gradient(135deg, #12B76A, #15803d)' }}>
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-bold font-cal">Apply to Project</h2>
+              <h2 className="text-xl font-semibold font-display">Apply to Project</h2>
               <p className="text-white/80 text-sm mt-1">{project.topic}</p>
             </div>
             <button onClick={onClose} className="text-white/80 hover:text-white">
@@ -1131,7 +1131,7 @@ const ApplyProjectModal: React.FC<ApplyProjectModalProps> = ({ project, currentU
               type="submit"
               disabled={loading}
               className="px-6 py-2 text-white rounded-lg transition-colors font-medium disabled:opacity-50"
-              style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+              style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
             >
               {loading ? 'Submitting...' : 'Submit Application'}
             </button>
@@ -1273,10 +1273,10 @@ const EditProjectModal: React.FC<EditProjectModalProps> = ({ project, currentUse
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl w-full max-w-4xl my-8">
-        <div className="p-6 text-white rounded-t-2xl" style={{ background: 'linear-gradient(135deg, #16a34a, #15803d)' }}>
+        <div className="p-6 text-white rounded-t-2xl" style={{ background: 'linear-gradient(135deg, #12B76A, #15803d)' }}>
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-bold font-cal">Edit Project</h2>
+              <h2 className="text-2xl font-semibold font-display">Edit Project</h2>
               <p className="text-white/80 mt-1">Update your project details</p>
             </div>
             <button onClick={onClose} className="text-white/80 hover:text-white">
@@ -1557,7 +1557,7 @@ const EditProjectModal: React.FC<EditProjectModalProps> = ({ project, currentUse
               type="submit"
               disabled={loading}
               className="px-6 py-2 text-white rounded-lg transition-colors font-medium disabled:opacity-50 flex items-center space-x-2"
-              style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+              style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
             >
               <span>{loading ? 'Updating...' : 'Update Project'}</span>
             </button>
@@ -1717,7 +1717,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="p-6 text-white" style={{ background: 'linear-gradient(135deg, #16a34a, #15803d)' }}>
+        <div className="p-6 text-white" style={{ background: 'linear-gradient(135deg, #12B76A, #15803d)' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="w-14 h-14 rounded-full overflow-hidden bg-white/20">
@@ -1725,12 +1725,12 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                   <img src={creator.avatar} alt={creator.name} className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <span className="text-white text-xl font-bold">{creator.name[0]?.toUpperCase()}</span>
+                    <span className="text-white text-xl font-semibold">{creator.name[0]?.toUpperCase()}</span>
                   </div>
                 )}
               </div>
               <div className="min-w-0">
-                <h2 className="text-xl font-bold break-words" style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>{sanitizeText(project.topic || 'Untitled Project')}</h2>
+                <h2 className="text-xl font-semibold break-words" style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>{sanitizeText(project.topic || 'Untitled Project')}</h2>
                 <p className="text-white/80 text-sm">{creator.name} • {creator.type}</p>
               </div>
             </div>
@@ -1956,7 +1956,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                     else window.location.href = `/projects/manage/${project.id}`;
                   }}
                   className="px-4 py-2 text-white rounded-lg transition-colors font-medium flex items-center space-x-2"
-                  style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+                  style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
                 >
                   <Settings className="h-4 w-4" />
                   <span>Manage</span>
@@ -1970,7 +1970,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                   else window.location.href = `/projects/manage/${project.id}`;
                 }}
                 className="px-4 py-2 text-white rounded-lg transition-colors font-medium flex items-center space-x-2"
-                style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+                style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
               >
                 <Settings className="h-4 w-4" />
                 <span>View Project Workspace</span>
@@ -1982,7 +1982,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                   <button
                     onClick={onApply}
                     className="px-6 py-2 text-white rounded-lg transition-colors font-medium flex items-center space-x-2"
-                    style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+                    style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
                   >
                     <Send className="h-4 w-4" />
                     <span>Apply Now</span>
@@ -2007,7 +2007,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                   <AlertCircle className="h-6 w-6 text-amber-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900">Delete Project?</h3>
+                  <h3 className="text-lg font-semibold text-gray-900">Delete Project?</h3>
                   <p className="text-sm text-gray-600">This action cannot be undone</p>
                 </div>
               </div>
@@ -2028,7 +2028,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                   onClick={handleDelete}
                   disabled={deleting}
                   className="px-4 py-2 text-white rounded-lg transition-colors font-medium flex items-center space-x-2 disabled:opacity-50"
-                  style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+                  style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
                 >
                   <Trash2 className="h-4 w-4" />
                   <span>{deleting ? 'Deleting...' : 'Delete Project'}</span>

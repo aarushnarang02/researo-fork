@@ -217,7 +217,7 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
     return (
       <article
         key={post.id}
-        className="bg-white rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5"
+        className="bg-white rounded-3xl border border-navy-300 overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5"
         style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}
       >
         {/* Header */}
@@ -229,7 +229,7 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
                   <img src={post.author.avatar} alt={post.author.name} className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500 to-amber-600">
-                    <span className="text-white font-bold text-[1.13rem]">
+                    <span className="text-white font-semibold text-2xl">
                       {post.author?.name?.[0]?.toUpperCase() || 'U'}
                     </span>
                   </div>
@@ -237,10 +237,10 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="font-bold text-[1.13rem] text-gray-900 hover:text-amber-600 cursor-pointer transition-colors">
+                  <h3 className="font-semibold text-2xl text-gray-900 hover:text-amber-600 cursor-pointer transition-colors">
                     {post.author?.name || 'Unknown'}
                   </h3>
-                  <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[0.92rem] font-semibold flex-shrink-0 ${
+                  <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-base font-semibold flex-shrink-0 ${
                     post.authorType === 'PROFESSOR' ? 'bg-purple-100 text-purple-700' :
                     post.authorType === 'BUSINESS'  ? 'bg-green-100 text-green-700' :
                                                       'bg-blue-100 text-blue-700'
@@ -248,8 +248,8 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
                     {post.authorType?.toLowerCase()}
                   </span>
                 </div>
-                <p className="text-[0.92rem] text-teal-600 mt-0.5 line-clamp-1">{post.author?.subtitle}</p>
-                <p className="text-[0.83rem] text-gray-400 mt-0.5">
+                <p className="text-base text-teal-600 mt-0.5 line-clamp-1">{post.author?.subtitle}</p>
+                <p className="text-sm text-gray-400 mt-0.5">
                   {getTimeAgo(post.createdAt)}
                   {post.savedAt && (
                     <span className="ml-2 text-amber-500 font-medium">• Saved {getTimeAgo(post.savedAt)}</span>
@@ -270,7 +270,7 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
         {/* Content */}
         {post.content && (
           <div className="px-6 pb-4">
-            <p className="text-[1.09rem] text-gray-900 leading-relaxed whitespace-pre-line line-clamp-4">
+            <p className="text-lg text-gray-900 leading-relaxed whitespace-pre-line line-clamp-4">
               {post.content}
             </p>
           </div>
@@ -318,34 +318,34 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
             <div className="flex items-center gap-1">
               <button
                 onClick={() => toggleLike(post.id)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-[1.09rem] font-semibold transition-all duration-200 ${
+                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-lg font-semibold transition-all duration-200 ${
                   isLiked ? 'text-amber-600 bg-amber-50' : 'text-gray-500 hover:text-amber-600 hover:bg-amber-50'
                 }`}
               >
-                <Heart className={`h-[1.21rem] w-[1.21rem] ${isLiked ? 'fill-current' : ''}`} />
+                <Heart className={`h-5 w-5 ${isLiked ? 'fill-current' : ''}`} />
                 <span>{post.likesCount || 0}</span>
               </button>
               <button
                 onClick={() => setActiveCommentPostId(isCommentsOpen ? null : post.id)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-[1.09rem] font-semibold transition-all duration-200 ${
+                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-lg font-semibold transition-all duration-200 ${
                   isCommentsOpen ? 'text-blue-600 bg-blue-50' : 'text-gray-500 hover:text-blue-600 hover:bg-blue-50'
                 }`}
               >
-                <MessageCircle className="h-[1.21rem] w-[1.21rem]" />
+                <MessageCircle className="h-5 w-5" />
                 <span>{post.commentsCount || 0}</span>
               </button>
             </div>
             <button
               onClick={() => unsaveItem(post.id)}
-              className="flex items-center gap-2 px-4 py-2 rounded-full text-[0.92rem] font-semibold text-amber-600 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition-all duration-200"
+              className="flex items-center gap-2 px-4 py-2 rounded-full text-base font-semibold text-amber-600 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition-all duration-200"
             >
-              <Bookmark className="h-[1.09rem] w-[1.09rem] fill-current" />
+              <Bookmark className="h-4 w-4 fill-current" />
               <span>Saved</span>
             </button>
           </div>
           {isCommentsOpen && (
             <div className="mt-3 pt-3 border-t border-gray-100">
-              <a href={`/posts/${post.id}`} className="text-[1.09rem] text-amber-600 hover:underline font-medium">
+              <a href={`/posts/${post.id}`} className="text-lg text-amber-600 hover:underline font-medium">
                 View post to add a comment →
               </a>
             </div>
@@ -361,11 +361,11 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
     const CreatorIcon = creator.icon;
 
     const avatarRing: Record<string, string> = {
-      professor: 'linear-gradient(135deg, #c4b5fd, #a78bfa)',
-      business:  'linear-gradient(135deg, #6ee7b7, #34d399)',
-      student:   'linear-gradient(135deg, #93c5fd, #60a5fa)',
+      professor: 'linear-gradient(135deg, #BBCEE4, #BBCEE4)',
+      business:  'linear-gradient(135deg, #6CE9A6, #32D583)',
+      student:   'linear-gradient(135deg, #BBCEE4, #2F5A8C)',
     };
-    const ring = avatarRing[creator.type] ?? 'linear-gradient(135deg, #fcd34d, #F5A623)';
+    const ring = avatarRing[creator.type] ?? 'linear-gradient(135deg, #EBCB70, #DDB03A)';
 
     const statusStyles: Record<string, { pill: string; dot: string }> = {
       OPEN:      { pill: 'bg-green-50 text-green-700',   dot: 'bg-green-500' },
@@ -395,7 +395,7 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
     return (
       <article
         key={project.id}
-        className="bg-white rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5"
+        className="bg-white rounded-3xl border border-navy-300 overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5"
         style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}
       >
         {/* Header */}
@@ -408,28 +408,28 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
                     <img src={creator.avatar} alt={creator.name} className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500 to-amber-600">
-                      <span className="text-white font-bold text-[1.13rem]">{creator.name[0]?.toUpperCase()}</span>
+                      <span className="text-white font-semibold text-2xl">{creator.name[0]?.toUpperCase()}</span>
                     </div>
                   )}
                 </div>
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h3 className="font-bold text-[1.13rem] text-gray-900 hover:text-amber-600 cursor-pointer transition-colors">
+                  <h3 className="font-semibold text-2xl text-gray-900 hover:text-amber-600 cursor-pointer transition-colors">
                     {creator.name}
                   </h3>
-                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.92rem] font-semibold flex-shrink-0 ${
+                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-base font-semibold flex-shrink-0 ${
                     creator.type === 'professor' ? 'bg-purple-100 text-purple-700' :
                     creator.type === 'business'  ? 'bg-green-100 text-green-700' :
                                                    'bg-blue-100 text-blue-700'
                   }`}>
-                    <CreatorIcon className="h-[1.09rem] w-[1.09rem]" />
+                    <CreatorIcon className="h-4 w-4" />
                     <span className="capitalize">{creator.type}</span>
                   </span>
                 </div>
-                <p className="text-[0.92rem] text-teal-600 mt-0.5 line-clamp-1">{creator.subtitle}</p>
-                <p className="text-[0.83rem] text-teal-500 mt-0.5 flex items-center gap-1.5">
-                  <Briefcase className="h-[0.95rem] w-[0.95rem] flex-shrink-0" />
+                <p className="text-base text-teal-600 mt-0.5 line-clamp-1">{creator.subtitle}</p>
+                <p className="text-sm text-teal-500 mt-0.5 flex items-center gap-1.5">
+                  <Briefcase className="h-4 w-4 flex-shrink-0" />
                   <span>Project • {getTimeAgo(project.createdAt)}</span>
                   {project.savedAt && (
                     <span className="text-amber-500 font-medium">• Saved {getTimeAgo(project.savedAt)}</span>
@@ -438,7 +438,7 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
               </div>
             </div>
             <div className="flex items-center gap-2 flex-shrink-0">
-              <span className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[0.92rem] font-bold ${statusStyle.pill}`}>
+              <span className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-base font-semibold ${statusStyle.pill}`}>
                 <span className={`w-2 h-2 rounded-full flex-shrink-0 ${statusStyle.dot}`} />
                 {project.status}
               </span>
@@ -455,10 +455,10 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
 
         {/* Title + Description */}
         <div className="px-6 pb-4">
-          <h4 className="text-[1.38rem] font-bold text-gray-900 mb-2.5 hover:text-amber-600 cursor-pointer transition-colors leading-snug line-clamp-2">
+          <h4 className="text-3xl font-semibold text-gray-900 mb-2.5 hover:text-amber-600 cursor-pointer transition-colors leading-snug line-clamp-2">
             {project.topic || 'Untitled Project'}
           </h4>
-          <p className="text-[1.09rem] text-gray-600 leading-relaxed line-clamp-3">
+          <p className="text-lg text-gray-600 leading-relaxed line-clamp-3">
             {project.content || project.techDescription || 'No description available'}
           </p>
         </div>
@@ -470,14 +470,14 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
               {project.tags.slice(0, 5).map((tag, index) => (
                 <span
                   key={index}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-[0.92rem] text-gray-600 font-medium hover:border-amber-300 hover:text-amber-700 hover:bg-amber-50 cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-base text-gray-600 font-medium hover:border-amber-300 hover:text-amber-700 hover:bg-amber-50 cursor-pointer transition-colors"
                 >
-                  <Hash className="h-[0.9rem] w-[0.9rem]" />
+                  <Hash className="h-3.5 w-3.5" />
                   {tag}
                 </span>
               ))}
               {project.tags.length > 5 && (
-                <span className="px-2.5 py-1.5 text-[0.83rem] text-gray-400">+{project.tags.length - 5} more</span>
+                <span className="px-2.5 py-1.5 text-sm text-gray-400">+{project.tags.length - 5} more</span>
               )}
             </div>
           </div>
@@ -492,8 +492,8 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
                   {item.icon}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[0.83rem] text-gray-500 font-medium">{item.label}</p>
-                  <p className={`text-[1.05rem] font-bold truncate ${item.valueClass}`}>{item.value}</p>
+                  <p className="text-sm text-gray-500 font-medium">{item.label}</p>
+                  <p className={`text-lg font-semibold truncate ${item.valueClass}`}>{item.value}</p>
                 </div>
               </div>
             ))}
@@ -503,22 +503,22 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
         {/* Open To */}
         {project.allowedApplicantTypes && project.allowedApplicantTypes.length > 0 && (
           <div className="px-6 pb-5 flex items-center gap-3 flex-wrap">
-            <span className="text-[0.83rem] font-bold text-gray-400 uppercase tracking-widest">Open to:</span>
+            <span className="text-sm font-semibold text-gray-400 uppercase tracking-widest">Open to:</span>
             {project.allowedApplicantTypes.includes('STUDENT') && (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-amber-50 text-amber-600 border border-amber-200 rounded-full text-[0.92rem] font-semibold">
-                <GraduationCap className="h-[1.09rem] w-[1.09rem]" />
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-amber-50 text-amber-600 border border-amber-200 rounded-full text-base font-semibold">
+                <GraduationCap className="h-4 w-4" />
                 Students
               </span>
             )}
             {project.allowedApplicantTypes.includes('PROFESSOR') && (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-purple-50 text-purple-600 border border-purple-200 rounded-full text-[0.92rem] font-semibold">
-                <User className="h-[1.09rem] w-[1.09rem]" />
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-purple-50 text-purple-600 border border-purple-200 rounded-full text-base font-semibold">
+                <User className="h-4 w-4" />
                 Professors
               </span>
             )}
             {project.allowedApplicantTypes.includes('BUSINESS') && (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-green-50 text-green-600 border border-green-200 rounded-full text-[0.92rem] font-semibold">
-                <Building2 className="h-[1.09rem] w-[1.09rem]" />
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-green-50 text-green-600 border border-green-200 rounded-full text-base font-semibold">
+                <Building2 className="h-4 w-4" />
                 Industries
               </span>
             )}
@@ -528,15 +528,15 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
         {/* Actions */}
         <div className="px-6 py-4 border-t border-gray-100">
           <div className="flex items-center justify-between">
-            <button className="flex items-center gap-2 px-3 py-2 rounded-xl text-[1.09rem] font-semibold text-gray-500 hover:text-amber-600 hover:bg-amber-50 transition-all duration-200">
-              <Eye className="h-[1.21rem] w-[1.21rem]" />
+            <button className="flex items-center gap-2 px-3 py-2 rounded-xl text-lg font-semibold text-gray-500 hover:text-amber-600 hover:bg-amber-50 transition-all duration-200">
+              <Eye className="h-5 w-5" />
               <span>View Details</span>
             </button>
             <button
               onClick={() => unsaveItem(project.id)}
-              className="flex items-center gap-2 px-4 py-2 rounded-full text-[0.92rem] font-semibold text-amber-600 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition-all duration-200"
+              className="flex items-center gap-2 px-4 py-2 rounded-full text-base font-semibold text-amber-600 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition-all duration-200"
             >
-              <Bookmark className="h-[1.09rem] w-[1.09rem] fill-current" />
+              <Bookmark className="h-4 w-4 fill-current" />
               <span>Saved</span>
             </button>
           </div>
@@ -553,7 +553,7 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="bg-white rounded-3xl p-6" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+        <div className="bg-white rounded-3xl border border-navy-300 p-6" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
           <div className="flex items-center gap-4">
             <div className="w-11 h-11 bg-amber-200 rounded-xl animate-pulse" />
             <div className="space-y-2">
@@ -563,7 +563,7 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
           </div>
         </div>
         {[1, 2, 3].map(i => (
-          <div key={i} className="bg-white rounded-3xl p-6 animate-pulse" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+          <div key={i} className="bg-white rounded-3xl border border-navy-300 p-6 animate-pulse" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
             <div className="flex items-start gap-4">
               <div className="w-14 h-14 bg-gray-200 rounded-full flex-shrink-0" />
               <div className="flex-1 space-y-3">
@@ -583,18 +583,18 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
     <div className="space-y-6">
       {/* Page header card */}
       <div
-        className="bg-white rounded-3xl overflow-hidden"
+        className="bg-white rounded-3xl border border-navy-300 overflow-hidden"
         style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}
       >
-        <div className="p-6 border-b border-amber-100" style={{ background: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)' }}>
+        <div className="p-6 border-b border-amber-100" style={{ background: 'linear-gradient(135deg, #FDF9EE 0%, #FAF0D4 100%)' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, #F5A623, #e09315)' }}>
-                <Bookmark className="h-[1.3rem] w-[1.3rem] text-white" />
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, #DDB03A, #D4A017)' }}>
+                <Bookmark className="h-5 w-5 text-white" />
               </div>
               <div>
-                <h2 className="text-[1.38rem] font-cal font-bold text-orange-900">Saved Items</h2>
-                <p className="text-[1.09rem] text-orange-700/70">
+                <h2 className="text-3xl font-display font-semibold text-orange-900">Saved Items</h2>
+                <p className="text-lg text-orange-700/70">
                   {savedItems.length} {savedItems.length === 1 ? 'item' : 'items'} saved
                 </p>
               </div>
@@ -609,14 +609,14 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
               <button
                 key={label}
                 onClick={() => setActiveFilter(label)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-[0.92rem] font-semibold transition-all duration-200 ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-base font-semibold transition-all duration-200 ${
                   activeFilter === label
                     ? 'bg-amber-500 text-white shadow-sm'
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
                 <span>{label === 'ALL' ? 'All' : label === 'POST' ? 'Posts' : 'Projects'}</span>
-                <span className={`text-[0.83rem] px-1.5 py-0.5 rounded-full font-bold ${
+                <span className={`text-sm px-1.5 py-0.5 rounded-full font-semibold ${
                   activeFilter === label ? 'bg-white/30 text-white' : 'bg-white text-gray-600'
                 }`}>
                   {count}
@@ -630,14 +630,14 @@ const SavedSection: React.FC<SavedSectionProps> = ({ currentUser }) => {
       {/* Empty state */}
       {filtered.length === 0 && (
         <div
-          className="bg-white rounded-3xl p-16 text-center"
+          className="bg-white rounded-3xl border border-navy-300 p-16 text-center"
           style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}
         >
           <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <Bookmark className="h-8 w-8 text-amber-600" />
           </div>
-          <h3 className="text-[1.38rem] font-bold text-gray-900 mb-2">Nothing saved yet</h3>
-          <p className="text-[1.09rem] text-gray-500">
+          <h3 className="text-3xl font-semibold text-gray-900 mb-2">Nothing saved yet</h3>
+          <p className="text-lg text-gray-500">
             Posts and projects you save will appear here.
           </p>
         </div>

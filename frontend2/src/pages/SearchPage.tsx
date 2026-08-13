@@ -77,7 +77,7 @@ const SearchPage = () => {
   const filteredResults = getFilteredResults();
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-cream">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8">
@@ -89,7 +89,7 @@ const SearchPage = () => {
             Back to Dashboard
           </Link>
           
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-semibold text-gray-900">
             Search Results for "{query}"
           </h1>
           {searchResults && (

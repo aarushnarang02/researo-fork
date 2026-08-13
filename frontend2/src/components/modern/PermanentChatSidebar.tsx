@@ -79,7 +79,7 @@ const PermanentChatSidebar = () => {
       {/* Messages Header */}
       <div className="bg-gradient-to-r from-violet-600 to-purple-600 text-white p-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold">Messages</h2>
+          <h2 className="text-lg font-semibold">Messages</h2>
           <div className="flex items-center space-x-2">
             <MoreHorizontal className="h-5 w-5 cursor-pointer" />
           </div>

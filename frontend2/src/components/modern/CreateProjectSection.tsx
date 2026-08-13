@@ -126,9 +126,9 @@ const CreateProjectSection: React.FC<CreateProjectSectionProps> = ({ currentUser
   };
 
   return (
-    <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+    <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
       {/* Header */}
-      <div className="px-8 py-6 border-b border-green-100" style={{ background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)' }}>
+      <div className="px-8 py-6 border-b border-green-100" style={{ background: 'linear-gradient(135deg, #ECFDF3 0%, #D1FADF 100%)' }}>
         <button
           onClick={onBack}
           className="flex items-center text-gray-600 hover:text-gray-900 mb-4 transition-colors"
@@ -137,11 +137,11 @@ const CreateProjectSection: React.FC<CreateProjectSectionProps> = ({ currentUser
           <span className="font-medium">Back</span>
         </button>
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'linear-gradient(135deg, #16a34a, #15803d)' }}>
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'linear-gradient(135deg, #12B76A, #15803d)' }}>
             <Plus className="h-5 w-5 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 font-cal">Create New Project</h1>
+            <h1 className="text-2xl font-semibold text-gray-900 font-display">Create New Project</h1>
             <p className="text-gray-600 mt-1">Fill in the details to create a new research collaboration project</p>
           </div>
         </div>
@@ -208,7 +208,7 @@ const CreateProjectSection: React.FC<CreateProjectSectionProps> = ({ currentUser
 
           {/* Basic Information */}
           <div className="space-y-6">
-            <h2 className="text-lg font-semibold text-gray-900 pb-2 border-b font-cal">Basic Information</h2>
+            <h2 className="text-lg font-semibold text-gray-900 pb-2 border-b font-display">Basic Information</h2>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">Project Title * <span className="text-gray-400 font-normal">({formData.topic.length}/{CONTENT_LIMITS.PROJECT_TITLE_INPUT})</span></label>
@@ -299,7 +299,7 @@ const CreateProjectSection: React.FC<CreateProjectSectionProps> = ({ currentUser
           {/* Type-specific fields - Tabbed Interface */}
           {collaborationTypes.size > 0 && (
             <div className="space-y-6">
-              <h2 className="text-lg font-semibold text-gray-900 pb-2 border-b font-cal">Applicant-Specific Requirements</h2>
+              <h2 className="text-lg font-semibold text-gray-900 pb-2 border-b font-display">Applicant-Specific Requirements</h2>
 
               {/* Tabs */}
               <div className="border-b border-gray-200">
@@ -450,7 +450,7 @@ const CreateProjectSection: React.FC<CreateProjectSectionProps> = ({ currentUser
             type="submit"
             disabled={loading}
             className="px-6 py-3 text-white rounded-xl transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
-            style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+            style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
           >
             <Save className="h-5 w-5" />
             <span>{loading ? 'Creating...' : 'Create Project'}</span>

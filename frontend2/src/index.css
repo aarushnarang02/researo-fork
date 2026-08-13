@@ -1,5 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cal+Sans&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* Newsreader carries the headline layer, Inter carries the UI.
+   Caveat and Cal Sans were removed: handwriting script over a stock photo is
+   the cliché hero, and Cal Sans is Cal.com's proprietary brand typeface. */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,48 +9,35 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 180 37% 12%;
+    /* Navy spine, mustard accent. See tailwind.config.js for the full
+       rationale and the WCAG numbers behind each stop. */
+    --background: 42 45% 96%; /* cream #F9F6EF */
+    --foreground: 210 53% 11%; /* navy-900 #0D1B2A */
     --card: 0 0% 100%;
-    --card-foreground: 180 37% 12%;
+    --card-foreground: 210 53% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 180 37% 12%;
-    --primary: 37 91% 55%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 37 40% 96%;
-    --secondary-foreground: 180 37% 18%;
-    --muted: 37 30% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 37 40% 96%;
-    --accent-foreground: 180 37% 18%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 37 20% 89%;
-    --input: 37 20% 89%;
-    --ring: 37 91% 55%;
-    --radius: 0.75rem;
-  }
+    --popover-foreground: 210 53% 11%;
 
-  .dark {
-    --background: 180 40% 8%;
-    --foreground: 180 10% 95%;
-    --card: 180 35% 12%;
-    --card-foreground: 180 10% 95%;
-    --popover: 180 40% 8%;
-    --popover-foreground: 180 10% 95%;
-    --primary: 37 91% 55%;
+    --primary: 212 67% 21%; /* navy-600 #12345C — white on it 12.56:1 */
     --primary-foreground: 0 0% 100%;
-    --secondary: 180 30% 17%;
-    --secondary-foreground: 180 10% 95%;
-    --muted: 180 30% 17%;
-    --muted-foreground: 180 15% 65%;
-    --accent: 180 30% 17%;
-    --accent-foreground: 180 10% 95%;
-    --destructive: 0 62.8% 30.6%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 210 30% 20%;
+
+    --muted: 210 33% 96%;
+    --muted-foreground: 212 16% 47%; /* neutral-400 #64768B — 4.66:1 */
+
+    --accent: 43 80% 46%; /* mustard-500 #D4A017 */
+    --accent-foreground: 210 53% 11%; /* navy on mustard — 7.32:1 */
+
+    --destructive: 4 77% 40%; /* danger-600 #B42318 */
     --destructive-foreground: 0 0% 100%;
-    --border: 180 30% 17%;
-    --input: 180 30% 17%;
-    --ring: 37 91% 55%;
+
+    --border: 213 27% 90%;
+    --input: 213 27% 90%;
+    --ring: 212 67% 21%;
+
+    --radius: 0.875rem;
   }
 }
 
@@ -56,229 +45,223 @@
   * {
     @apply border-border;
   }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-ink-600 font-sans text-body antialiased;
+    /* Nothing may push the page sideways. Several pages were overflowing
+       the viewport by up to 152px on a phone. */
+    overflow-x: hidden;
+  }
+
+  /* The type scale, applied once, so pages inherit it instead of each
+     restating a size. Three text colours on light surfaces: ink-900 for
+     headings, ink-600 for body, ink-400 for meta. That is the whole
+     vocabulary.
+
+     Deliberately no colour here. An element rule beats inheritance, so
+     setting one would paint the 54 headings that correctly inherit white
+     from a dark hero, and they would vanish into the background. Colour
+     stays in the markup. */
+  h1, h2 {
+    @apply font-display font-medium;
+    text-wrap: balance;
+  }
+
+  h3, h4, h5, h6 {
+    @apply font-sans font-semibold;
+    text-wrap: balance;
+  }
+
+  h1 { @apply text-h1; }
+  h2 { @apply text-h2; }
+  h3 { @apply text-h3; }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Images must never be the reason a layout breaks. */
+  img, svg, video, canvas {
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-navy-600 ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    @apply bg-mustard-200 text-ink-900;
   }
 }
 
-/* Cal Sans font */
-.font-cal {
-  font-family: 'Cal Sans', 'Inter', system-ui, sans-serif;
-  letter-spacing: 0em;
-  font-weight: 600;
+@layer components {
+  /* Section shell. Replaces the ad hoc max-w-7xl px-4 repeated per page,
+     and is where the horizontal padding is guaranteed on small screens. */
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .shell-narrow {
+    @apply mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Eyebrow label above a heading. */
+  .eyebrow {
+    @apply text-caption font-medium uppercase text-mustard-600;
+  }
+
+  .display-title {
+    @apply font-display font-medium text-ink-900 text-[2rem] leading-[1.1] tracking-[-0.02em] sm:text-[2.5rem] lg:text-display;
+  }
+
+  .lede {
+    @apply text-body-lg text-ink-400;
+  }
 }
 
+/* ── Animation utilities ─────────────────────────────────────────────────── */
 
-/* Upgrade all flat primary buttons to gradient */
-button.bg-amber-500,
-a.bg-amber-500,
-button.bg-orange-500,
-a.bg-orange-500 {
-  background: linear-gradient(135deg, #F5A623, #D4871A) !important;
-}
-button.bg-amber-500:hover,
-a.bg-amber-500:hover,
-button.bg-orange-500:hover,
-a.bg-orange-500:hover {
-  background: linear-gradient(135deg, #D4871A, #B36B0F) !important;
-}
-
-/* Cal.com card shadow — applies to any bg-white rounded card */
-.bg-white.rounded-2xl.shadow-none,
-.bg-white.rounded-3xl.shadow-none,
-.bg-white.rounded-xl.shadow-none,
-.bg-white.rounded-2xl.border-0,
-.bg-white.rounded-3xl.border-0 {
-  box-shadow: 0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05);
-}
-
-/* Custom Researo Styles */
-
-/* Brand colors for Researo */
-:root {
-  --researo-primary: #DC2626;
-  --researo-secondary: #1C3D3D;
-  --researo-accent: #b91c1c;
-  --researo-text: #1A2B2B;
-  --researo-bg: #ffffff;
-}
-
-/* Custom animations */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
+  50%      { transform: translateY(-12px); }
 }
 
 @keyframes floatSlow {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(3deg); }
+  50%      { transform: translateY(-8px) rotate(3deg); }
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
+  0%   { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
 
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.4); }
-  50% { box-shadow: 0 0 0 12px rgba(245, 166, 35, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.35); }
+  50%      { box-shadow: 0 0 0 12px rgba(212, 160, 23, 0); }
 }
 
 @keyframes gradientShift {
   0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  50%      { background-position: 100% 50%; }
 }
 
 @keyframes spinSlow {
   from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  to   { transform: rotate(360deg); }
 }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
-}
-
-.animate-fade-in-down {
-  animation: fadeInDown 0.6s ease-out forwards;
-}
-
-.animate-slide-in-right {
-  animation: slideInRight 0.8s ease-out forwards;
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: float 4s ease-in-out infinite 1.5s;
-}
+.animate-fade-in-up    { animation: fadeInUp 0.6s ease-out forwards; }
+.animate-fade-in-down  { animation: fadeInDown 0.5s ease-out forwards; }
+.animate-slide-in-right{ animation: slideInRight 0.6s ease-out forwards; }
+.animate-float         { animation: float 4s ease-in-out infinite; }
+.animate-float-slow    { animation: floatSlow 6s ease-in-out infinite; }
+.animate-float-delayed { animation: float 4s ease-in-out infinite 1.5s; }
+.animate-pulse-glow    { animation: pulseGlow 2s ease-in-out infinite; }
+.animate-spin-slow     { animation: spinSlow 8s linear infinite; }
+.animate-gradient      { background-size: 200% 200%; animation: gradientShift 4s ease infinite; }
 
 .animate-shimmer {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, #EDF1F5 25%, #DDE4EC 50%, #EDF1F5 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
 
-.animate-pulse-glow {
-  animation: pulseGlow 2s ease-in-out infinite;
-}
-
-.animate-spin-slow {
-  animation: spinSlow 8s linear infinite;
-}
-
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradientShift 4s ease infinite;
-}
-
-/* Stagger delay utilities */
-.stagger-1 { animation-delay: 0.1s; opacity: 0; }
-.stagger-2 { animation-delay: 0.2s; opacity: 0; }
-.stagger-3 { animation-delay: 0.3s; opacity: 0; }
-.stagger-4 { animation-delay: 0.4s; opacity: 0; }
-.stagger-5 { animation-delay: 0.5s; opacity: 0; }
-.stagger-6 { animation-delay: 0.6s; opacity: 0; }
+.stagger-1 { animation-delay: 0.05s; opacity: 0; }
+.stagger-2 { animation-delay: 0.10s; opacity: 0; }
+.stagger-3 { animation-delay: 0.15s; opacity: 0; }
+.stagger-4 { animation-delay: 0.20s; opacity: 0; }
+.stagger-5 { animation-delay: 0.25s; opacity: 0; }
+.stagger-6 { animation-delay: 0.30s; opacity: 0; }
 .stagger-1.animate-fade-in-up,
 .stagger-2.animate-fade-in-up,
 .stagger-3.animate-fade-in-up,
 .stagger-4.animate-fade-in-up,
 .stagger-5.animate-fade-in-up,
-.stagger-6.animate-fade-in-up {
-  animation-fill-mode: both;
+.stagger-6.animate-fade-in-up { animation-fill-mode: both; }
+
+/* Respect the user's motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .stagger-1, .stagger-2, .stagger-3,
+  .stagger-4, .stagger-5, .stagger-6 { opacity: 1; }
 }
 
-/* Gradient backgrounds */
+/* ── Brand surfaces ──────────────────────────────────────────────────────── */
+
 .researo-gradient {
-  background: linear-gradient(135deg, var(--researo-primary) 0%, var(--researo-accent) 100%);
+  background: linear-gradient(135deg, #12345C 0%, #0D1B2A 100%);
 }
 
 .researo-gradient-text {
-  background: linear-gradient(135deg, var(--researo-primary) 0%, var(--researo-accent) 100%);
+  background: linear-gradient(135deg, #12345C 0%, #2F5A8C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
 
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: var(--researo-primary);
-  border-radius: 3px;
+  background: #B9C4D0;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
 }
+::-webkit-scrollbar-thumb:hover { background: #64768B; background-clip: content-box; }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--researo-accent);
-}
+/* ── Legacy helper classes ───────────────────────────────────────────────── */
+/* Kept because existing markup references them. They now defer to the token
+   system rather than hardcoding their own colours. The `!important` overrides
+   that used to repaint `.bg-amber-500` buttons from here are gone: that rule
+   forced white text onto #F5A623 at 2.03:1, which is unreadable. */
 
-/* Button hover effects */
 .researo-btn-primary {
-  @apply bg-red-600 hover:bg-red-700 text-white font-medium px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg;
+  @apply inline-flex items-center justify-center rounded-md bg-navy-600 px-5 py-2.5 text-body font-medium text-white transition-colors duration-200 hover:bg-navy-700;
 }
 
 .researo-btn-secondary {
-  @apply bg-gray-800 hover:bg-gray-700 text-white font-medium px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg;
+  @apply inline-flex items-center justify-center rounded-md bg-ink-100 px-5 py-2.5 text-body font-medium text-ink-900 transition-colors duration-200 hover:bg-ink-200;
 }
 
 .researo-btn-outline {
-  @apply border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white font-medium px-6 py-3 rounded-lg transition-all duration-300;
+  @apply inline-flex items-center justify-center rounded-md border border-ink-200 bg-white px-5 py-2.5 text-body font-medium text-ink-900 transition-colors duration-200 hover:border-ink-300 hover:bg-ink-50;
 }
 
-/* Card styles */
 .researo-card {
-  @apply bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100;
+  @apply rounded-lg border border-ink-200 bg-white shadow-sm transition-shadow duration-200 hover:shadow-md;
 }
 
-/* Typography */
 .researo-heading {
-  @apply text-slate-800 font-bold;
+  @apply font-display font-medium text-ink-900;
 }
 
 .researo-text {
-  @apply text-gray-700 leading-relaxed;
+  @apply text-ink-600 leading-relaxed;
 }

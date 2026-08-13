@@ -187,7 +187,7 @@ const ProjectManagementSection: React.FC<ProjectManagementSectionProps> = ({ pro
 
   if (loading) {
     return (
-      <div className="bg-white rounded-3xl p-12" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 p-12" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
         <div className="flex items-center justify-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-500 mx-auto mb-4"></div>
           <p className="text-gray-600 font-medium ml-4">Loading project...</p>
@@ -198,15 +198,15 @@ const ProjectManagementSection: React.FC<ProjectManagementSectionProps> = ({ pro
 
   if (error || !project) {
     return (
-      <div className="bg-white rounded-3xl p-12" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 p-12" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
         <div className="text-center">
           <AlertCircle className="h-16 w-16 text-amber-600 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Project Not Found</h2>
+          <h2 className="text-2xl font-semibold text-gray-900 mb-2">Project Not Found</h2>
           <p className="text-gray-600 mb-6">{error || 'This project does not exist or you do not have access to it.'}</p>
           <button
             onClick={onBack}
             className="px-6 py-3 text-white rounded-xl transition-colors font-medium"
-            style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+            style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
           >
             Back to Projects
           </button>
@@ -220,7 +220,7 @@ const ProjectManagementSection: React.FC<ProjectManagementSectionProps> = ({ pro
   return (
     <div className="space-y-6">
       {/* Project Header Card */}
-      <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
         <div className="p-6">
           <button
             onClick={onBack}
@@ -240,13 +240,13 @@ const ProjectManagementSection: React.FC<ProjectManagementSectionProps> = ({ pro
             const s = sMap[project.status?.toUpperCase()] ?? { pill: 'bg-gray-100 text-gray-600', dot: 'bg-gray-400' };
             return (
               <div className="flex items-center gap-3 flex-wrap mb-3">
-                <h1 className="text-[1.75rem] font-bold text-gray-900 leading-tight">{project.topic}</h1>
-                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.92rem] font-semibold ${s.pill}`}>
+                <h1 className="text-4xl font-semibold text-gray-900 leading-tight">{project.topic}</h1>
+                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-base font-semibold ${s.pill}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${s.dot}`} />
                   {project.status}
                 </span>
                 {!isCreator && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.92rem] font-semibold bg-purple-100 text-purple-700">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-base font-semibold bg-purple-100 text-purple-700">
                     <Users className="h-4 w-4" />
                     Team Member
                   </span>
@@ -256,7 +256,7 @@ const ProjectManagementSection: React.FC<ProjectManagementSectionProps> = ({ pro
           })()}
 
           {(project.content || project.techDescription) && (
-            <p className="text-[1.09rem] text-gray-600 line-clamp-3 mb-5">{project.content || project.techDescription}</p>
+            <p className="text-lg text-gray-600 line-clamp-3 mb-5">{project.content || project.techDescription}</p>
           )}
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
@@ -265,9 +265,9 @@ const ProjectManagementSection: React.FC<ProjectManagementSectionProps> = ({ pro
                 <User className="h-5 w-5 text-purple-600" />
               </div>
               <div className="min-w-0">
-                <p className="text-[0.78rem] font-medium text-gray-500 uppercase tracking-wide">Project Lead</p>
-                <p className="text-[0.95rem] font-bold text-gray-900 truncate">{creatorInfo.name}</p>
-                <p className="text-[0.83rem] text-teal-600 truncate">{creatorInfo.organization}</p>
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Project Lead</p>
+                <p className="text-lg font-semibold text-gray-900 truncate">{creatorInfo.name}</p>
+                <p className="text-sm text-teal-600 truncate">{creatorInfo.organization}</p>
               </div>
             </div>
             <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
@@ -275,8 +275,8 @@ const ProjectManagementSection: React.FC<ProjectManagementSectionProps> = ({ pro
                 <Clock className="h-5 w-5 text-amber-600" />
               </div>
               <div>
-                <p className="text-[0.78rem] font-medium text-gray-500 uppercase tracking-wide">Duration</p>
-                <p className="text-[0.95rem] font-bold text-gray-900">{project.duration || 'Not specified'}</p>
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Duration</p>
+                <p className="text-lg font-semibold text-gray-900">{project.duration || 'Not specified'}</p>
               </div>
             </div>
             <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
@@ -284,8 +284,8 @@ const ProjectManagementSection: React.FC<ProjectManagementSectionProps> = ({ pro
                 <Calendar className="h-5 w-5 text-blue-600" />
               </div>
               <div>
-                <p className="text-[0.78rem] font-medium text-gray-500 uppercase tracking-wide">Due Date</p>
-                <p className="text-[0.95rem] font-bold text-gray-900">{project.deadline ? new Date(project.deadline).toLocaleDateString('en-GB') : 'Not set'}</p>
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Due Date</p>
+                <p className="text-lg font-semibold text-gray-900">{project.deadline ? new Date(project.deadline).toLocaleDateString('en-GB') : 'Not set'}</p>
               </div>
             </div>
             <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
@@ -293,8 +293,8 @@ const ProjectManagementSection: React.FC<ProjectManagementSectionProps> = ({ pro
                 <DollarSign className="h-5 w-5 text-green-600" />
               </div>
               <div>
-                <p className="text-[0.78rem] font-medium text-gray-500 uppercase tracking-wide">Funding</p>
-                <p className={`text-[0.95rem] font-bold ${project.isFunded ? 'text-green-600' : 'text-gray-900'}`}>{project.isFunded ? 'Funded' : 'Unfunded'}</p>
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Funding</p>
+                <p className={`text-lg font-semibold ${project.isFunded ? 'text-green-600' : 'text-gray-900'}`}>{project.isFunded ? 'Funded' : 'Unfunded'}</p>
               </div>
             </div>
           </div>
@@ -302,8 +302,8 @@ const ProjectManagementSection: React.FC<ProjectManagementSectionProps> = ({ pro
           {project.tags && project.tags.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag, index) => (
-                <span key={index} className="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg text-[0.83rem] font-medium">
-                  <Hash className="h-[0.85rem] w-[0.85rem]" />
+                <span key={index} className="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg text-sm font-medium">
+                  <Hash className="h-3.5 w-3.5" />
                   {tag}
                 </span>
               ))}
@@ -313,7 +313,7 @@ const ProjectManagementSection: React.FC<ProjectManagementSectionProps> = ({ pro
       </div>
 
       {/* Tabs Card */}
-      <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
         <div className="px-6 py-4 border-b border-gray-100 overflow-x-auto">
           <div className="flex items-center gap-2 min-w-max flex-wrap">
             {tabs.map((tab) => {
@@ -322,7 +322,7 @@ const ProjectManagementSection: React.FC<ProjectManagementSectionProps> = ({ pro
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold whitespace-nowrap transition-colors ${
                     activeTab === tab.id
                       ? 'bg-red-600 text-white shadow-sm'
                       : 'bg-gray-100 text-gray-600 hover:bg-gray-200'

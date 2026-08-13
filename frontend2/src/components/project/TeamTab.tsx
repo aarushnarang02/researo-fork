@@ -369,7 +369,7 @@ const TeamTab: React.FC<TeamTabProps> = ({ project, currentUser }) => {
           <div className="flex items-center justify-between mb-5">
             <div className="flex items-center space-x-2">
               <h3 className="text-lg font-semibold text-gray-900">Applications</h3>
-              <span className="inline-flex items-center justify-center min-w-[24px] h-6 px-2 bg-red-100 text-red-700 rounded-full text-xs font-bold">
+              <span className="inline-flex items-center justify-center min-w-6 h-6 px-2 bg-red-100 text-red-700 rounded-full text-xs font-semibold">
                 {pendingOrReviewApps.length}
               </span>
             </div>
@@ -519,7 +519,7 @@ const TeamTab: React.FC<TeamTabProps> = ({ project, currentUser }) => {
           <div className="flex items-center space-x-2">
             <Users className="h-5 w-5 text-red-500" />
             <h3 className="text-lg font-semibold text-gray-900">Team Members</h3>
-            <span className="inline-flex items-center justify-center min-w-[24px] h-6 px-2 bg-gray-100 text-gray-700 rounded-full text-xs font-bold">
+            <span className="inline-flex items-center justify-center min-w-6 h-6 px-2 bg-gray-100 text-gray-700 rounded-full text-xs font-semibold">
               {members.length}
             </span>
           </div>

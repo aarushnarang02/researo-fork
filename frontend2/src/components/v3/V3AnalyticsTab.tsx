@@ -46,27 +46,27 @@ interface LeagueData {
 }
 
 const LEAGUE_TIERS = [
-  { name: 'Bronze',   color: '#CD7C2F', bg: 'rgba(205,124,47,0.12)',  emoji: '▲', min: 0,    max: 300  },
-  { name: 'Silver',   color: '#9CA3AF', bg: 'rgba(156,163,175,0.12)', emoji: '◆', min: 300,  max: 800  },
-  { name: 'Gold',     color: '#FCD34D', bg: 'rgba(252,211,77,0.12)',  emoji: '★', min: 800,  max: 2000 },
-  { name: 'Platinum', color: '#C084FC', bg: 'rgba(192,132,252,0.12)', emoji: '✦', min: 2000, max: 5000 },
-  { name: 'Diamond',  color: '#67E8F9', bg: 'rgba(103,232,249,0.12)', emoji: '💎', min: 5000, max: Infinity },
+  { name: 'Bronze',   color: '#D4A017', bg: 'rgba(205,124,47,0.12)',  emoji: '▲', min: 0,    max: 300  },
+  { name: 'Silver',   color: '#B9C4D0', bg: 'rgba(156,163,175,0.12)', emoji: '◆', min: 300,  max: 800  },
+  { name: 'Gold',     color: '#EBCB70', bg: 'rgba(252,211,77,0.12)',  emoji: '★', min: 800,  max: 2000 },
+  { name: 'Platinum', color: '#BBCEE4', bg: 'rgba(192,132,252,0.12)', emoji: '✦', min: 2000, max: 5000 },
+  { name: 'Diamond',  color: '#7DD3FC', bg: 'rgba(103,232,249,0.12)', emoji: '💎', min: 5000, max: Infinity },
 ];
 
 const PRIMARY_CATEGORIES = [
-  { key: 'tasksCompleted',    label: 'Tasks Completed',     icon: '✓', pts: 15,  color: '#06B6D4' },
-  { key: 'milestonesCompleted', label: 'Milestones Hit',   icon: '⚑', pts: 20,  color: '#7C3AED' },
-  { key: 'projectsCompleted', label: 'Projects Delivered', icon: '🏁', pts: 50, color: '#10B981' },
-  { key: 'postsCreated',      label: 'Posts Published',    icon: '✎', pts: 5,   color: '#F59E0B' },
-  { key: 'projectsCreated',   label: 'Projects Created',   icon: '⊕', pts: 30,  color: '#EC4899' },
-  { key: 'discussionsStarted',label: 'Discussions Started',icon: '◎', pts: 10,  color: '#8B5CF6' },
+  { key: 'tasksCompleted',    label: 'Tasks Completed',     icon: '✓', pts: 15,  color: '#0284C7' },
+  { key: 'milestonesCompleted', label: 'Milestones Hit',   icon: '⚑', pts: 20,  color: '#2F5A8C' },
+  { key: 'projectsCompleted', label: 'Projects Delivered', icon: '🏁', pts: 50, color: '#12B76A' },
+  { key: 'postsCreated',      label: 'Posts Published',    icon: '✎', pts: 5,   color: '#D4A017' },
+  { key: 'projectsCreated',   label: 'Projects Created',   icon: '⊕', pts: 30,  color: '#2F5A8C' },
+  { key: 'discussionsStarted',label: 'Discussions Started',icon: '◎', pts: 10,  color: '#2F5A8C' },
 ];
 
 const SECONDARY_CATEGORIES = [
-  { key: 'publicationsContributed', label: 'Publications',       icon: '📄', pts: 20, color: '#06B6D4' },
-  { key: 'projectMemberships',      label: 'Team Participations',icon: '👥', pts: 10, color: '#7C3AED' },
-  { key: 'discussionsAnswered',     label: 'Answers Given',      icon: '💬', pts: 8,  color: '#10B981' },
-  { key: 'connectionsAccepted',     label: 'Connections',        icon: '🔗', pts: 2,  color: '#F59E0B' },
+  { key: 'publicationsContributed', label: 'Publications',       icon: '📄', pts: 20, color: '#0284C7' },
+  { key: 'projectMemberships',      label: 'Team Participations',icon: '👥', pts: 10, color: '#2F5A8C' },
+  { key: 'discussionsAnswered',     label: 'Answers Given',      icon: '💬', pts: 8,  color: '#12B76A' },
+  { key: 'connectionsAccepted',     label: 'Connections',        icon: '🔗', pts: 2,  color: '#D4A017' },
 ];
 
 const ACHIEVEMENTS = [
@@ -151,9 +151,9 @@ function Avatar({ src, name, size = 32 }: { src: string | null; name: string; si
 
 function RankMedal({ rank }: { rank: number }) {
   if (rank === 1) return <span style={{ fontSize: '18px' }}>👑</span>;
-  if (rank === 2) return <span style={{ fontSize: '16px', color: '#9CA3AF' }}>◆</span>;
-  if (rank === 3) return <span style={{ fontSize: '16px', color: '#CD7C2F' }}>▲</span>;
-  return <span style={{ fontSize: '12px', color: '#6B7280', fontWeight: 700 }}>#{rank}</span>;
+  if (rank === 2) return <span style={{ fontSize: '16px', color: '#B9C4D0' }}>◆</span>;
+  if (rank === 3) return <span style={{ fontSize: '16px', color: '#D4A017' }}>▲</span>;
+  return <span style={{ fontSize: '12px', color: '#64768B', fontWeight: 700 }}>#{rank}</span>;
 }
 
 const V3AnalyticsTab = ({ currentUser, theme }: Props) => {
@@ -186,7 +186,7 @@ const V3AnalyticsTab = ({ currentUser, theme }: Props) => {
       .finally(() => setLoadingLeague(false));
   }, [userId, userRole]);
 
-  const isDark = theme.bg === '#0D0B1A';
+  const isDark = theme.bg === '#0D1B2A';
   const card = theme.card;
   const border = theme.border;
   const accent = theme.accent;
@@ -245,7 +245,7 @@ const V3AnalyticsTab = ({ currentUser, theme }: Props) => {
       {/* ── Hero / Score Card ── */}
       <div style={{
         ...sectionCard,
-        background: `linear-gradient(135deg, ${isDark ? '#1A1730' : '#FFFFFF'} 0%, ${isDark ? '#13102A' : '#F5F3FF'} 100%)`,
+        background: `linear-gradient(135deg, ${isDark ? '#0D2340' : '#FFFFFF'} 0%, ${isDark ? '#0D1B2A' : '#EFF4FA'} 100%)`,
         position: 'relative',
         overflow: 'hidden',
       }}>
@@ -313,7 +313,7 @@ const V3AnalyticsTab = ({ currentUser, theme }: Props) => {
                     : 'Max tier reached 🎉'}
                 </span>
               </div>
-              <div style={{ height: 8, borderRadius: 99, background: isDark ? 'rgba(255,255,255,0.07)' : '#F3F4F6', overflow: 'hidden' }}>
+              <div style={{ height: 8, borderRadius: 99, background: isDark ? 'rgba(255,255,255,0.07)' : '#EFF4FA', overflow: 'hidden' }}>
                 <div style={{
                   height: '100%',
                   borderRadius: 99,
@@ -334,7 +334,7 @@ const V3AnalyticsTab = ({ currentUser, theme }: Props) => {
               { label: 'Week', value: leagueData ? `W${leagueData.weekNum % 52 + 1}` : '–', color: theme.magenta },
             ].map(({ label, value, color }) => (
               <div key={label} style={{
-                background: isDark ? 'rgba(255,255,255,0.04)' : '#F9F8FF',
+                background: isDark ? 'rgba(255,255,255,0.04)' : '#EFF4FA',
                 borderRadius: '12px',
                 padding: '10px 14px',
                 textAlign: 'center',
@@ -385,7 +385,7 @@ const V3AnalyticsTab = ({ currentUser, theme }: Props) => {
 
                 return (
                   <div key={cat.key} style={{
-                    background: isDark ? 'rgba(255,255,255,0.03)' : '#FAFAFA',
+                    background: isDark ? 'rgba(255,255,255,0.03)' : '#F7F9FB',
                     borderRadius: '14px',
                     padding: '14px 16px',
                     border: `1px solid ${border}`,
@@ -410,7 +410,7 @@ const V3AnalyticsTab = ({ currentUser, theme }: Props) => {
                       <span style={{ fontSize: '12px', color: theme.textSecondary }}>{count} × {cat.pts} pts</span>
                       <span style={{ fontSize: '11px', color: theme.textMuted }}>{count} done</span>
                     </div>
-                    <div style={{ height: 5, borderRadius: 99, background: isDark ? 'rgba(255,255,255,0.06)' : '#EBEBEB', overflow: 'hidden' }}>
+                    <div style={{ height: 5, borderRadius: 99, background: isDark ? 'rgba(255,255,255,0.06)' : '#EDF1F5', overflow: 'hidden' }}>
                       <div style={{
                         height: '100%', borderRadius: 99,
                         background: `linear-gradient(90deg, ${cat.color}, ${cat.color}88)`,
@@ -448,7 +448,7 @@ const V3AnalyticsTab = ({ currentUser, theme }: Props) => {
 
                 return (
                   <div key={cat.key} style={{
-                    background: isDark ? 'rgba(255,255,255,0.03)' : '#FAFAFA',
+                    background: isDark ? 'rgba(255,255,255,0.03)' : '#F7F9FB',
                     borderRadius: '14px',
                     padding: '16px',
                     border: `1px solid ${border}`,
@@ -577,15 +577,15 @@ const V3AnalyticsTab = ({ currentUser, theme }: Props) => {
                     background: isMe
                       ? `linear-gradient(90deg, ${league.color}18, ${accent}10)`
                       : idx < 3
-                        ? isDark ? 'rgba(255,255,255,0.03)' : '#FAFAFA'
+                        ? isDark ? 'rgba(255,255,255,0.03)' : '#F7F9FB'
                         : 'transparent',
                     border: isMe
                       ? `1.5px solid ${league.color}44`
                       : `1px solid ${idx < 3 ? border : 'transparent'}`,
                     transition: 'all 0.15s',
                   }}
-                    onMouseEnter={e => { if (!isMe) e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.04)' : '#F9F8FF'; }}
-                    onMouseLeave={e => { if (!isMe) e.currentTarget.style.background = idx < 3 ? (isDark ? 'rgba(255,255,255,0.03)' : '#FAFAFA') : 'transparent'; }}
+                    onMouseEnter={e => { if (!isMe) e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.04)' : '#EFF4FA'; }}
+                    onMouseLeave={e => { if (!isMe) e.currentTarget.style.background = idx < 3 ? (isDark ? 'rgba(255,255,255,0.03)' : '#F7F9FB') : 'transparent'; }}
                   >
                     {/* Rank */}
                     <div style={{ width: 32, textAlign: 'center', flexShrink: 0 }}>
@@ -610,14 +610,14 @@ const V3AnalyticsTab = ({ currentUser, theme }: Props) => {
                         <span style={{
                           fontSize: '10px', fontWeight: 600, textTransform: 'capitalize',
                           color: theme.textMuted,
-                          background: isDark ? 'rgba(255,255,255,0.06)' : '#F3F4F6',
+                          background: isDark ? 'rgba(255,255,255,0.06)' : '#EFF4FA',
                           padding: '1px 7px', borderRadius: '5px',
                         }}>{member.role}</span>
                         {/* Mini bar */}
-                        <div style={{ flex: 1, height: 4, borderRadius: 99, background: isDark ? 'rgba(255,255,255,0.07)' : '#EBEBEB', overflow: 'hidden' }}>
+                        <div style={{ flex: 1, height: 4, borderRadius: 99, background: isDark ? 'rgba(255,255,255,0.07)' : '#EDF1F5', overflow: 'hidden' }}>
                           <div style={{
                             height: '100%', borderRadius: 99,
-                            background: isMe ? league.color : (idx === 0 ? '#FCD34D' : idx === 1 ? '#9CA3AF' : idx === 2 ? '#CD7C2F' : accent),
+                            background: isMe ? league.color : (idx === 0 ? '#EBCB70' : idx === 1 ? '#B9C4D0' : idx === 2 ? '#D4A017' : accent),
                             width: `${barPct * 100}%`,
                           }} />
                         </div>
@@ -662,8 +662,8 @@ const V3AnalyticsTab = ({ currentUser, theme }: Props) => {
                   borderRadius: '16px',
                   padding: '18px',
                   background: unlocked
-                    ? (isDark ? 'rgba(124,58,237,0.12)' : '#F5F3FF')
-                    : (isDark ? 'rgba(255,255,255,0.02)' : '#FAFAFA'),
+                    ? (isDark ? 'rgba(124,58,237,0.12)' : '#EFF4FA')
+                    : (isDark ? 'rgba(255,255,255,0.02)' : '#F7F9FB'),
                   border: unlocked ? `1.5px solid ${accent}44` : `1px solid ${border}`,
                   opacity: unlocked ? 1 : 0.65,
                   transition: 'all 0.18s',
@@ -695,12 +695,12 @@ const V3AnalyticsTab = ({ currentUser, theme }: Props) => {
                       {Math.round(pct * 100)}%
                     </span>
                   </div>
-                  <div style={{ height: 5, borderRadius: 99, background: isDark ? 'rgba(255,255,255,0.06)' : '#EBEBEB', overflow: 'hidden' }}>
+                  <div style={{ height: 5, borderRadius: 99, background: isDark ? 'rgba(255,255,255,0.06)' : '#EDF1F5', overflow: 'hidden' }}>
                     <div style={{
                       height: '100%', borderRadius: 99,
                       background: unlocked
                         ? `linear-gradient(90deg, ${accent}, ${theme.cyan})`
-                        : (isDark ? 'rgba(255,255,255,0.2)' : '#CBD5E1'),
+                        : (isDark ? 'rgba(255,255,255,0.2)' : '#BBCEE4'),
                       width: `${pct * 100}%`,
                       transition: 'width 1s ease',
                     }} />

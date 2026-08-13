@@ -463,7 +463,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
         </div>
         <div className="flex-1 min-w-0">
           <h4 className="font-semibold text-white text-sm truncate">{chat.group?.name || 'Group Chat'}</h4>
-          <p className="text-[11px] text-white/50">{participants?.length || 0} members</p>
+          <p className="text-xs text-white/50">{participants?.length || 0} members</p>
         </div>
       </div>
 
@@ -547,7 +547,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                 value={addMemberSearch}
                 onChange={(e) => setAddMemberSearch(e.target.value)}
                 placeholder="Search connections..."
-                className="w-full pl-8 pr-2 py-1.5 text-xs bg-white/10 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                className="w-full pl-8 pr-2 py-1.5 text-xs bg-white/10 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-navy-600"
                 autoFocus
               />
             </div>
@@ -566,17 +566,17 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                   <div className="w-7 h-7 bg-white/15 rounded-full flex items-center justify-center overflow-hidden flex-shrink-0">
                     {user.avatar
                       ? <img src={user.avatar} alt="" className="w-full h-full object-cover" />
-                      : <span className="text-[10px] text-white font-medium">{(user.name || 'U')[0].toUpperCase()}</span>
+                      : <span className="text-xs text-white font-medium">{(user.name || 'U')[0].toUpperCase()}</span>
                     }
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-medium text-white truncate">{user.name || user.fullName || user.companyName}</p>
-                    <p className="text-[10px] text-white/40 capitalize">{user.role}</p>
+                    <p className="text-xs text-white/40 capitalize">{user.role}</p>
                   </div>
                   <button
                     onClick={() => handleAddMember(user)}
                     disabled={actionLoading === user.id}
-                    className="text-[11px] text-amber-400 font-medium hover:text-amber-300 disabled:opacity-50 px-2 py-1 rounded-lg hover:bg-amber-500/20"
+                    className="text-xs text-amber-400 font-medium hover:text-amber-300 disabled:opacity-50 px-2 py-1 rounded-lg hover:bg-amber-500/20"
                   >
                     {actionLoading === user.id ? '...' : 'Add'}
                   </button>
@@ -607,7 +607,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                   : <span className="text-xs font-semibold text-white">{name[0]?.toUpperCase()}</span>
                 }
               </div>
-              <div className={`absolute bottom-0 right-0 w-2 h-2 rounded-full border border-[#1C3D3D] ${isMemberOnline ? 'bg-green-400' : 'bg-white/20'}`} />
+              <div className={`absolute bottom-0 right-0 w-2 h-2 rounded-full border border-[#0D2340] ${isMemberOnline ? 'bg-green-400' : 'bg-white/20'}`} />
             </div>
 
             <div className="flex-1 min-w-0">
@@ -616,18 +616,18 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                   {name}{isCurrentUser ? ' (You)' : ''}
                 </span>
                 {isCreator && (
-                  <span className="bg-amber-500/20 text-amber-400 text-[10px] px-1.5 py-0.5 rounded-full font-medium flex-shrink-0">
+                  <span className="bg-amber-500/20 text-amber-400 text-xs px-1.5 py-0.5 rounded-full font-medium flex-shrink-0">
                     Creator
                   </span>
                 )}
                 {isAdmin && !isCreator && (
-                  <span className="inline-flex items-center gap-0.5 bg-amber-500/20 text-amber-400 text-[10px] px-1.5 py-0.5 rounded-full font-medium flex-shrink-0">
+                  <span className="inline-flex items-center gap-0.5 bg-amber-500/20 text-amber-400 text-xs px-1.5 py-0.5 rounded-full font-medium flex-shrink-0">
                     <Shield className="w-2.5 h-2.5" />
                     admin
                   </span>
                 )}
               </div>
-              <p className="text-[10px] text-white/40 capitalize">{participant.userType || ''}</p>
+              <p className="text-xs text-white/40 capitalize">{participant.userType || ''}</p>
             </div>
 
             {canShowMenu && (
@@ -644,7 +644,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                 {openMenuId === participant.userId && (
                   <>
                     <div className="fixed inset-0 z-10" onClick={() => setOpenMenuId(null)} />
-                    <div className="absolute right-0 top-7 rounded-xl shadow-xl z-20 py-1 w-40 border border-white/10 overflow-hidden" style={{ background: '#0D2020' }}>
+                    <div className="absolute right-0 top-7 rounded-xl shadow-xl z-20 py-1 w-40 border border-white/10 overflow-hidden" style={{ background: '#0D2340' }}>
                       {!isAdmin ? (
                         <>
                           <button
@@ -709,7 +709,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
               ) : (
                 <div className="flex flex-col items-center justify-center h-full p-1">
                   <Paperclip className="w-4 h-4 text-white/50" />
-                  <span className="text-[10px] text-white/40 mt-1 truncate w-full text-center">
+                  <span className="text-xs text-white/40 mt-1 truncate w-full text-center">
                     {item.fileType || 'File'}
                   </span>
                 </div>
@@ -749,7 +749,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                   value={addMemberSearch}
                   onChange={(e) => setAddMemberSearch(e.target.value)}
                   placeholder="Search connections..."
-                  className="w-full pl-8 pr-2 py-1.5 text-xs bg-white/10 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                  className="w-full pl-8 pr-2 py-1.5 text-xs bg-white/10 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-navy-600"
                   autoFocus
                 />
               </div>
@@ -768,17 +768,17 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                     <div className="w-7 h-7 bg-white/15 rounded-full flex items-center justify-center overflow-hidden flex-shrink-0">
                       {user.avatar
                         ? <img src={user.avatar} alt="" className="w-full h-full object-cover" />
-                        : <span className="text-[10px] text-white font-medium">{(user.name || 'U')[0].toUpperCase()}</span>
+                        : <span className="text-xs text-white font-medium">{(user.name || 'U')[0].toUpperCase()}</span>
                       }
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-medium text-white truncate">{user.name || user.fullName || user.companyName}</p>
-                      <p className="text-[10px] text-white/40 capitalize">{user.role}</p>
+                      <p className="text-xs text-white/40 capitalize">{user.role}</p>
                     </div>
                     <button
                       onClick={() => handleAddProjectMember(user)}
                       disabled={actionLoading === user.id}
-                      className="text-[11px] text-amber-400 font-medium hover:text-amber-300 disabled:opacity-50 px-2 py-1 rounded-lg hover:bg-amber-500/20"
+                      className="text-xs text-amber-400 font-medium hover:text-amber-300 disabled:opacity-50 px-2 py-1 rounded-lg hover:bg-amber-500/20"
                     >
                       {actionLoading === user.id ? '...' : 'Add'}
                     </button>
@@ -808,7 +808,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                     : <span className="text-xs font-semibold text-white">{name[0]?.toUpperCase()}</span>
                   }
                 </div>
-                <div className={`absolute bottom-0 right-0 w-2 h-2 rounded-full border border-[#1C3D3D] ${isMemberOnline ? 'bg-green-400' : 'bg-white/20'}`} />
+                <div className={`absolute bottom-0 right-0 w-2 h-2 rounded-full border border-[#0D2340] ${isMemberOnline ? 'bg-green-400' : 'bg-white/20'}`} />
               </div>
 
               <div className="flex-1 min-w-0">
@@ -817,13 +817,13 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                     {name}{isCurrentUser ? ' (You)' : ''}
                   </span>
                   {isAdmin && (
-                    <span className="inline-flex items-center gap-0.5 bg-amber-500/20 text-amber-400 text-[10px] px-1.5 py-0.5 rounded-full font-medium flex-shrink-0">
+                    <span className="inline-flex items-center gap-0.5 bg-amber-500/20 text-amber-400 text-xs px-1.5 py-0.5 rounded-full font-medium flex-shrink-0">
                       <Shield className="w-2.5 h-2.5" />
                       leader
                     </span>
                   )}
                 </div>
-                <p className="text-[10px] text-white/40 capitalize">{participant.userType || ''}</p>
+                <p className="text-xs text-white/40 capitalize">{participant.userType || ''}</p>
               </div>
 
               {canShowMenu && (
@@ -840,7 +840,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                   {openMenuId === participant.userId && (
                     <>
                       <div className="fixed inset-0 z-10" onClick={() => setOpenMenuId(null)} />
-                      <div className="absolute right-0 top-7 rounded-xl shadow-xl z-20 py-1 w-40 border border-white/10" style={{ background: '#0D2020' }}>
+                      <div className="absolute right-0 top-7 rounded-xl shadow-xl z-20 py-1 w-40 border border-white/10" style={{ background: '#0D2340' }}>
                         <button
                           onClick={() => handleRemoveProjectMember(participant.userId)}
                           className="w-full text-left px-3 py-2 text-xs hover:bg-amber-500/10 text-amber-400 flex items-center space-x-2"
@@ -868,7 +868,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
           </div>
           <div className="flex-1 min-w-0">
             <h4 className="font-semibold text-white text-sm truncate">{chat.project?.topic || 'Project Chat'}</h4>
-            <p className="text-[11px] text-white/50">{participants?.length || 0} members</p>
+            <p className="text-xs text-white/50">{participants?.length || 0} members</p>
           </div>
         </div>
 
@@ -1017,7 +1017,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
         bottom: '20px',
         width: '320px',
         height: '500px',
-        background: 'linear-gradient(160deg, #0D2020 0%, #163535 50%, #1C3D3D 100%)',
+        background: 'linear-gradient(160deg, #0D2340 0%, #0D2340 50%, #0D2340 100%)',
         boxShadow: '0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(245,166,35,0.12)'
       }}
     >
@@ -1029,14 +1029,14 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
               {getChatAvatar()}
             </div>
             {chat.chatType === 'INDIVIDUAL' && (
-              <div className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-[#163535] ${
+              <div className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-[#0D2340] ${
                 isOnline ? 'bg-green-400' : 'bg-white/30'
               }`} />
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-[0.95rem] truncate text-white">{getChatTitle()}</h3>
-            <p className="text-[0.8rem] text-white/60">{getChatSubtitle()}</p>
+            <h3 className="font-semibold text-lg truncate text-white">{getChatTitle()}</h3>
+            <p className="text-sm text-white/60">{getChatSubtitle()}</p>
           </div>
         </div>
 
@@ -1108,7 +1108,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                             {message.senderImage ? (
                               <img src={message.senderImage} alt="" className="w-full h-full object-cover rounded-full" />
                             ) : (
-                              <span className="text-[10px] text-teal-700 font-medium">
+                              <span className="text-xs text-teal-700 font-medium">
                                 {(message.senderName || 'U')[0].toUpperCase()}
                               </span>
                             )}
@@ -1117,18 +1117,18 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
 
                         <div className="flex flex-col">
                           {showSenderName && (
-                            <span className="text-[0.78rem] text-gray-400 mb-1 px-2">
+                            <span className="text-xs text-gray-400 mb-1 px-2">
                               {message.senderName || 'Unknown'}
                             </span>
                           )}
 
                           <div
-                            className={`px-3 py-2 rounded-2xl break-words text-[0.92rem] ${
+                            className={`px-3 py-2 rounded-2xl break-words text-base ${
                               isOwnMessage
                                 ? 'text-white rounded-br-sm'
                                 : 'bg-gray-100 text-gray-900 rounded-bl-sm'
                             }`}
-                            style={isOwnMessage ? { background: 'linear-gradient(135deg, #F5A623, #D4871A)' } : {}}
+                            style={isOwnMessage ? { background: 'linear-gradient(135deg, #DDB03A, #D4A017)' } : {}}
                           >
                             {message.fileUrl ? (
                               <div>
@@ -1140,7 +1140,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                             ) : (
                               <p>{message.content}</p>
                             )}
-                            <div className={`flex items-center justify-end space-x-1 text-[0.72rem] mt-1 ${isOwnMessage ? 'text-white/70' : 'text-gray-400'}`}>
+                            <div className={`flex items-center justify-end space-x-1 text-xs mt-1 ${isOwnMessage ? 'text-white/70' : 'text-gray-400'}`}>
                               <span>{formatMessageTime(message.createdAt || message.timestamp)}</span>
                               {isOwnMessage && chat.chatType === 'INDIVIDUAL' && (
                                 <CheckCheck className={`w-3.5 h-3.5 ${message.isRead ? 'text-blue-200' : 'text-white/50'}`} />
@@ -1183,7 +1183,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                 onChange={(e) => setNewMessage(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Message..."
-                className="flex-1 bg-transparent text-white text-[0.92rem] placeholder-white/40 resize-none focus:outline-none"
+                className="flex-1 bg-transparent text-white text-base placeholder-white/40 resize-none focus:outline-none"
                 rows={1}
                 style={{ minHeight: '22px', maxHeight: '66px' }}
               />
@@ -1191,7 +1191,7 @@ const ModernChatWindow: React.FC<ModernChatWindowProps> = ({
                 onClick={sendMessage}
                 disabled={!newMessage.trim()}
                 className="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-all disabled:opacity-30"
-                style={{ background: newMessage.trim() ? 'linear-gradient(135deg, #F5A623, #D4871A)' : 'rgba(255,255,255,0.1)' }}
+                style={{ background: newMessage.trim() ? 'linear-gradient(135deg, #DDB03A, #D4A017)' : 'rgba(255,255,255,0.1)' }}
               >
                 <Send className="w-3.5 h-3.5 text-white" />
               </button>

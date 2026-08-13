@@ -162,9 +162,9 @@ const V2HomeTab = ({ isDark, currentUser, onManageProject, onNavigateToProjects,
   };
 
   // Theme tokens
-  const pageBg = isDark ? 'bg-[#0d1117]' : 'bg-gray-50';
-  const cardBg = isDark ? 'bg-[#161b2e] border-white/[0.07]' : 'bg-white border-gray-200';
-  const cardBgAlt = isDark ? 'bg-[#0f1623] border-white/[0.05]' : 'bg-gray-50 border-gray-100';
+  const pageBg = isDark ? 'bg-[#0D1B2A]' : 'bg-gray-50';
+  const cardBg = isDark ? 'bg-[#0D2340] border-white/[0.07]' : 'bg-white border-gray-200';
+  const cardBgAlt = isDark ? 'bg-[#0D1B2A] border-white/[0.05]' : 'bg-gray-50 border-gray-100';
   const textPrimary = isDark ? 'text-white' : 'text-gray-900';
   const textSecondary = isDark ? 'text-gray-400' : 'text-gray-500';
   const textMuted = isDark ? 'text-gray-600' : 'text-gray-400';
@@ -178,10 +178,10 @@ const V2HomeTab = ({ isDark, currentUser, onManageProject, onNavigateToProjects,
     : 'text-gray-400 hover:text-gray-600 hover:bg-gray-100';
   const tagPill = isDark ? 'bg-white/[0.07] text-gray-400' : 'bg-gray-100 text-gray-500';
   const insightCard = isDark
-    ? 'bg-gradient-to-br from-[#1a1535] to-[#0f1623] border-violet-500/20'
+    ? 'bg-gradient-to-br from-[#0D2340] to-[#0D1B2A] border-violet-500/20'
     : 'bg-gradient-to-br from-violet-50 to-indigo-50 border-violet-200';
   const progressCard = isDark
-    ? 'bg-[#161b2e] border-white/[0.07]'
+    ? 'bg-[#0D2340] border-white/[0.07]'
     : 'bg-white border-gray-200';
 
   // Feed item renderers
@@ -297,14 +297,14 @@ const V2HomeTab = ({ isDark, currentUser, onManageProject, onNavigateToProjects,
             <div className={`text-xs ${textSecondary}`}>{authorSub} · {timeAgo(project.createdAt)}</div>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
-            <span className={`text-[10px] font-bold px-2 py-1 rounded-lg uppercase tracking-wide ${
+            <span className={`text-xs font-semibold px-2 py-1 rounded-lg uppercase tracking-wide ${
               project.isFunded
                 ? 'bg-emerald-500/15 text-emerald-400'
                 : 'bg-violet-500/15 text-violet-400'
             }`}>
               {project.isFunded ? 'Funded' : 'Open'}
             </span>
-            <span className={`text-[10px] font-semibold uppercase ${textMuted}`}>Project</span>
+            <span className={`text-xs font-semibold uppercase ${textMuted}`}>Project</span>
           </div>
         </div>
 
@@ -353,7 +353,7 @@ const V2HomeTab = ({ isDark, currentUser, onManageProject, onNavigateToProjects,
     <div className="space-y-6">
       {/* Welcome */}
       <div>
-        <h1 className={`text-3xl font-bold ${textPrimary}`}>
+        <h1 className={`text-3xl font-semibold ${textPrimary}`}>
           Welcome back,{' '}
           <span className="text-violet-500">{getTitle()}</span>
         </h1>
@@ -370,7 +370,7 @@ const V2HomeTab = ({ isDark, currentUser, onManageProject, onNavigateToProjects,
             <div className="w-6 h-6 bg-violet-500/20 rounded-lg flex items-center justify-center">
               <Zap className="h-3.5 w-3.5 text-violet-400" />
             </div>
-            <span className={`text-[10px] font-bold tracking-widest uppercase ${isDark ? 'text-violet-400' : 'text-violet-600'}`}>
+            <span className={`text-xs font-semibold tracking-widest uppercase ${isDark ? 'text-violet-400' : 'text-violet-600'}`}>
               AI Research Insight
             </span>
           </div>
@@ -396,13 +396,13 @@ const V2HomeTab = ({ isDark, currentUser, onManageProject, onNavigateToProjects,
         <div className={`${progressCard} border rounded-2xl p-5`}>
           <div className="flex items-start justify-between mb-4">
             <div>
-              <div className={`text-[10px] font-bold tracking-widest uppercase mb-1 ${textMuted}`}>
+              <div className={`text-xs font-semibold tracking-widest uppercase mb-1 ${textMuted}`}>
                 Projects Progress
               </div>
               {projectsLoading ? (
                 <div className={`h-10 w-16 rounded-lg ${skeletonBg}`} />
               ) : (
-                <div className={`text-4xl font-bold ${textPrimary}`}>
+                <div className={`text-4xl font-semibold ${textPrimary}`}>
                   {totalProjects > 0 ? `${progressPct}%` : '—'}
                 </div>
               )}
@@ -437,7 +437,7 @@ const V2HomeTab = ({ isDark, currentUser, onManageProject, onNavigateToProjects,
                     <span className={`text-xs truncate flex-1 ${textSecondary}`}>
                       {p.topic || 'Research Project'}
                     </span>
-                    <span className={`text-[10px] font-semibold uppercase ${
+                    <span className={`text-xs font-semibold uppercase ${
                       p.status === 'ONGOING' ? 'text-amber-500' : 'text-emerald-500'
                     }`}>{p.status}</span>
                   </div>
@@ -478,7 +478,7 @@ const V2HomeTab = ({ isDark, currentUser, onManageProject, onNavigateToProjects,
       <div>
         {/* Feed header */}
         <div className="flex items-center justify-between mb-4">
-          <span className={`text-[10px] font-bold tracking-widest uppercase ${textMuted}`}>
+          <span className={`text-xs font-semibold tracking-widest uppercase ${textMuted}`}>
             Academic Feed
           </span>
           <div className="flex items-center gap-1">

@@ -46,7 +46,7 @@ const V2RightSidebar = ({ isDark, currentUser, onNavigateToDiscover }: V2RightSi
   };
 
   // Theme tokens
-  const bg = isDark ? 'bg-[#0d1117] border-white/[0.07]' : 'bg-white border-gray-200';
+  const bg = isDark ? 'bg-[#0D1B2A] border-white/[0.07]' : 'bg-white border-gray-200';
   const textPrimary = isDark ? 'text-white' : 'text-gray-900';
   const textSecondary = isDark ? 'text-gray-400' : 'text-gray-500';
   const textMuted = isDark ? 'text-gray-600' : 'text-gray-400';
@@ -59,10 +59,10 @@ const V2RightSidebar = ({ isDark, currentUser, onNavigateToDiscover }: V2RightSi
     ? 'bg-white/[0.06] hover:bg-white/[0.1] text-gray-400'
     : 'bg-gray-100 hover:bg-gray-200 text-gray-500';
   const notifCard = isDark
-    ? 'bg-[#161b2e] border-white/[0.07]'
+    ? 'bg-[#0D2340] border-white/[0.07]'
     : 'bg-violet-50 border-violet-100';
   const skeletonBg = isDark ? 'bg-white/[0.08]' : 'bg-gray-200';
-  const avatarRingColor = isDark ? 'border-[#0d1117]' : 'border-white';
+  const avatarRingColor = isDark ? 'border-[#0D1B2A]' : 'border-white';
 
   const UserRow = ({ person, showBadge = false }: { person: any; showBadge?: boolean }) => (
     <div className={`flex items-center gap-3 px-2 py-2 rounded-xl ${hoverBg} transition-colors cursor-pointer`}>
@@ -90,7 +90,7 @@ const V2RightSidebar = ({ isDark, currentUser, onNavigateToDiscover }: V2RightSi
           <MessageSquare className="h-3.5 w-3.5" />
         </button>
         {showBadge && (
-          <span className="absolute -top-1 -right-1 bg-violet-600 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">2</span>
+          <span className="absolute -top-1 -right-1 bg-violet-600 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-semibold">2</span>
         )}
       </div>
     </div>
@@ -111,12 +111,12 @@ const V2RightSidebar = ({ isDark, currentUser, onNavigateToDiscover }: V2RightSi
       {/* Header */}
       <div className="h-16 px-5 flex items-center justify-between flex-shrink-0">
         <div className="flex items-center gap-2">
-          <span className={`text-[10px] font-bold tracking-widest uppercase ${sectionLabel}`}>
+          <span className={`text-xs font-semibold tracking-widest uppercase ${sectionLabel}`}>
             Network Nodes
           </span>
           <div className="flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[10px] text-emerald-400 font-semibold tracking-wider uppercase">Live</span>
+            <span className="text-xs text-emerald-400 font-semibold tracking-wider uppercase">Live</span>
           </div>
         </div>
         <button
@@ -138,7 +138,7 @@ const V2RightSidebar = ({ isDark, currentUser, onNavigateToDiscover }: V2RightSi
           <>
             {/* Faculty Peers */}
             <div className="mb-4">
-              <div className={`text-[10px] font-bold tracking-widest uppercase px-2 mb-1.5 ${sectionLabel}`}>
+              <div className={`text-xs font-semibold tracking-widest uppercase px-2 mb-1.5 ${sectionLabel}`}>
                 Faculty Peers
               </div>
               {peers.length > 0 ? (
@@ -152,7 +152,7 @@ const V2RightSidebar = ({ isDark, currentUser, onNavigateToDiscover }: V2RightSi
 
             {/* Mentees & Students */}
             <div className="mb-4">
-              <div className={`text-[10px] font-bold tracking-widest uppercase px-2 mb-1.5 ${sectionLabel}`}>
+              <div className={`text-xs font-semibold tracking-widest uppercase px-2 mb-1.5 ${sectionLabel}`}>
                 Mentees &amp; Students
               </div>
               {mentees.length > 0 ? (

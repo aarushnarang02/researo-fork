@@ -65,10 +65,10 @@ const V4DashboardPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="min-h-screen bg-cream flex items-center justify-center">
         <div className="text-center">
-          <div className="w-8 h-8 border-2 border-gray-200 border-t-[#242424] rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-[13px] text-[#898989] font-inter">Loading…</p>
+          <div className="w-8 h-8 border-2 border-gray-200 border-t-[#0D1B2A] rounded-full animate-spin mx-auto mb-3" />
+          <p className="text-sm text-[#64768B] font-inter">Loading…</p>
         </div>
       </div>
     );
@@ -77,7 +77,7 @@ const V4DashboardPage = () => {
   if (!currentUser) return <Navigate to="/login" replace />;
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       {/* Sidebar (reused from classic dashboard) */}
       <ModernSidebar
         currentUser={currentUser}
@@ -99,7 +99,7 @@ const V4DashboardPage = () => {
             <div className="flex items-center gap-5">
               <button
                 onClick={() => navigate('/dashboard')}
-                className="flex items-center gap-1.5 text-[13px] text-[#898989] hover:text-[#242424] transition-colors group"
+                className="flex items-center gap-1.5 text-sm text-[#64768B] hover:text-[#0D1B2A] transition-colors group"
               >
                 <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
                 Classic UI
@@ -108,15 +108,15 @@ const V4DashboardPage = () => {
               <div className="w-px h-4 bg-gray-200" />
 
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-lg bg-[#242424] flex items-center justify-center">
+                <div className="w-6 h-6 rounded-lg bg-[#0D1B2A] flex items-center justify-center">
                   <Sparkles className="w-3.5 h-3.5 text-white" />
                 </div>
-                <h1 className="font-cal text-[18px] font-semibold text-[#242424] tracking-tight">
+                <h1 className="font-display text-lg font-semibold text-[#0D1B2A] tracking-tight">
                   Discover
                 </h1>
               </div>
 
-              <span className="text-[11px] text-[#898989] hidden sm:block font-inter">
+              <span className="text-xs text-[#64768B] hidden sm:block font-inter">
                 Posts · Projects · Discussions — newest first
               </span>
             </div>
@@ -124,7 +124,7 @@ const V4DashboardPage = () => {
             {/* Right: refresh */}
             <button
               onClick={() => setFeedKey(k => k + 1)}
-              className="flex items-center gap-1.5 text-[12px] text-[#898989] hover:text-[#242424] transition-colors px-3 py-1.5 rounded-lg hover:bg-gray-50"
+              className="flex items-center gap-1.5 text-xs text-[#64768B] hover:text-[#0D1B2A] transition-colors px-3 py-1.5 rounded-lg hover:bg-gray-50"
               style={{ boxShadow: 'rgba(34,42,53,0.06) 0px 0px 0px 1px' }}
             >
               <RefreshCw className="w-3.5 h-3.5" />

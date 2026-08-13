@@ -75,14 +75,14 @@ const V2Header = ({ isDark, onToggleDark, onViewProfile, onViewAllSearchResults 
 
   // Theme tokens
   const headerBg = isDark
-    ? 'bg-[#0d1117]/90 border-white/[0.07]'
+    ? 'bg-[#0D1B2A]/90 border-white/[0.07]'
     : 'bg-white/90 border-gray-200';
   const inputBg = isDark
     ? 'bg-white/[0.05] border-white/[0.08] text-white placeholder-gray-600 focus:border-violet-500 focus:ring-violet-500/20'
     : 'bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400 focus:border-violet-500 focus:ring-violet-500/20';
   const iconColor = isDark ? 'text-gray-600' : 'text-gray-400';
   const resultsBg = isDark
-    ? 'bg-[#151c2c] border-white/10 shadow-2xl shadow-black/50'
+    ? 'bg-[#0D1B2A] border-white/10 shadow-2xl shadow-black/50'
     : 'bg-white border-gray-200 shadow-xl';
   const resultHover = isDark ? 'hover:bg-white/[0.05]' : 'hover:bg-gray-50';
   const resultText = isDark ? 'text-gray-200' : 'text-gray-900';
@@ -139,7 +139,7 @@ const V2Header = ({ isDark, onToggleDark, onViewProfile, onViewAllSearchResults 
                       <div className="w-8 h-8 bg-violet-600 rounded-full flex items-center justify-center overflow-hidden flex-shrink-0">
                         {u.avatar
                           ? <img src={u.avatar} alt="" className="w-full h-full object-cover" />
-                          : <span className="text-white text-xs font-bold">{u.name?.[0]}</span>}
+                          : <span className="text-white text-xs font-semibold">{u.name?.[0]}</span>}
                       </div>
                       <div className="text-left min-w-0 flex-1">
                         <div className={`text-sm font-medium truncate ${resultText}`}>{u.name}</div>
@@ -157,7 +157,7 @@ const V2Header = ({ isDark, onToggleDark, onViewProfile, onViewAllSearchResults 
                       className={`w-full flex items-center gap-3 px-4 py-3 ${resultHover} transition-colors border-t ${resultDivider}`}
                     >
                       <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <span className="text-white text-xs font-bold">P</span>
+                        <span className="text-white text-xs font-semibold">P</span>
                       </div>
                       <div className="text-left min-w-0 flex-1">
                         <div className={`text-sm font-medium truncate ${resultText}`}>{p.title}</div>
@@ -173,7 +173,7 @@ const V2Header = ({ isDark, onToggleDark, onViewProfile, onViewAllSearchResults 
                       className={`w-full flex items-center gap-3 px-4 py-3 ${resultHover} transition-colors border-t ${resultDivider}`}
                     >
                       <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <span className="text-white text-xs font-bold">D</span>
+                        <span className="text-white text-xs font-semibold">D</span>
                       </div>
                       <div className="text-left min-w-0 flex-1">
                         <div className={`text-sm font-medium truncate ${resultText}`}>{d.title}</div>

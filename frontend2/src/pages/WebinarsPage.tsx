@@ -5,7 +5,7 @@ import Footer from '@/components/shared/Footer';
 
 const WebinarsPage = () => {
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col">
       <Navbar />
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-20">
         <motion.div
@@ -22,7 +22,7 @@ const WebinarsPage = () => {
             <Video size={48} className="text-white" />
           </motion.div>
 
-          <h1 className="text-5xl font-bold text-slate-800 mb-4 font-caveat">Research Webinars</h1>
+          <h1 className="text-5xl font-semibold text-slate-800 mb-4 font-display">Research Webinars</h1>
           <p className="text-xl text-gray-600 mb-8 leading-relaxed">
             Join live webinars and learn from leading researchers, professors, and industry experts worldwide.
           </p>
@@ -45,8 +45,8 @@ const WebinarsPage = () => {
             {['Live Q&A Sessions', 'Expert Panel Discussions', 'Research Presentations'].map((item, i) => (
               <motion.div
                 key={item}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.7 + i * 0.15, duration: 0.4 }}
                 className="flex items-center gap-3 bg-red-50 rounded-lg px-4 py-3 text-left"
               >

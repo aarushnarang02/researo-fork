@@ -354,9 +354,9 @@ const CommunicationsTab: React.FC<CommunicationsTabProps> = ({ project, currentU
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <AlertCircle className="h-5 w-5 text-red-500 flex-shrink-0" />
-            <span className="text-red-700 text-sm">{error}</span>
+            <span className="text-danger-700 text-sm">{error}</span>
           </div>
-          <button onClick={() => setError('')} className="text-red-400 hover:text-red-600">
+          <button onClick={() => setError('')} className="text-danger-400 hover:text-danger-600">
             <X className="h-4 w-4" />
           </button>
         </div>

@@ -225,7 +225,7 @@ const DiscussionsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       
       <main>
@@ -247,7 +247,7 @@ const DiscussionsPage = () => {
                   placeholder="Search discussions..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none"
+                  className="w-full pl-10 pr-4 py-3 border border-navy-300 rounded-lg focus:ring-2 focus:ring-navy-600 focus:border-transparent outline-none"
                 />
               </div>
 
@@ -279,7 +279,7 @@ const DiscussionsPage = () => {
               </div>
             ) : error ? (
               <div className="text-center py-12">
-                <div className="text-red-600 mb-4">⚠️ {error}</div>
+                <div className="text-danger-600 mb-4">⚠️ {error}</div>
                 <button
                   onClick={fetchDiscussions}
                   className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
@@ -290,7 +290,7 @@ const DiscussionsPage = () => {
             ) : (
               <div>
                 <div className="flex justify-between items-center mb-8">
-                  <h2 className="text-2xl font-bold text-gray-800">
+                  <h2 className="text-2xl font-semibold text-gray-800">
                     Discussions ({filteredDiscussions.length})
                     {filteredDiscussions.length > 0 && (
                       <span className="text-base font-normal text-gray-600 ml-2">
@@ -317,16 +317,16 @@ const DiscussionsPage = () => {
                       {currentDiscussions.map((discussion, index) => (
                         <motion.div
                           key={discussion.id}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
+                          initial={{ opacity: 0, y: 24 }}
+                          animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.4, delay: index * 0.06, ease: 'easeOut' }}
                           className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow"
                         >
-                          <div className="flex items-start justify-between">
-                            <div className="flex-1">
-                            <div className="flex items-center gap-3 mb-2">
-                              <h3 
-                                className="text-xl font-semibold text-gray-900 hover:text-red-600 cursor-pointer transition-colors"
+                          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                            <div className="flex-1 min-w-0">
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2">
+                              <h3
+                                className="text-h3 font-semibold text-ink-900 hover:text-navy-600 cursor-pointer transition-colors"
                                 onClick={() => handleViewDetails(discussion.id)}
                               >
                                 {discussion.title}
@@ -342,7 +342,7 @@ const DiscussionsPage = () => {
                                 {discussion.description}
                               </p>
 
-                              <div className="flex items-center gap-4 text-sm text-gray-500">
+                              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-ink-400">
                                 <div className="flex items-center gap-1">
                                   <User size={16} />
                                   <span>{discussion.studentName || 'Anonymous'}</span>
@@ -365,13 +365,13 @@ const DiscussionsPage = () => {
                               </div>
                             </div>
 
-                            <div className="ml-4">
-                              <div className="flex flex-col items-end gap-2">
-                                <span className="px-3 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium">
+                            <div className="sm:ml-4 sm:flex-shrink-0">
+                              <div className="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
+                                <span className="px-3 py-1 bg-navy-100 text-navy-800 rounded-full text-xs font-medium">
                                   {discussion.category}
                                 </span>
                                 {discussion.subcategory && (
-                                  <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs">
+                                  <span className="px-3 py-1 bg-ink-100 text-ink-600 rounded-full text-xs">
                                     {discussion.subcategory}
                                   </span>
                                 )}

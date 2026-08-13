@@ -66,7 +66,7 @@ const ModernFeedPost = ({ post }: ModernFeedPostProps) => {
   ];
 
   return (
-    <article className="bg-white rounded-3xl hover:shadow-lg transition-all duration-200" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+    <article className="bg-white rounded-3xl border border-navy-300 hover:shadow-lg transition-all duration-200" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
       {/* Post Header */}
       <div className="p-6 pb-4">
         <div className="flex items-start justify-between">

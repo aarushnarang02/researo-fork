@@ -137,9 +137,9 @@ const V2DashboardPage = () => {
   const leftMargin = isSidebarExpanded ? 'ml-60' : 'ml-[72px]';
 
   // Theme: page background & content wrapper colors
-  const pageBg = isDark ? 'bg-[#0d1117]' : 'bg-gray-50';
+  const pageBg = isDark ? 'bg-[#0D1B2A]' : 'bg-gray-50';
   const contentPanelBg = isDark
-    ? 'bg-[#161b2e] border-white/[0.07]'
+    ? 'bg-[#0D2340] border-white/[0.07]'
     : 'bg-white border-gray-200';
 
   if (loading) {

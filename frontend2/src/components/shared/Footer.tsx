@@ -37,9 +37,9 @@ const Footer = () => {
           >
             <div className="flex items-center mb-4">
               <div className="w-10 h-10 researo-gradient rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">R</span>
+                <span className="text-white font-semibold text-xl">R</span>
               </div>
-              <span className="ml-3 text-2xl font-bold font-caveat">
+              <span className="ml-3 text-2xl font-semibold font-display">
                 {APP_NAME}
               </span>
             </div>

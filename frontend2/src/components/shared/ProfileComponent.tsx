@@ -384,11 +384,11 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({
       {/* Header Section */}
       <div className="p-6 border-b" style={{
         background: displayData.role === 'professor'
-          ? 'linear-gradient(135deg, #faf5ff 0%, #ede9fe 100%)'
+          ? 'linear-gradient(135deg, #EFF4FA 0%, #EFF4FA 100%)'
           : displayData.role === 'business'
-          ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)'
-          : 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
-        borderColor: displayData.role === 'professor' ? '#e9d5ff' : displayData.role === 'business' ? '#bbf7d0' : '#bfdbfe'
+          ? 'linear-gradient(135deg, #ECFDF3 0%, #D1FADF 100%)'
+          : 'linear-gradient(135deg, #EFF4FA 0%, #DCE7F3 100%)',
+        borderColor: displayData.role === 'professor' ? '#DCE7F3' : displayData.role === 'business' ? '#A6F4C5' : '#DCE7F3'
       }}>
         <div className="flex items-start gap-5">
           {/* Profile Image */}
@@ -397,10 +397,10 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({
               className={`w-24 h-24 rounded-full p-[3px] ${isEditing ? 'cursor-pointer' : ''}`}
               style={{
                 background: displayData.role === 'professor'
-                  ? 'linear-gradient(135deg, #c4b5fd, #a78bfa)'
+                  ? 'linear-gradient(135deg, #BBCEE4, #BBCEE4)'
                   : displayData.role === 'business'
-                  ? 'linear-gradient(135deg, #6ee7b7, #34d399)'
-                  : 'linear-gradient(135deg, #93c5fd, #60a5fa)'
+                  ? 'linear-gradient(135deg, #6CE9A6, #32D583)'
+                  : 'linear-gradient(135deg, #BBCEE4, #2F5A8C)'
               }}
               onClick={() => isEditing && fileInputRef.current?.click()}
             >
@@ -442,20 +442,20 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({
                       type="text"
                       value={displayData.fullName}
                       onChange={(e) => updateEditedData('fullName', e.target.value)}
-                      className="text-[1.38rem] font-bold text-gray-900 bg-transparent border-b-2 border-red-500 focus:outline-none"
+                      className="text-3xl font-semibold text-gray-900 bg-transparent border-b-2 border-red-500 focus:outline-none"
                     />
                   ) : (
-                    <h1 className="text-[1.38rem] font-bold text-gray-900">{displayData.fullName || displayData.companyName}</h1>
+                    <h1 className="text-3xl font-semibold text-gray-900">{displayData.fullName || displayData.companyName}</h1>
                   )}
                   {(() => {
                     const RoleIcon = displayData.role === 'professor' ? GraduationCap : displayData.role === 'business' ? Building : User;
                     return (
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.92rem] font-semibold flex-shrink-0 ${
+                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-base font-semibold flex-shrink-0 ${
                         displayData.role === 'professor' ? 'bg-purple-100 text-purple-700' :
                         displayData.role === 'business'  ? 'bg-green-100 text-green-700' :
                                                            'bg-blue-100 text-blue-700'
                       }`}>
-                        <RoleIcon className="h-[1.09rem] w-[1.09rem]" />
+                        <RoleIcon className="h-4 w-4" />
                         <span className="capitalize">{displayData.role}</span>
                       </span>
                     );
@@ -463,7 +463,7 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({
                 </div>
 
                 {displayData.role === 'professor' && displayData.position && (
-                  <p className="text-[1.09rem] text-teal-600 mt-0.5">
+                  <p className="text-lg text-teal-600 mt-0.5">
                     {isEditing ? (
                       <input
                         type="text"
@@ -483,8 +483,8 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({
                   {!isEditing ? (
                     <button
                       onClick={handleEdit}
-                      className="flex items-center gap-2 text-white px-4 py-2 rounded-full text-[0.92rem] font-semibold transition-colors"
-                      style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+                      className="flex items-center gap-2 text-white px-4 py-2 rounded-full text-base font-semibold transition-colors"
+                      style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
                     >
                       <Edit3 className="w-4 h-4" />
                       <span>Edit Profile</span>
@@ -493,14 +493,14 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({
                     <>
                       <button
                         onClick={handleSave}
-                        className="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full text-[0.92rem] font-semibold transition-colors"
+                        className="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full text-base font-semibold transition-colors"
                       >
                         <Save className="w-4 h-4" />
                         <span>Save</span>
                       </button>
                       <button
                         onClick={handleCancel}
-                        className="flex items-center gap-2 bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-full text-[0.92rem] font-semibold transition-colors"
+                        className="flex items-center gap-2 bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-full text-base font-semibold transition-colors"
                       >
                         <X className="w-4 h-4" />
                         <span>Cancel</span>
@@ -523,7 +523,7 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({
             </div>
             
             {/* Quick Info Grid */}
-            <div className="grid grid-cols-2 gap-4 text-[0.92rem] text-teal-600">
+            <div className="grid grid-cols-2 gap-4 text-base text-teal-600">
               {displayData.role === 'professor' && (
                 <>
                   {displayData.department && (
@@ -1120,7 +1120,7 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold capitalize transition-colors ${
+                  className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold capitalize transition-colors ${
                     activeTab === tab
                       ? 'bg-red-600 text-white shadow-sm'
                       : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -1152,19 +1152,19 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 mb-1">
-                          <h4 className="text-[1.09rem] font-semibold text-gray-900 truncate">{project.topic || project.title}</h4>
+                          <h4 className="text-lg font-semibold text-gray-900 truncate">{project.topic || project.title}</h4>
                           <ExternalLink className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
                         </div>
                         {project.category && (
-                          <span className="inline-block text-[0.83rem] bg-red-50 text-red-600 px-2.5 py-0.5 rounded-full font-medium mt-0.5">{project.category.replace(/_/g, ' ')}</span>
+                          <span className="inline-block text-sm bg-red-50 text-red-600 px-2.5 py-0.5 rounded-full font-medium mt-0.5">{project.category.replace(/_/g, ' ')}</span>
                         )}
                         {project.content && (
-                          <p className="text-[0.92rem] text-gray-500 mt-2 line-clamp-2">{project.content}</p>
+                          <p className="text-base text-gray-500 mt-2 line-clamp-2">{project.content}</p>
                         )}
                       </div>
                       <div className="flex-shrink-0 flex flex-col items-end gap-1.5">
                         {project.status && (
-                          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.83rem] font-semibold ${
+                          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold ${
                             project.status === 'OPEN' ? 'bg-green-50 text-green-700' :
                             project.status === 'ONGOING' ? 'bg-blue-50 text-blue-700' :
                             project.status === 'COMPLETED' ? 'bg-purple-50 text-purple-700' :
@@ -1180,7 +1180,7 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({
                           </span>
                         )}
                         {project.deadline && (
-                          <span className="flex items-center text-[0.83rem] text-gray-400 gap-1">
+                          <span className="flex items-center text-sm text-gray-400 gap-1">
                             <Calendar className="w-3.5 h-3.5" />
                             {new Date(project.deadline).toLocaleDateString('en-GB')}
                           </span>

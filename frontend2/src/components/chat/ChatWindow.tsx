@@ -434,7 +434,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
               onChange={(e) => setNewMessage(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Type a message..."
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 text-sm resize-none min-h-[40px] max-h-[80px]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 text-sm resize-none min-h-10 max-h-[80px]"
               rows={1}
               style={{
                 height: 'auto',

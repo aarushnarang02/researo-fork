@@ -16,7 +16,7 @@ const ModernCreateProject: React.FC<ModernCreateProjectProps> = ({ currentUser, 
   }
 
   return (
-    <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+    <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
       <div className="p-6">
         <div className="flex items-center space-x-4">
           {/* User Avatar */}
@@ -28,7 +28,7 @@ const ModernCreateProject: React.FC<ModernCreateProjectProps> = ({ currentUser, 
                 className="w-full h-full rounded-full object-cover"
               />
             ) : (
-              <span className="text-white font-bold text-lg">
+              <span className="text-white font-semibold text-lg">
                 {(currentUser?.fullName || currentUser?.companyName || 'U').charAt(0).toUpperCase()}
               </span>
             )}

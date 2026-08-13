@@ -6,7 +6,7 @@ import Footer from '@/components/shared/Footer';
 
 const ForgotPasswordPage = () => {
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col">
       <Navbar />
       <main className="flex-1 flex items-center justify-center py-24 px-4">
         <motion.div
@@ -25,7 +25,7 @@ const ForgotPasswordPage = () => {
               >
                 <KeyRound size={28} className="text-white" />
               </motion.div>
-              <h1 className="text-3xl font-bold text-slate-800 mb-2">Reset Password</h1>
+              <h1 className="text-3xl font-semibold text-slate-800 mb-2">Reset Password</h1>
               <p className="text-gray-600">Enter your email to receive password reset instructions.</p>
             </div>
 

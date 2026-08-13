@@ -173,7 +173,7 @@ const RightSidebar = ({ currentUser }: RightSidebarProps) => {
             <div className="w-8 h-8 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-lg flex items-center justify-center">
               <TrendingUp className="h-4 w-4 text-white" />
             </div>
-            <h3 className="font-bold text-gray-900 text-lg">Trending Now</h3>
+            <h3 className="font-semibold text-gray-900 text-lg">Trending Now</h3>
           </div>
         </div>
         <div className="p-6 space-y-4">
@@ -407,19 +407,19 @@ const RightSidebar = ({ currentUser }: RightSidebarProps) => {
         <h3 className="font-semibold text-sm mb-3">Your Research Impact</h3>
         <div className="grid grid-cols-2 gap-4">
           <div className="text-center">
-            <p className="text-2xl font-bold">127</p>
+            <p className="text-2xl font-semibold">127</p>
             <p className="text-xs opacity-80">Citations</p>
           </div>
           <div className="text-center">
-            <p className="text-2xl font-bold">15</p>
+            <p className="text-2xl font-semibold">15</p>
             <p className="text-xs opacity-80">Publications</p>
           </div>
           <div className="text-center">
-            <p className="text-2xl font-bold">89</p>
+            <p className="text-2xl font-semibold">89</p>
             <p className="text-xs opacity-80">Connections</p>
           </div>
           <div className="text-center">
-            <p className="text-2xl font-bold">4.8</p>
+            <p className="text-2xl font-semibold">4.8</p>
             <p className="text-xs opacity-80">H-Index</p>
           </div>
         </div>

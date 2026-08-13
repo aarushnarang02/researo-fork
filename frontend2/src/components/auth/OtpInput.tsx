@@ -47,7 +47,7 @@ const OtpInput = ({
           value={digits[i].trim()}
           onChange={e => handleChange(i, e)}
           onKeyDown={e => handleKey(i, e)}
-          className="w-10 h-11 text-center text-lg font-bold border-2 rounded-lg focus:border-red-500 focus:outline-none transition-colors"
+          className="w-10 h-11 text-center text-lg font-semibold border-2 rounded-lg focus:border-red-500 focus:outline-none transition-colors"
         />
       ))}
     </div>

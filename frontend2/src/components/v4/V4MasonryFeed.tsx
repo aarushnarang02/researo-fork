@@ -81,9 +81,9 @@ const PAGE_SIZE = 18;
 const COL_WIDTH = 380; // px — CSS will auto-fit as many columns as possible
 
 const ACCENT = {
-  post:       { bg: '#eff6ff', border: '#3b82f6', text: '#1d4ed8', label: 'Post',       icon: '#3b82f6' },
-  project:    { bg: '#fffbeb', border: '#f59e0b', text: '#b45309', label: 'Project',    icon: '#f59e0b' },
-  discussion: { bg: '#f5f3ff', border: '#7c3aed', text: '#5b21b6', label: 'Discussion', icon: '#7c3aed' },
+  post:       { bg: '#EFF4FA', border: '#2F5A8C', text: '#12345C', label: 'Post',       icon: '#2F5A8C' },
+  project:    { bg: '#FDF9EE', border: '#D4A017', text: '#8A630C', label: 'Project',    icon: '#D4A017' },
+  discussion: { bg: '#EFF4FA', border: '#2F5A8C', text: '#12345C', label: 'Discussion', icon: '#2F5A8C' },
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -124,7 +124,7 @@ function AuthorAvatar({ avatar, type, bg, color }: { avatar?: string; type: stri
 
 function CategoryBadge({ label, bg, text, border }: { label: string; bg: string; text: string; border: string }) {
   return (
-    <span className="text-[12px] font-semibold px-2.5 py-1 rounded-full"
+    <span className="text-xs font-semibold px-2.5 py-1 rounded-full"
       style={{ background: bg, color: text, border: `1px solid ${border}30` }}>
       {label}
     </span>
@@ -133,14 +133,14 @@ function CategoryBadge({ label, bg, text, border }: { label: string; bg: string;
 
 function ApplicantBadge({ type }: { type: string }) {
   const config: Record<string, { label: string; color: string }> = {
-    STUDENT:   { label: 'Students',   color: '#3b82f6' },
-    PROFESSOR: { label: 'Professors', color: '#7c3aed' },
-    BUSINESS:  { label: 'Businesses', color: '#f59e0b' },
+    STUDENT:   { label: 'Students',   color: '#2F5A8C' },
+    PROFESSOR: { label: 'Professors', color: '#2F5A8C' },
+    BUSINESS:  { label: 'Businesses', color: '#D4A017' },
   };
-  const c = config[type] || { label: type, color: '#6b7280' };
+  const c = config[type] || { label: type, color: '#64768B' };
   return (
     <span style={{ background: `${c.color}18`, color: c.color, border: `1px solid ${c.color}30` }}
-      className="text-[12px] font-medium px-2.5 py-0.5 rounded-full">
+      className="text-xs font-medium px-2.5 py-0.5 rounded-full">
       {c.label}
     </span>
   );
@@ -158,13 +158,13 @@ function CardHeader({
       <div className="flex items-center gap-3 min-w-0">
         <AuthorAvatar avatar={avatar} type={authorType} bg={bg} color={accentColor} />
         <div className="min-w-0">
-          <p className="text-[15px] font-semibold text-[#242424] truncate leading-tight">{name}</p>
-          <p className="text-[13px] text-[#898989] truncate leading-tight mt-0.5">{subtitle}</p>
+          <p className="text-base font-semibold text-[#0D1B2A] truncate leading-tight">{name}</p>
+          <p className="text-sm text-[#64768B] truncate leading-tight mt-0.5">{subtitle}</p>
         </div>
       </div>
       <div className="flex flex-col items-end gap-1.5 flex-shrink-0 ml-3">
         {badge}
-        <span className="text-[12px] text-[#898989]">{relativeTime(createdAt)}</span>
+        <span className="text-xs text-[#64768B]">{relativeTime(createdAt)}</span>
       </div>
     </div>
   );
@@ -174,11 +174,11 @@ function CardHeader({
 function CardFooter({ likes, comments }: { likes: number; comments: number }) {
   return (
     <div className="flex items-center gap-5 pt-3 border-t border-gray-100 mt-1">
-      <span className="flex items-center gap-1.5 text-[13px] text-[#898989]">
+      <span className="flex items-center gap-1.5 text-sm text-[#64768B]">
         <Heart className="w-4 h-4" />
         {likes}
       </span>
-      <span className="flex items-center gap-1.5 text-[13px] text-[#898989]">
+      <span className="flex items-center gap-1.5 text-sm text-[#64768B]">
         <MessageCircle className="w-4 h-4" />
         {comments}
       </span>
@@ -214,7 +214,7 @@ function PostCard({ item }: { item: Post & { itemType: 'post' } }) {
           createdAt={item.createdAt}
         />
 
-        <p className="text-[15px] text-[#444] leading-relaxed mb-4 font-inter">
+        <p className="text-base text-[#444] leading-relaxed mb-4 font-inter">
           {truncate(item.content, 300)}
         </p>
 
@@ -223,7 +223,7 @@ function PostCard({ item }: { item: Post & { itemType: 'post' } }) {
           <div className="rounded-xl overflow-hidden mb-4 bg-gray-50 relative" style={{ maxHeight: 260 }}>
             <img src={item.mediaUrls[0]} alt="" className="w-full object-cover" style={{ maxHeight: 260 }} />
             {item.mediaUrls.length > 1 && (
-              <div className="absolute bottom-2 right-2 bg-black/60 text-white text-[12px] px-2 py-0.5 rounded-full">
+              <div className="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-0.5 rounded-full">
                 +{item.mediaUrls.length - 1}
               </div>
             )}
@@ -246,7 +246,7 @@ function PostCard({ item }: { item: Post & { itemType: 'post' } }) {
         )}
         {item.linkUrl && !hasYoutube && (
           <a href={item.linkUrl} target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-2 text-[13px] mb-4 truncate hover:underline"
+            className="flex items-center gap-2 text-sm mb-4 truncate hover:underline"
             style={{ color: acc.border }}
             onClick={e => e.stopPropagation()}>
             <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />
@@ -296,18 +296,18 @@ function ProjectCard({ item }: { item: Project & { itemType: 'project' } }) {
           createdAt={item.createdAt}
         />
 
-        <h3 className="font-cal text-[18px] font-semibold text-[#242424] leading-snug mb-2">
+        <h3 className="font-display text-lg font-semibold text-[#0D1B2A] leading-snug mb-2">
           {truncate(item.topic || 'Untitled Project', 100)}
         </h3>
 
         {description && (
-          <p className="text-[14px] text-[#898989] leading-relaxed mb-4 font-inter">
+          <p className="text-base text-[#64768B] leading-relaxed mb-4 font-inter">
             {description}
           </p>
         )}
 
         {/* Meta row */}
-        <div className="flex flex-wrap gap-x-4 gap-y-1.5 mb-4 text-[13px] text-[#898989]">
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5 mb-4 text-sm text-[#64768B]">
           {item.duration && (
             <span className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5" />
@@ -321,7 +321,7 @@ function ProjectCard({ item }: { item: Project & { itemType: 'project' } }) {
             </span>
           )}
           {item.isFunded && (
-            <span className="flex items-center gap-1.5 font-medium" style={{ color: '#16a34a' }}>
+            <span className="flex items-center gap-1.5 font-medium" style={{ color: '#12B76A' }}>
               <DollarSign className="w-3.5 h-3.5" />
               Funded
             </span>
@@ -333,7 +333,7 @@ function ProjectCard({ item }: { item: Project & { itemType: 'project' } }) {
           <div className="flex flex-wrap gap-1.5 mb-4">
             {tags.map(tag => (
               <span key={tag}
-                className="text-[12px] px-2.5 py-0.5 rounded-full font-medium"
+                className="text-xs px-2.5 py-0.5 rounded-full font-medium"
                 style={{ background: acc.bg, color: acc.text, border: `1px solid ${acc.border}25` }}>
                 {tag}
               </span>
@@ -344,7 +344,7 @@ function ProjectCard({ item }: { item: Project & { itemType: 'project' } }) {
         {/* Applicant types */}
         {item.allowedApplicantTypes && item.allowedApplicantTypes.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-gray-100">
-            <span className="text-[13px] text-[#898989] mr-0.5">Open to:</span>
+            <span className="text-sm text-[#64768B] mr-0.5">Open to:</span>
             {item.allowedApplicantTypes.map(t => <ApplicantBadge key={t} type={t} />)}
           </div>
         )}
@@ -378,11 +378,11 @@ function DiscussionCard({ item }: { item: Discussion & { itemType: 'discussion' 
           createdAt={item.createdAt}
         />
 
-        <h3 className="font-cal text-[18px] font-semibold text-[#242424] leading-snug mb-2.5">
+        <h3 className="font-display text-lg font-semibold text-[#0D1B2A] leading-snug mb-2.5">
           {truncate(item.title, 120)}
         </h3>
 
-        <p className="text-[14px] text-[#898989] leading-relaxed mb-4 font-inter">
+        <p className="text-base text-[#64768B] leading-relaxed mb-4 font-inter">
           {truncate(item.content, 260)}
         </p>
 
@@ -525,8 +525,8 @@ const V4MasonryFeed: React.FC<V4MasonryFeedProps> = ({ currentUser }) => {
           style={{ boxShadow: CARD_SHADOW }}>
           <MessageSquare className="w-7 h-7 text-gray-300" />
         </div>
-        <p className="text-[17px] font-semibold text-[#242424] mb-1.5">Nothing here yet</p>
-        <p className="text-[14px] text-[#898989]">Posts, projects, and discussions will appear here as they're created.</p>
+        <p className="text-lg font-semibold text-[#0D1B2A] mb-1.5">Nothing here yet</p>
+        <p className="text-base text-[#64768B]">Posts, projects, and discussions will appear here as they're created.</p>
       </div>
     );
   }
@@ -536,12 +536,12 @@ const V4MasonryFeed: React.FC<V4MasonryFeedProps> = ({ currentUser }) => {
       {/* Legend */}
       <div className="flex items-center gap-5 mb-6">
         {(Object.entries(ACCENT) as [keyof typeof ACCENT, typeof ACCENT[keyof typeof ACCENT]][]).map(([key, acc]) => (
-          <span key={key} className="flex items-center gap-2 text-[13px] text-[#898989]">
+          <span key={key} className="flex items-center gap-2 text-sm text-[#64768B]">
             <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: acc.border }} />
             {acc.label}
           </span>
         ))}
-        <span className="ml-auto text-[13px] text-[#898989]">{allItems.length} items</span>
+        <span className="ml-auto text-sm text-[#64768B]">{allItems.length} items</span>
       </div>
 
       {/* Masonry grid */}
@@ -567,7 +567,7 @@ const V4MasonryFeed: React.FC<V4MasonryFeedProps> = ({ currentUser }) => {
 
       {!loadingMore && visibleCount >= allItems.length && (
         <div className="text-center py-10">
-          <span className="text-[13px] text-[#898989]">You're all caught up</span>
+          <span className="text-sm text-[#64768B]">You're all caught up</span>
         </div>
       )}
     </div>

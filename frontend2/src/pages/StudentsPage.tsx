@@ -11,7 +11,7 @@ const features = [
 
 const StudentsPage = () => {
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col">
       <Navbar />
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-20">
         <motion.div
@@ -28,7 +28,7 @@ const StudentsPage = () => {
             <GraduationCap size={48} className="text-white" />
           </motion.div>
 
-          <h1 className="text-5xl font-bold text-slate-800 mb-4 font-caveat">Student Community</h1>
+          <h1 className="text-5xl font-semibold text-slate-800 mb-4 font-display">Student Community</h1>
           <p className="text-xl text-gray-600 mb-8 leading-relaxed">
             Connect with fellow students, find research opportunities, and grow your academic network.
           </p>

@@ -74,7 +74,7 @@ const SuggestionsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-cream py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
@@ -85,7 +85,7 @@ const SuggestionsPage = () => {
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to My Network
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900">People You May Know</h1>
+          <h1 className="text-3xl font-semibold text-gray-900">People You May Know</h1>
           <p className="text-gray-600 mt-2">
             Discover relevant connections based on your academic and professional background
           </p>

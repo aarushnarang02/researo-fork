@@ -12,7 +12,7 @@ const PrivacyPolicyPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       
       {/* Hero Section */}
@@ -36,7 +36,7 @@ const PrivacyPolicyPage: React.FC = () => {
 
             {/* Information We Collect */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Information We Collect</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Information We Collect</h2>
               
               <div className="space-y-6">
                 <div>
@@ -69,7 +69,7 @@ const PrivacyPolicyPage: React.FC = () => {
 
             {/* How We Use Information */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">How We Use Your Information</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">How We Use Your Information</h2>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="bg-gray-50 rounded-lg p-6">
@@ -96,7 +96,7 @@ const PrivacyPolicyPage: React.FC = () => {
 
             {/* Information Sharing */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Information Sharing and Disclosure</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Information Sharing and Disclosure</h2>
               
               <div className="space-y-6">
                 <div className="border-l-4 border-red-500 pl-6">
@@ -124,7 +124,7 @@ const PrivacyPolicyPage: React.FC = () => {
 
             {/* Data Security */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Data Security</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Data Security</h2>
               
               <div className="bg-green-50 border border-green-200 rounded-lg p-6">
                 <p className="text-green-800 leading-relaxed mb-4">
@@ -153,7 +153,7 @@ const PrivacyPolicyPage: React.FC = () => {
 
             {/* Your Rights */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Your Rights and Choices</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Your Rights and Choices</h2>
               
               <div className="space-y-4">
                 <div className="flex items-start space-x-4">
@@ -200,7 +200,7 @@ const PrivacyPolicyPage: React.FC = () => {
 
             {/* Contact Information */}
             <section className="mb-8">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Contact Us</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Contact Us</h2>
               
               <div className="bg-gray-50 rounded-lg p-6">
                 <p className="text-gray-700 mb-4">

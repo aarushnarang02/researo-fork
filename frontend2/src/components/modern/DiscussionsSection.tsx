@@ -394,7 +394,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500 to-amber-600">
-                          <span className="text-white font-bold text-lg">
+                          <span className="text-white font-semibold text-lg">
                             {discussion.author?.name?.[0]?.toUpperCase() || 'U'}
                           </span>
                         </div>
@@ -408,28 +408,28 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
                 {/* Author Info */}
                 <div className="flex items-center space-x-2 mb-1">
                   <span
-                    className="text-[1.13rem] font-semibold text-gray-900 hover:text-amber-600 cursor-pointer transition-colors"
+                    className="text-2xl font-semibold text-gray-900 hover:text-amber-600 cursor-pointer transition-colors"
                     onClick={handleAuthorClick}
                   >
                     {discussion.author?.name || 'Unknown'}
                   </span>
-                  <span className={`px-2 py-0.5 rounded-full text-[0.83rem] font-medium flex items-center space-x-1 ${getAuthorBadgeColor(discussion.authorType)}`}>
+                  <span className={`px-2 py-0.5 rounded-full text-sm font-medium flex items-center space-x-1 ${getAuthorBadgeColor(discussion.authorType)}`}>
                     <AuthorIcon className="h-3 w-3" />
                     <span className="capitalize">{discussion.authorType?.toLowerCase()}</span>
                   </span>
                 </div>
-                <p className="text-[0.92rem] text-teal-600 mb-2">
+                <p className="text-base text-teal-600 mb-2">
                   {discussion.author?.subtitle} • {getTimeAgo(discussion.createdAt)}
                 </p>
 
                 {/* Discussion Title */}
-                <h3 className="text-[1.38rem] font-semibold text-gray-900 mb-2 hover:text-amber-600 cursor-pointer transition-colors break-words" style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
+                <h3 className="text-3xl font-semibold text-gray-900 mb-2 hover:text-amber-600 cursor-pointer transition-colors break-words" style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
                   {truncate(sanitizeText(discussion.title || ''), CONTENT_LIMITS.DISCUSSION_TITLE_DISPLAY)}
                 </h3>
 
                 {/* Discussion Content Preview */}
                 <p
-                  className="text-[1.09rem] text-gray-600 leading-relaxed break-words"
+                  className="text-lg text-gray-600 leading-relaxed break-words"
                   style={{ wordBreak: 'break-word', overflowWrap: 'anywhere', ...((!isExpanded) ? { display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical' as const, overflow: 'hidden' } : {}) }}
                 >
                   {isExpanded
@@ -489,14 +489,14 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
                 className={`flex items-center space-x-2 transition-colors ${isLiked ? 'text-amber-600' : 'text-gray-500 hover:text-amber-600'}`}
               >
                 <Heart className={`h-5 w-5 ${isLiked ? 'fill-current' : ''}`} />
-                <span className="text-[0.92rem] font-medium">{discussion.likesCount || 0}</span>
+                <span className="text-base font-medium">{discussion.likesCount || 0}</span>
               </button>
               <button
                 onClick={() => setExpandedDiscussion(isExpanded ? null : discussion.id)}
                 className="flex items-center space-x-2 text-gray-500 hover:text-blue-600 transition-colors"
               >
                 <MessageSquare className="h-5 w-5" />
-                <span className="text-[0.92rem] font-medium">{discussion.commentsCount || 0} replies</span>
+                <span className="text-base font-medium">{discussion.commentsCount || 0} replies</span>
                 {isExpanded ? (
                   <ChevronUp className="h-4 w-4" />
                 ) : (
@@ -510,7 +510,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
                 setReplyingTo({ discussionId: discussion.id });
                 setExpandedDiscussion(discussion.id);
               }}
-              className="flex items-center space-x-2 px-4 py-2 bg-amber-50 text-amber-600 rounded-full hover:bg-amber-100 transition-colors text-[0.92rem] font-medium"
+              className="flex items-center space-x-2 px-4 py-2 bg-amber-50 text-amber-600 rounded-full hover:bg-amber-100 transition-colors text-base font-medium"
             >
               <Reply className="h-4 w-4" />
               <span>Reply</span>
@@ -534,7 +534,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500 to-amber-600">
-                        <span className="text-white font-bold text-sm">
+                        <span className="text-white font-semibold text-sm">
                           {(currentUser?.fullName || currentUser?.companyName || 'U')[0]?.toUpperCase()}
                         </span>
                       </div>
@@ -563,7 +563,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
                         onClick={() => handleAddReply(discussion.id)}
                         disabled={!replyContent.trim() || submittingReply}
                         className="px-4 py-2 text-white rounded-xl transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
-                        style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+                        style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
                       >
                         <Send className="h-4 w-4" />
                         <span>{submittingReply ? 'Posting...' : 'Post Reply'}</span>
@@ -590,7 +590,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-400 to-gray-500">
-                            <span className="text-white font-bold text-sm">
+                            <span className="text-white font-semibold text-sm">
                               {comment.author?.name?.[0]?.toUpperCase() || 'U'}
                             </span>
                           </div>
@@ -634,7 +634,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
                                 onClick={() => handleAddReply(discussion.id, comment.id)}
                                 disabled={!replyContent.trim() || submittingReply}
                                 className="p-2 text-white rounded-lg transition-colors disabled:opacity-50"
-                                style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+                                style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
                               >
                                 <Send className="h-4 w-4" />
                               </button>
@@ -665,7 +665,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
                                     />
                                   ) : (
                                     <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-400 to-gray-500">
-                                      <span className="text-white font-bold text-xs">
+                                      <span className="text-white font-semibold text-xs">
                                         {reply.author?.name?.[0]?.toUpperCase() || 'U'}
                                       </span>
                                     </div>
@@ -710,22 +710,22 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
   return (
     <div className="space-y-6">
       {/* Header card */}
-      <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
-        <div className="p-6" style={{ background: 'linear-gradient(135deg, #faf5ff 0%, #ede9fe 100%)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+        <div className="p-6" style={{ background: 'linear-gradient(135deg, #EFF4FA 0%, #EFF4FA 100%)' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, #7c3aed, #6d28d9)' }}>
-                <MessageSquare className="h-[1.3rem] w-[1.3rem] text-white" />
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, #2F5A8C, #12345C)' }}>
+                <MessageSquare className="h-5 w-5 text-white" />
               </div>
               <div>
-                <h2 className="text-[1.38rem] font-cal font-bold text-purple-900">Discussions</h2>
-                <p className="text-[1.09rem] text-purple-700/70">Join conversations and share knowledge</p>
+                <h2 className="text-3xl font-display font-semibold text-purple-900">Discussions</h2>
+                <p className="text-lg text-purple-700/70">Join conversations and share knowledge</p>
               </div>
             </div>
             <button
               onClick={() => setShowCreateModal(true)}
               className="flex items-center space-x-2 px-5 py-2 text-white rounded-full transition-colors font-medium"
-              style={{ background: 'linear-gradient(135deg, #F5A623, #e8941a)' }}
+              style={{ background: 'linear-gradient(135deg, #DDB03A, #DDB03A)' }}
             >
               <Plus className="h-4 w-4" />
               <span>Start Discussion</span>
@@ -736,7 +736,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
         <div className="px-6 py-4 flex items-center gap-3">
           <button
             onClick={() => setActiveTab('browse')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold transition-colors ${
               activeTab === 'browse'
                 ? 'bg-purple-600 text-white shadow-sm'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -747,7 +747,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
           </button>
           <button
             onClick={() => setActiveTab('my-discussions')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold transition-colors ${
               activeTab === 'my-discussions'
                 ? 'bg-purple-600 text-white shadow-sm'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -760,7 +760,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
       </div>
 
       {/* Content card */}
-      <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
       <div className="p-6">
         {/* Search & Filters */}
         <div className="flex flex-col md:flex-row gap-4 mb-6">
@@ -771,7 +771,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
               placeholder="Search discussions by topic or keyword..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+              className="w-full pl-10 pr-4 py-2.5 border border-navy-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-600/20 focus:border-navy-600"
             />
           </div>
           <div className="relative">
@@ -831,7 +831,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
             <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <MessageSquare className="h-8 w-8 text-amber-600" />
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-2">
+            <h3 className="text-xl font-semibold text-gray-900 mb-2">
               {activeTab === 'browse' ? 'No Discussions Yet' : 'You Haven\'t Started Any Discussions'}
             </h3>
             <p className="text-gray-600 mb-6">
@@ -843,7 +843,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
             <button
               onClick={() => setShowCreateModal(true)}
               className="px-6 py-3 text-white rounded-xl transition-colors font-medium"
-              style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+              style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
             >
               Start Discussion
             </button>
@@ -862,7 +862,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
           <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="p-6 border-b border-gray-100">
               <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold text-gray-900 font-cal">Start a New Discussion</h2>
+                <h2 className="text-xl font-semibold text-gray-900 font-display">Start a New Discussion</h2>
                 <button
                   onClick={() => {
                     setShowCreateModal(false);
@@ -1007,7 +1007,7 @@ const DiscussionsSection: React.FC<DiscussionsSectionProps> = ({ currentUser, sh
                 onClick={handleCreateDiscussion}
                 disabled={!newTitle.trim() || !newContent.trim() || creating}
                 className="px-6 py-2.5 text-white rounded-xl transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
-                style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+                style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
               >
                 {creating ? 'Creating...' : 'Start Discussion'}
               </button>

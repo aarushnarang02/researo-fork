@@ -5,7 +5,7 @@ import Footer from '@/components/shared/Footer';
 
 const BlogsPage = () => {
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col">
       <Navbar />
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-20">
         <motion.div
@@ -22,7 +22,7 @@ const BlogsPage = () => {
             <BookOpen size={48} className="text-white" />
           </motion.div>
 
-          <h1 className="text-5xl font-bold text-slate-800 mb-4 font-caveat">Research Corner</h1>
+          <h1 className="text-5xl font-semibold text-slate-800 mb-4 font-display">Research Corner</h1>
           <p className="text-xl text-gray-600 mb-8 leading-relaxed">
             Read the latest research insights, publications, and breakthroughs from the scientific community.
           </p>

@@ -9,7 +9,7 @@ interface BudgetTabProps {
 }
 
 const CATEGORIES = ['equipment', 'travel', 'personnel', 'materials', 'software', 'publications', 'other'];
-const COLORS = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#6b7280'];
+const COLORS = ['#2F5A8C', '#2F5A8C', '#12B76A', '#D4A017', '#2F5A8C', '#2F5A8C', '#64768B'];
 
 const BudgetTab: React.FC<BudgetTabProps> = ({ project, currentUser }) => {
   const [items, setItems] = useState<any[]>([]);
@@ -140,7 +140,7 @@ const BudgetTab: React.FC<BudgetTabProps> = ({ project, currentUser }) => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-gray-900">Budget & Expenses</h2>
+        <h2 className="text-2xl font-semibold text-gray-900">Budget & Expenses</h2>
         {isLeader && (
           <button
             onClick={() => { setShowForm(true); setEditingItem(null); setForm({ category: 'equipment', description: '', amount: '', type: 'planned', date: '' }); }}
@@ -157,22 +157,22 @@ const BudgetTab: React.FC<BudgetTabProps> = ({ project, currentUser }) => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
             <p className="text-sm text-blue-600 font-medium">Total Planned</p>
-            <p className="text-2xl font-bold text-blue-900">{formatCurrency(summary.totalPlanned)}</p>
+            <p className="text-2xl font-semibold text-blue-900">{formatCurrency(summary.totalPlanned)}</p>
           </div>
           <div className="bg-red-50 rounded-xl p-4 border border-red-100">
             <p className="text-sm text-red-600 font-medium">Total Spent</p>
-            <p className="text-2xl font-bold text-red-900">{formatCurrency(summary.totalActual)}</p>
+            <p className="text-2xl font-semibold text-red-900">{formatCurrency(summary.totalActual)}</p>
           </div>
           <div className={`rounded-xl p-4 border ${summary.remaining >= 0 ? 'bg-green-50 border-green-100' : 'bg-red-50 border-red-100'}`}>
             <p className={`text-sm font-medium ${summary.remaining >= 0 ? 'text-green-600' : 'text-red-600'}`}>Remaining</p>
             <div className="flex items-center space-x-1">
               {summary.remaining >= 0 ? <TrendingUp className="h-5 w-5 text-green-600" /> : <TrendingDown className="h-5 w-5 text-red-600" />}
-              <p className={`text-2xl font-bold ${summary.remaining >= 0 ? 'text-green-900' : 'text-red-900'}`}>{formatCurrency(Math.abs(summary.remaining))}</p>
+              <p className={`text-2xl font-semibold ${summary.remaining >= 0 ? 'text-green-900' : 'text-red-900'}`}>{formatCurrency(Math.abs(summary.remaining))}</p>
             </div>
           </div>
           <div className="bg-purple-50 rounded-xl p-4 border border-purple-100">
             <p className="text-sm text-purple-600 font-medium">Utilization</p>
-            <p className="text-2xl font-bold text-purple-900">{utilization}%</p>
+            <p className="text-2xl font-semibold text-purple-900">{utilization}%</p>
             <div className="w-full bg-purple-200 rounded-full h-2 mt-2">
               <div className="bg-purple-600 h-2 rounded-full" style={{ width: `${Math.min(utilization, 100)}%` }}></div>
             </div>
@@ -193,8 +193,8 @@ const BudgetTab: React.FC<BudgetTabProps> = ({ project, currentUser }) => {
                   <YAxis fontSize={12} />
                   <Tooltip formatter={(val: number) => formatCurrency(val)} />
                   <Legend />
-                  <Bar dataKey="planned" fill="#3b82f6" name="Planned" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="actual" fill="#ef4444" name="Actual" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="planned" fill="#2F5A8C" name="Planned" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="actual" fill="#2F5A8C" name="Actual" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

@@ -49,7 +49,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 font-caveat">
+          <h1 className="text-4xl md:text-6xl font-semibold mb-6 font-display">
             {title}
           </h1>
           <motion.p

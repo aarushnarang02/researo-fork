@@ -192,7 +192,7 @@ const EditProjectPage: React.FC = () => {
 
   if (loadingProject) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-cream">
         <Navbar />
         <div className="flex items-center justify-center h-screen">
           <Loader className="h-8 w-8 animate-spin text-red-600" />
@@ -204,11 +204,11 @@ const EditProjectPage: React.FC = () => {
 
   if (error && !project) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-cream">
         <Navbar />
         <div className="flex items-center justify-center h-screen">
           <div className="text-center">
-            <p className="text-red-600 text-lg">{error}</p>
+            <p className="text-danger-600 text-lg">{error}</p>
             <button
               onClick={() => navigate('/dashboard')}
               className="mt-4 text-red-600 hover:text-red-700 font-medium"
@@ -223,7 +223,7 @@ const EditProjectPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-cream">
       <Navbar />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -236,7 +236,7 @@ const EditProjectPage: React.FC = () => {
             <ArrowLeft className="h-5 w-5 mr-2" />
             Back
           </button>
-          <h1 className="text-3xl font-bold text-gray-900">Edit Project</h1>
+          <h1 className="text-3xl font-semibold text-gray-900">Edit Project</h1>
           <p className="text-gray-600 mt-2">Update your project details</p>
         </div>
 

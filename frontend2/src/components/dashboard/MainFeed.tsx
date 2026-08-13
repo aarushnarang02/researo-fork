@@ -224,7 +224,7 @@ const MainFeed = ({ currentUser, onCreatePost, activeTab }: MainFeedProps) => {
                     )}
                   </div>
                   <div>
-                    <h4 className="font-bold text-gray-900 text-base">
+                    <h4 className="font-semibold text-gray-900 text-base">
                       {post.author.name}
                     </h4>
                     <p className="text-sm text-gray-600">

@@ -493,7 +493,7 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
     return (
       <article
         key={post.id}
-        className="bg-white rounded-3xl overflow-hidden transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5 border border-gray-200"
+        className="bg-white rounded-3xl overflow-hidden transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5 border border-navy-300"
         style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 4px 8px rgba(34,42,53,0.05)' }}
       >
         {/* Post Header */}
@@ -501,10 +501,10 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-4 min-w-0 flex-1">
               {(() => {
-                const ringGrad = post.authorType === 'PROFESSOR' ? 'linear-gradient(135deg, #c4b5fd, #a78bfa)' :
-                                 post.authorType === 'BUSINESS'  ? 'linear-gradient(135deg, #6ee7b7, #34d399)' :
-                                 post.authorType === 'STUDENT'   ? 'linear-gradient(135deg, #93c5fd, #60a5fa)' :
-                                                                   'linear-gradient(135deg, #fcd34d, #F5A623)';
+                const ringGrad = post.authorType === 'PROFESSOR' ? 'linear-gradient(135deg, #BBCEE4, #BBCEE4)' :
+                                 post.authorType === 'BUSINESS'  ? 'linear-gradient(135deg, #6CE9A6, #32D583)' :
+                                 post.authorType === 'STUDENT'   ? 'linear-gradient(135deg, #BBCEE4, #2F5A8C)' :
+                                                                   'linear-gradient(135deg, #EBCB70, #DDB03A)';
                 return (
                   <div
                     className="flex-shrink-0 rounded-full p-[3px] cursor-pointer"
@@ -516,7 +516,7 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
                         <img src={post.author.avatar} alt={post.author.name} className="w-full h-full object-cover" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500 to-amber-600">
-                          <span className="text-white font-bold text-[1.13rem]">{post.author?.name?.[0]?.toUpperCase() || 'U'}</span>
+                          <span className="text-white font-semibold text-2xl">{post.author?.name?.[0]?.toUpperCase() || 'U'}</span>
                         </div>
                       )}
                     </div>
@@ -526,7 +526,7 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <h3
-                    className="font-bold text-[1.13rem] text-gray-900 hover:text-amber-600 cursor-pointer transition-colors"
+                    className="font-semibold text-2xl text-gray-900 hover:text-amber-600 cursor-pointer transition-colors"
                     onClick={handleAuthorClick}
                   >
                     {post.author?.name || 'Unknown'}
@@ -535,21 +535,21 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
                     const RoleIcon = post.authorType === 'PROFESSOR' ? GraduationCap :
                                      post.authorType === 'BUSINESS'  ? Building2 : User;
                     return (
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.92rem] font-semibold flex-shrink-0 ${
+                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-base font-semibold flex-shrink-0 ${
                         post.authorType === 'PROFESSOR' ? 'bg-purple-100 text-purple-700' :
                         post.authorType === 'BUSINESS'  ? 'bg-green-100 text-green-700' :
                                                           'bg-blue-100 text-blue-700'
                       }`}>
-                        <RoleIcon className="h-[1.09rem] w-[1.09rem]" />
+                        <RoleIcon className="h-4 w-4" />
                         <span className="capitalize">{post.authorType?.toLowerCase()}</span>
                       </span>
                     );
                   })()}
                 </div>
-                <p className="text-[0.92rem] text-teal-600 mt-0.5 line-clamp-1">
+                <p className="text-base text-teal-600 mt-0.5 line-clamp-1">
                   {post.author?.subtitle}
                 </p>
-                <p className="text-[0.83rem] text-gray-500 mt-0.5">
+                <p className="text-sm text-gray-500 mt-0.5">
                   {getTimeAgo(post.createdAt)}
                 </p>
               </div>
@@ -588,7 +588,7 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
         {/* Post Content */}
         {post.content && (
           <div className="px-6 pb-4 overflow-hidden">
-            <p className="text-[1.09rem] text-gray-900 leading-relaxed whitespace-pre-line break-words" style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
+            <p className="text-lg text-gray-900 leading-relaxed whitespace-pre-line break-words" style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
               {(() => {
                 const clean = sanitizeText(post.content);
                 return expandedPosts.has(post.id) || clean.length <= CONTENT_CHAR_LIMIT
@@ -599,7 +599,7 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
             {sanitizeText(post.content).length > CONTENT_CHAR_LIMIT && (
               <button
                 onClick={() => togglePostExpand(post.id)}
-                className="mt-1 text-[0.92rem] text-amber-600 hover:text-amber-700 font-medium"
+                className="mt-1 text-base text-amber-600 hover:text-amber-700 font-medium"
               >
                 {expandedPosts.has(post.id) ? 'Show less' : 'Read more'}
               </button>
@@ -684,7 +684,7 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
                 >
                   <Heart className={`h-5 w-5 ${isLiked ? 'fill-current' : ''}`} />
                 </motion.span>
-                <span className="text-[0.95rem] font-semibold">{post.likesCount || 0}</span>
+                <span className="text-lg font-semibold">{post.likesCount || 0}</span>
               </motion.button>
               <button
                 onClick={() => {
@@ -700,7 +700,7 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
                 }`}
               >
                 <MessageCircle className="h-5 w-5" />
-                <span className="text-[0.95rem] font-semibold">{post.commentsCount || 0}</span>
+                <span className="text-lg font-semibold">{post.commentsCount || 0}</span>
               </button>
               <button
                 onClick={() => handleShare(post.id)}
@@ -733,14 +733,14 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
                       {comment.author?.avatar ? (
                         <img src={comment.author.avatar} alt="" className="w-full h-full object-cover rounded-full" />
                       ) : (
-                        <span className="text-white text-xs font-bold">
+                        <span className="text-white text-xs font-semibold">
                           {comment.author?.name?.[0]?.toUpperCase() || 'U'}
                         </span>
                       )}
                     </div>
                     <div className="flex-1 bg-gray-50 rounded-xl px-3 py-2">
-                      <p className="text-[0.82rem] font-semibold text-gray-900">{comment.author?.name || 'Unknown'}</p>
-                      <p className="text-[0.9rem] text-gray-700 mt-0.5 break-words" style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>{comment.content}</p>
+                      <p className="text-sm font-semibold text-gray-900">{comment.author?.name || 'Unknown'}</p>
+                      <p className="text-base text-gray-700 mt-0.5 break-words" style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>{comment.content}</p>
                       <button
                         onClick={() => {
                           const mention = `@${comment.author?.name || 'user'} `;
@@ -751,7 +751,7 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
                             if (input) { input.focus(); input.setSelectionRange(mention.length, mention.length); }
                           }, 50);
                         }}
-                        className="mt-1 text-[0.82rem] text-gray-400 hover:text-amber-600 font-medium transition-colors"
+                        className="mt-1 text-sm text-gray-400 hover:text-amber-600 font-medium transition-colors"
                       >
                         Reply
                       </button>
@@ -763,7 +763,7 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
             {/* Comment Input */}
             <div className="flex items-center space-x-3 mt-3">
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center flex-shrink-0">
-                <span className="text-white text-xs font-bold">
+                <span className="text-white text-xs font-semibold">
                   {currentUser?.fullName?.[0]?.toUpperCase() || currentUser?.name?.[0]?.toUpperCase() || 'U'}
                 </span>
               </div>
@@ -776,13 +776,13 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
                   onChange={(e) => setCommentInputs(prev => ({ ...prev, [post.id]: e.target.value }))}
                   onKeyDown={(e) => e.key === 'Enter' && submitComment(post.id)}
                   maxLength={CONTENT_LIMITS.COMMENT_INPUT}
-                  className="flex-1 px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-[0.9rem] focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                  className="flex-1 px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                 />
                 <button
                   onClick={() => submitComment(post.id)}
                   disabled={submittingComment === post.id || !commentInputs[post.id]?.trim()}
                   className="px-3 py-2 text-white rounded-xl text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                  style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}
+                  style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}
                 >
                   {submittingComment === post.id ? '...' : 'Post'}
                 </button>
@@ -808,11 +808,11 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
     };
 
     const avatarRing: Record<string, string> = {
-      professor: 'linear-gradient(135deg, #c4b5fd, #a78bfa)',
-      business:  'linear-gradient(135deg, #6ee7b7, #34d399)',
-      student:   'linear-gradient(135deg, #93c5fd, #60a5fa)',
+      professor: 'linear-gradient(135deg, #BBCEE4, #BBCEE4)',
+      business:  'linear-gradient(135deg, #6CE9A6, #32D583)',
+      student:   'linear-gradient(135deg, #BBCEE4, #2F5A8C)',
     };
-    const ring = avatarRing[creator.type] ?? 'linear-gradient(135deg, #fcd34d, #F5A623)';
+    const ring = avatarRing[creator.type] ?? 'linear-gradient(135deg, #EBCB70, #DDB03A)';
 
     const statusStyles: Record<string, { pill: string; dot: string }> = {
       OPEN:      { pill: 'bg-green-50 text-green-700',   dot: 'bg-green-500' },
@@ -846,24 +846,24 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
     return (
       <article
         key={project.id}
-        className="bg-white rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 border border-gray-200"
+        className="bg-white rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 border border-navy-300"
         style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 4px 8px rgba(34,42,53,0.05)' }}
       >
         {/* Header */}
         <div className="px-6 pt-6 pb-4">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-4 min-w-0 flex-1">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex items-center gap-3 min-w-0 flex-1 sm:gap-4">
               <div
                 className="flex-shrink-0 rounded-full p-[3px] cursor-pointer"
                 style={{ background: ring }}
                 onClick={handleCreatorClick}
               >
-                <div className="w-14 h-14 rounded-full overflow-hidden bg-gray-100">
+                <div className="w-11 h-11 rounded-full overflow-hidden bg-ink-100 sm:w-14 sm:h-14">
                   {creator.avatar ? (
                     <img src={creator.avatar} alt={creator.name} className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500 to-amber-600">
-                      <span className="text-white font-bold text-[1.13rem]">{creator.name[0]?.toUpperCase()}</span>
+                      <span className="text-white font-semibold text-2xl">{creator.name[0]?.toUpperCase()}</span>
                     </div>
                   )}
                 </div>
@@ -871,29 +871,32 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
               <div className="min-w-0">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <h3
-                    className="font-bold text-[1.13rem] text-gray-900 hover:text-amber-600 cursor-pointer transition-colors"
+                    className="font-semibold text-body-lg text-ink-900 hover:text-navy-600 cursor-pointer transition-colors"
                     onClick={handleCreatorClick}
                   >
                     {creator.name}
                   </h3>
-                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.92rem] font-semibold flex-shrink-0 ${
-                    creator.type === 'professor' ? 'bg-purple-100 text-purple-700' :
-                    creator.type === 'business'  ? 'bg-green-100 text-green-700' :
-                                                   'bg-blue-100 text-blue-700'
+                  {/* Three roles, three distinguishable tints. Previously
+                      professor and student were both blue-ish, so the badge
+                      carried no information. */}
+                  <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-small font-medium flex-shrink-0 ${
+                    creator.type === 'professor' ? 'bg-navy-100 text-navy-700' :
+                    creator.type === 'business'  ? 'bg-mustard-100 text-mustard-700' :
+                                                   'bg-ink-100 text-ink-700'
                   }`}>
-                    <CreatorIcon className="h-[1.09rem] w-[1.09rem]" />
+                    <CreatorIcon className="h-4 w-4" />
                     <span className="capitalize">{creator.type}</span>
                   </span>
                 </div>
-                <p className="text-[0.92rem] text-teal-600 mt-0.5 line-clamp-1">{creator.subtitle}</p>
-                <p className="text-[0.83rem] text-teal-500 mt-0.5 flex items-center gap-1.5">
-                  <Briefcase className="h-[0.95rem] w-[0.95rem] flex-shrink-0" />
+                <p className="text-small text-ink-400 mt-0.5 line-clamp-1">{creator.subtitle}</p>
+                <p className="text-caption normal-case tracking-normal text-ink-400 mt-1 flex items-center gap-1.5">
+                  <Briefcase className="h-4 w-4 flex-shrink-0" />
                   <span>Posted a new project • {getTimeAgo(project.createdAt)}</span>
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-2 flex-shrink-0">
-              <span className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[0.92rem] font-bold ${statusStyle.pill}`}>
+              <span className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-base font-semibold ${statusStyle.pill}`}>
                 <span className={`w-2 h-2 rounded-full flex-shrink-0 ${statusStyle.dot}`} />
                 {project.status}
               </span>
@@ -907,14 +910,14 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
         {/* Title + Description */}
         <div className="px-6 pb-4">
           <h4
-            className="text-[1.38rem] font-bold text-gray-900 mb-2.5 cursor-pointer hover:text-amber-600 transition-colors leading-snug"
+            className="text-3xl font-semibold text-gray-900 mb-2.5 cursor-pointer hover:text-amber-600 transition-colors leading-snug"
             style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', wordBreak: 'break-word' }}
             onClick={() => setSelectedProject(project)}
           >
             {truncate(sanitizeText(project.topic || 'Untitled Project'), CONTENT_LIMITS.PROJECT_TITLE_DISPLAY)}
           </h4>
           <p
-            className="text-[1.09rem] text-gray-600 leading-relaxed"
+            className="text-lg text-gray-600 leading-relaxed"
             style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden', wordBreak: 'break-word' }}
           >
             {truncate(sanitizeText(project.content || project.techDescription || 'No description available'), CONTENT_LIMITS.PROJECT_DESC_DISPLAY)}
@@ -928,14 +931,14 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
               {project.tags.slice(0, 5).map((tag, index) => (
                 <span
                   key={index}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-[0.92rem] text-gray-600 font-medium hover:border-amber-300 hover:text-amber-700 hover:bg-amber-50 cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-base text-gray-600 font-medium hover:border-amber-300 hover:text-amber-700 hover:bg-amber-50 cursor-pointer transition-colors"
                 >
-                  <Hash className="h-[0.9rem] w-[0.9rem]" />
+                  <Hash className="h-3.5 w-3.5" />
                   {tag}
                 </span>
               ))}
               {project.tags.length > 5 && (
-                <span className="px-2.5 py-1.5 text-[0.83rem] text-gray-400">+{project.tags.length - 5} more</span>
+                <span className="px-2.5 py-1.5 text-sm text-gray-400">+{project.tags.length - 5} more</span>
               )}
             </div>
           </div>
@@ -950,8 +953,8 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
                   {item.icon}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[0.83rem] text-gray-500 font-medium">{item.label}</p>
-                  <p className={`text-[1.05rem] font-bold truncate ${item.valueClass}`}>{item.value}</p>
+                  <p className="text-sm text-gray-500 font-medium">{item.label}</p>
+                  <p className={`text-lg font-semibold truncate ${item.valueClass}`}>{item.value}</p>
                 </div>
               </div>
             ))}
@@ -961,22 +964,22 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
         {/* Open To */}
         {project.allowedApplicantTypes && project.allowedApplicantTypes.length > 0 && (
           <div className="px-6 pb-5 flex items-center gap-3 flex-wrap">
-            <span className="text-[0.83rem] font-bold text-gray-400 uppercase tracking-widest">Open to:</span>
+            <span className="text-sm font-semibold text-gray-400 uppercase tracking-widest">Open to:</span>
             {project.allowedApplicantTypes.includes('STUDENT') && (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-amber-50 text-amber-600 border border-amber-200 rounded-full text-[0.92rem] font-semibold">
-                <GraduationCap className="h-[1.09rem] w-[1.09rem]" />
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-amber-50 text-amber-600 border border-amber-200 rounded-full text-base font-semibold">
+                <GraduationCap className="h-4 w-4" />
                 Students
               </span>
             )}
             {project.allowedApplicantTypes.includes('PROFESSOR') && (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-purple-50 text-purple-600 border border-purple-200 rounded-full text-[0.92rem] font-semibold">
-                <User className="h-[1.09rem] w-[1.09rem]" />
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-purple-50 text-purple-600 border border-purple-200 rounded-full text-base font-semibold">
+                <User className="h-4 w-4" />
                 Professors
               </span>
             )}
             {project.allowedApplicantTypes.includes('BUSINESS') && (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-green-50 text-green-600 border border-green-200 rounded-full text-[0.92rem] font-semibold">
-                <Building2 className="h-[1.09rem] w-[1.09rem]" />
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-green-50 text-green-600 border border-green-200 rounded-full text-base font-semibold">
+                <Building2 className="h-4 w-4" />
                 Industries
               </span>
             )}
@@ -984,14 +987,14 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
         )}
 
         {/* Action bar */}
-        <div className="px-6 py-4 border-t border-gray-100">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1">
+        <div className="px-4 py-4 border-t border-ink-100 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1">
               <button
                 onClick={() => setSelectedProject(project)}
-                className="flex items-center gap-2 px-3 py-2 rounded-xl text-[1.09rem] font-semibold text-gray-500 hover:text-amber-600 hover:bg-amber-50 transition-all duration-200"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-lg font-semibold text-gray-500 hover:text-amber-600 hover:bg-amber-50 transition-all duration-200"
               >
-                <Heart className="h-[1.21rem] w-[1.21rem]" />
+                <Heart className="h-5 w-5" />
                 <span>Interested</span>
               </button>
               <button
@@ -999,9 +1002,9 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
                   if (onNavigateToProjects) onNavigateToProjects();
                   toast('Use the Discussions tab to talk about this project', { icon: '💬' });
                 }}
-                className="flex items-center gap-2 px-3 py-2 rounded-xl text-[1.09rem] font-semibold text-gray-500 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-lg font-semibold text-gray-500 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200"
               >
-                <MessageCircle className="h-[1.21rem] w-[1.21rem]" />
+                <MessageCircle className="h-5 w-5" />
                 <span>Discuss</span>
               </button>
               <button
@@ -1009,16 +1012,16 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
                   const url = `${window.location.origin}/projects/${project.id}`;
                   navigator.clipboard.writeText(url).then(() => toast.success('Project link copied!'));
                 }}
-                className="flex items-center gap-2 px-3 py-2 rounded-xl text-[1.09rem] font-semibold text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition-all duration-200"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-lg font-semibold text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition-all duration-200"
               >
-                <Send className="h-[1.21rem] w-[1.21rem]" />
+                <Send className="h-5 w-5" />
                 <span>Share</span>
               </button>
             </div>
             <div className="flex items-center gap-3">
               <button
                 onClick={() => toggleSave(project.id, 'PROJECT')}
-                className={`p-2 rounded-xl transition-all duration-200 ${isSaved ? 'text-amber-600 bg-amber-100' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-100'}`}
+                className={`p-2 rounded-md transition-all duration-200 ${isSaved ? 'text-mustard-600 bg-mustard-100' : 'text-ink-400 hover:text-ink-600 hover:bg-ink-100'}`}
               >
                 <Bookmark className={`h-5 w-5 ${isSaved ? 'fill-current' : ''}`} />
               </button>
@@ -1026,10 +1029,9 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
                 onClick={() => setSelectedProject(project)}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                className="flex items-center gap-2 px-6 py-2.5 text-white rounded-full text-[1.09rem] font-semibold shadow-sm"
-                style={{ background: 'linear-gradient(135deg, #F5A623, #e09315)' }}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-md text-body font-medium shadow-sm bg-navy-600 text-white hover:bg-navy-700 transition-colors"
               >
-                <Eye className="h-[1.21rem] w-[1.21rem]" />
+                <Eye className="h-5 w-5" />
                 <span>View Details</span>
               </motion.button>
             </div>
@@ -1043,7 +1045,7 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
     return (
       <div className="space-y-6">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="bg-white rounded-3xl p-6 animate-pulse" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+          <div key={i} className="bg-white rounded-3xl border border-navy-300 p-6 animate-pulse" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
             <div className="flex items-start space-x-4">
               <div className="w-12 h-12 bg-gray-200 rounded-full"></div>
               <div className="flex-1 space-y-3">
@@ -1060,11 +1062,11 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
 
   if (feedItems.length === 0) {
     return (
-      <div className="bg-white rounded-3xl p-12 text-center" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 p-12 text-center" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
         <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
           <ImageIcon className="h-8 w-8 text-amber-600" />
         </div>
-        <h3 className="text-xl font-bold text-gray-900 mb-2">No Content Yet</h3>
+        <h3 className="text-xl font-semibold text-gray-900 mb-2">No Content Yet</h3>
         <p className="text-gray-600 mb-6">Be the first to share something on the platform</p>
       </div>
     );
@@ -1079,8 +1081,8 @@ const HomeFeed: React.FC<HomeFeedProps> = ({ currentUser, onViewProject, onManag
         transition={{ duration: 0.35 }}
         className="flex items-center space-x-2"
       >
-        <Sparkles className="h-[1.15rem] w-[1.15rem] text-amber-600" />
-        <h2 className="text-[1.15rem] font-semibold text-gray-900 font-cal">Latest Activity</h2>
+        <Sparkles className="h-5 w-5 text-amber-600" />
+        <h2 className="text-2xl font-semibold text-gray-900 font-display">Latest Activity</h2>
       </motion.div>
 
       {/* Feed Items */}

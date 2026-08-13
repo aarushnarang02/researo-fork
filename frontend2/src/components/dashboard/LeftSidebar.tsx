@@ -109,7 +109,7 @@ const LeftSidebar = ({ currentUser, activeTab, onTabChange }: LeftSidebarProps) 
                 />
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center">
-                  <span className="text-white text-2xl font-bold">
+                  <span className="text-white text-2xl font-semibold">
                     {getUserDisplayName().charAt(0).toUpperCase()}
                   </span>
                 </div>
@@ -118,7 +118,7 @@ const LeftSidebar = ({ currentUser, activeTab, onTabChange }: LeftSidebarProps) 
           </div>
           
           <div className="text-center mt-3">
-            <h3 className="font-bold text-gray-900 text-lg">
+            <h3 className="font-semibold text-gray-900 text-lg">
               {getUserDisplayName()}
             </h3>
             <p className="text-sm text-gray-600 capitalize font-medium">
@@ -134,13 +134,13 @@ const LeftSidebar = ({ currentUser, activeTab, onTabChange }: LeftSidebarProps) 
           {/* Stats Row */}
           <div className="flex justify-center space-x-8 mt-6 pt-4 border-t border-gray-100">
             <div className="text-center">
-              <p className="text-xl font-bold text-purple-600">
+              <p className="text-xl font-semibold text-purple-600">
                 {currentUser.connections || 0}
               </p>
               <p className="text-xs text-gray-500 font-medium">Connections</p>
             </div>
             <div className="text-center">
-              <p className="text-xl font-bold text-purple-600">
+              <p className="text-xl font-semibold text-purple-600">
                 {currentUser.posts || 0}
               </p>
               <p className="text-xs text-gray-500 font-medium">Posts</p>
@@ -211,19 +211,19 @@ const LeftSidebar = ({ currentUser, activeTab, onTabChange }: LeftSidebarProps) 
 
       {/* Quick Stats Card */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <h4 className="font-bold text-gray-900 text-lg mb-4">Your Analytics</h4>
+        <h4 className="font-semibold text-gray-900 text-lg mb-4">Your Analytics</h4>
         <div className="space-y-4">
           <div className="flex justify-between items-center p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg">
             <span className="text-sm font-medium text-gray-700">Profile Views</span>
-            <span className="text-lg font-bold text-purple-600">24</span>
+            <span className="text-lg font-semibold text-purple-600">24</span>
           </div>
           <div className="flex justify-between items-center p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg">
             <span className="text-sm font-medium text-gray-700">Post Impressions</span>
-            <span className="text-lg font-bold text-blue-600">156</span>
+            <span className="text-lg font-semibold text-blue-600">156</span>
           </div>
           <div className="flex justify-between items-center p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg">
             <span className="text-sm font-medium text-gray-700">Search Appearances</span>
-            <span className="text-lg font-bold text-green-600">8</span>
+            <span className="text-lg font-semibold text-green-600">8</span>
           </div>
         </div>
         <button className="w-full mt-4 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-semibold rounded-lg transition-all duration-200 shadow-sm">

@@ -59,13 +59,13 @@ const SearchResultsSection: React.FC<SearchResultsSectionProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+    <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
       {/* Header */}
-      <div className="p-6 text-white" style={{ background: 'linear-gradient(135deg, #e02035, #c0152a)' }}>
+      <div className="p-6 text-white" style={{ background: 'linear-gradient(135deg, #12345C, #12345C)' }}>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-3">
             <Search className="h-6 w-6" />
-            <h2 className="text-xl font-bold font-cal">Search Results</h2>
+            <h2 className="text-xl font-semibold font-display">Search Results</h2>
           </div>
         </div>
         <p className="text-red-100 text-sm">
@@ -132,7 +132,7 @@ const SearchResultsSection: React.FC<SearchResultsSectionProps> = ({
           {(activeTab === 'all' || activeTab === 'people') && filteredResults.users && filteredResults.users.length > 0 && (
             <div>
               {activeTab === 'all' && (
-                <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-cal">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-display">
                   <Users className="h-5 w-5 mr-2 text-amber-600" />
                   People
                 </h3>
@@ -178,7 +178,7 @@ const SearchResultsSection: React.FC<SearchResultsSectionProps> = ({
           {(activeTab === 'all' || activeTab === 'projects') && filteredResults.projects && filteredResults.projects.length > 0 && (
             <div>
               {activeTab === 'all' && (
-                <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-cal">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-display">
                   <Briefcase className="h-5 w-5 mr-2 text-green-600" />
                   Projects
                 </h3>
@@ -213,7 +213,7 @@ const SearchResultsSection: React.FC<SearchResultsSectionProps> = ({
           {(activeTab === 'all' || activeTab === 'discussions') && filteredResults.discussions && filteredResults.discussions.length > 0 && (
             <div>
               {activeTab === 'all' && (
-                <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-cal">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-display">
                   <MessageCircle className="h-5 w-5 mr-2 text-purple-600" />
                   Discussions
                 </h3>

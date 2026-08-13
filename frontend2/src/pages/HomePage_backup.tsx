@@ -38,7 +38,7 @@ const HomePage = () => {
   }, [heroImages.length]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       
       <main className="pt-20">
@@ -104,7 +104,7 @@ const HeroSection = ({ currentImageIndex, heroImages }: any) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 font-caveat">
+          <h1 className="text-5xl md:text-7xl font-semibold mb-6 font-display">
             Welcome to {APP_NAME}
           </h1>
           <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">
@@ -116,8 +116,8 @@ const HeroSection = ({ currentImageIndex, heroImages }: any) => {
             {bulletPoints.map((point, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: index * 0.2 + 1.5 }}
                 className="flex items-center justify-center text-lg"
               >
@@ -131,11 +131,11 @@ const HeroSection = ({ currentImageIndex, heroImages }: any) => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button 
               onClick={() => setIsAuthModalOpen(true)}
-              className="bg-white text-blue-600 hover:bg-gray-100 font-bold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105"
+              className="bg-white text-blue-600 hover:bg-gray-100 font-semibold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105"
             >
               Get Started Today
             </button>
-            <Link to="/about" className="border-2 border-white text-white hover:bg-white hover:text-blue-600 font-bold py-4 px-8 rounded-lg transition-all duration-300">
+            <Link to="/about" className="border-2 border-white text-white hover:bg-white hover:text-blue-600 font-semibold py-4 px-8 rounded-lg transition-all duration-300">
               Learn More
             </Link>
           </div>
@@ -196,7 +196,7 @@ const FeaturesSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-6">
+          <h2 className="text-4xl md:text-5xl font-semibold text-slate-800 mb-6">
             Who We Serve
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -215,7 +215,7 @@ const FeaturesSection = () => {
               className="researo-card p-8 text-center group hover:shadow-2xl"
             >
               <div className="mb-6">{feature.icon}</div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">{feature.title}</h3>
+              <h3 className="text-2xl font-semibold text-slate-800 mb-4">{feature.title}</h3>
               <p className="text-gray-600 mb-6">{feature.description}</p>
               <ul className="space-y-2 mb-8">
                 {feature.benefits.map((benefit, idx) => (
@@ -263,7 +263,7 @@ const StatsSection = () => {
               className="text-center text-white"
             >
               <div className="flex justify-center mb-4 text-white">{stat.icon}</div>
-              <div className="text-4xl md:text-5xl font-bold mb-2">{stat.value}</div>
+              <div className="text-4xl md:text-5xl font-semibold mb-2">{stat.value}</div>
               <div className="text-lg opacity-90">{stat.label}</div>
             </motion.div>
           ))}
@@ -308,7 +308,7 @@ const HowItWorksSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-6">
+          <h2 className="text-4xl md:text-5xl font-semibold text-slate-800 mb-6">
             How It Works
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -326,10 +326,10 @@ const HowItWorksSection = () => {
               viewport={{ once: true }}
               className="text-center"
             >
-              <div className="w-16 h-16 researo-gradient rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6">
+              <div className="w-16 h-16 researo-gradient rounded-full flex items-center justify-center text-white text-2xl font-semibold mx-auto mb-6">
                 {step.step}
               </div>
-              <h3 className="text-xl font-bold text-slate-800 mb-4">{step.title}</h3>
+              <h3 className="text-xl font-semibold text-slate-800 mb-4">{step.title}</h3>
               <p className="text-gray-600">{step.description}</p>
             </motion.div>
           ))}
@@ -351,7 +351,7 @@ const CTASection = ({ onGetStartedClick }: { onGetStartedClick: () => void }) =>
           viewport={{ once: true }}
           className="text-white"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+          <h2 className="text-4xl md:text-5xl font-semibold mb-6">
             Ready to Start Your Research Journey?
           </h2>
           <p className="text-xl mb-8 opacity-90">
@@ -360,11 +360,11 @@ const CTASection = ({ onGetStartedClick }: { onGetStartedClick: () => void }) =>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button 
               onClick={onGetStartedClick}
-              className="bg-white text-blue-600 hover:bg-gray-100 font-bold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105"
+              className="bg-white text-blue-600 hover:bg-gray-100 font-semibold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105"
             >
               Get Started Free
             </button>
-            <Link to="/projects/professor" className="border-2 border-white text-white hover:bg-white hover:text-blue-600 font-bold py-4 px-8 rounded-lg transition-all duration-300">
+            <Link to="/projects/professor" className="border-2 border-white text-white hover:bg-white hover:text-blue-600 font-semibold py-4 px-8 rounded-lg transition-all duration-300">
               Explore Projects
             </Link>
           </div>

@@ -427,9 +427,9 @@ const ProgressTab: React.FC<ProgressTabProps> = ({ project, currentUser }) => {
   // Chart data
   const pieData = progressData
     ? [
-        { name: 'Completed', value: progressData.tasks.completed, color: '#22c55e' },
-        { name: 'In Progress', value: progressData.tasks.inProgress, color: '#3b82f6' },
-        { name: 'To Do', value: progressData.tasks.todo, color: '#e5e7eb' }
+        { name: 'Completed', value: progressData.tasks.completed, color: '#12B76A' },
+        { name: 'In Progress', value: progressData.tasks.inProgress, color: '#2F5A8C' },
+        { name: 'To Do', value: progressData.tasks.todo, color: '#DCE7F3' }
       ].filter((d) => d.value > 0)
     : [];
 
@@ -461,7 +461,7 @@ const ProgressTab: React.FC<ProgressTabProps> = ({ project, currentUser }) => {
                 <CheckCircle2 className="h-5 w-5 text-green-600" />
               </div>
               <div>
-                <h3 className="font-bold text-gray-900">Complete Task</h3>
+                <h3 className="font-semibold text-gray-900">Complete Task</h3>
                 <p className="text-sm text-gray-500 truncate max-w-xs">{artifactModal.taskTitle}</p>
               </div>
             </div>
@@ -517,8 +517,8 @@ const ProgressTab: React.FC<ProgressTabProps> = ({ project, currentUser }) => {
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center space-x-3">
           <AlertCircle className="h-5 w-5 text-red-500 flex-shrink-0" />
-          <p className="text-red-700 text-sm">{error}</p>
-          <button onClick={() => setError('')} className="ml-auto text-red-400 hover:text-red-600">
+          <p className="text-danger-700 text-sm">{error}</p>
+          <button onClick={() => setError('')} className="ml-auto text-danger-400 hover:text-danger-600">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -559,7 +559,7 @@ const ProgressTab: React.FC<ProgressTabProps> = ({ project, currentUser }) => {
                 </ResponsiveContainer>
                 {/* Center label */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-2xl font-bold text-gray-900">
+                  <span className="text-2xl font-semibold text-gray-900">
                     {progressData?.overallProgress ?? 0}%
                   </span>
                   <span className="text-xs text-gray-500">Complete</span>
@@ -571,7 +571,7 @@ const ProgressTab: React.FC<ProgressTabProps> = ({ project, currentUser }) => {
                   <svg className="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
                     <circle
                       cx="60" cy="60" r="50"
-                      stroke="#e5e7eb"
+                      stroke="#DCE7F3"
                       strokeWidth="10"
                       fill="none"
                     />
@@ -585,13 +585,13 @@ const ProgressTab: React.FC<ProgressTabProps> = ({ project, currentUser }) => {
                     />
                     <defs>
                       <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#ef4444" />
-                        <stop offset="100%" stopColor="#dc2626" />
+                        <stop offset="0%" stopColor="#2F5A8C" />
+                        <stop offset="100%" stopColor="#12345C" />
                       </linearGradient>
                     </defs>
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-2xl font-bold text-gray-900">
+                    <span className="text-2xl font-semibold text-gray-900">
                       {progressData?.overallProgress ?? 0}%
                     </span>
                     <span className="text-xs text-gray-500">Complete</span>
@@ -622,7 +622,7 @@ const ProgressTab: React.FC<ProgressTabProps> = ({ project, currentUser }) => {
               <div className="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center mx-auto mb-2">
                 <Target className="h-5 w-5 text-red-600" />
               </div>
-              <p className="text-2xl font-bold text-gray-900">
+              <p className="text-2xl font-semibold text-gray-900">
                 {progressData?.milestones.total ?? 0}
               </p>
               <p className="text-xs text-gray-500 mt-0.5">Total Milestones</p>
@@ -632,7 +632,7 @@ const ProgressTab: React.FC<ProgressTabProps> = ({ project, currentUser }) => {
               <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-2">
                 <CheckCircle2 className="h-5 w-5 text-green-600" />
               </div>
-              <p className="text-2xl font-bold text-gray-900">
+              <p className="text-2xl font-semibold text-gray-900">
                 {progressData?.milestones.completed ?? 0}
               </p>
               <p className="text-xs text-gray-500 mt-0.5">Completed Milestones</p>
@@ -642,7 +642,7 @@ const ProgressTab: React.FC<ProgressTabProps> = ({ project, currentUser }) => {
               <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-2">
                 <ListTodo className="h-5 w-5 text-blue-600" />
               </div>
-              <p className="text-2xl font-bold text-gray-900">
+              <p className="text-2xl font-semibold text-gray-900">
                 {progressData?.tasks.total ?? 0}
               </p>
               <p className="text-xs text-gray-500 mt-0.5">Total Tasks</p>
@@ -652,7 +652,7 @@ const ProgressTab: React.FC<ProgressTabProps> = ({ project, currentUser }) => {
               <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-2">
                 <BarChart3 className="h-5 w-5 text-purple-600" />
               </div>
-              <p className="text-2xl font-bold text-gray-900">
+              <p className="text-2xl font-semibold text-gray-900">
                 {progressData?.tasks.completed ?? 0}
               </p>
               <p className="text-xs text-gray-500 mt-0.5">Completed Tasks</p>

@@ -12,7 +12,7 @@ const CookiePolicyPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       
       {/* Hero Section */}
@@ -36,7 +36,7 @@ const CookiePolicyPage: React.FC = () => {
 
             {/* What Are Cookies */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">What Are Cookies?</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">What Are Cookies?</h2>
               
               <div className="bg-green-50 border border-green-200 rounded-lg p-6 mb-6">
                 <p className="text-green-800 leading-relaxed">
@@ -73,13 +73,13 @@ const CookiePolicyPage: React.FC = () => {
 
             {/* Types of Cookies */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Types of Cookies We Use</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Types of Cookies We Use</h2>
               
               <div className="space-y-6">
                 <div className="border border-gray-200 rounded-lg p-6">
                   <div className="flex items-start space-x-4">
                     <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <span className="text-red-600 font-bold">E</span>
+                      <span className="text-red-600 font-semibold">E</span>
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl font-semibold text-gray-800 mb-2">Essential Cookies</h3>
@@ -88,7 +88,7 @@ const CookiePolicyPage: React.FC = () => {
                         network management, and accessibility.
                       </p>
                       <div className="bg-red-50 rounded p-3">
-                        <p className="text-red-700 text-sm font-medium">Required - Cannot be disabled</p>
+                        <p className="text-danger-700 text-sm font-medium">Required - Cannot be disabled</p>
                       </div>
                     </div>
                   </div>
@@ -97,7 +97,7 @@ const CookiePolicyPage: React.FC = () => {
                 <div className="border border-gray-200 rounded-lg p-6">
                   <div className="flex items-start space-x-4">
                     <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <span className="text-blue-600 font-bold">F</span>
+                      <span className="text-blue-600 font-semibold">F</span>
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl font-semibold text-gray-800 mb-2">Functional Cookies</h3>
@@ -117,7 +117,7 @@ const CookiePolicyPage: React.FC = () => {
                 <div className="border border-gray-200 rounded-lg p-6">
                   <div className="flex items-start space-x-4">
                     <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <span className="text-green-600 font-bold">A</span>
+                      <span className="text-green-600 font-semibold">A</span>
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl font-semibold text-gray-800 mb-2">Analytics Cookies</h3>
@@ -136,7 +136,7 @@ const CookiePolicyPage: React.FC = () => {
                 <div className="border border-gray-200 rounded-lg p-6">
                   <div className="flex items-start space-x-4">
                     <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <span className="text-purple-600 font-bold">P</span>
+                      <span className="text-purple-600 font-semibold">P</span>
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl font-semibold text-gray-800 mb-2">Performance Cookies</h3>
@@ -157,7 +157,7 @@ const CookiePolicyPage: React.FC = () => {
 
             {/* Third-Party Cookies */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Third-Party Cookies</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Third-Party Cookies</h2>
               
               <div className="bg-orange-50 border border-orange-200 rounded-lg p-6 mb-6">
                 <h3 className="text-lg font-semibold text-orange-800 mb-3">External Services</h3>
@@ -192,7 +192,7 @@ const CookiePolicyPage: React.FC = () => {
 
             {/* Cookie Management */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Managing Your Cookie Preferences</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Managing Your Cookie Preferences</h2>
               
               <div className="space-y-6">
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
@@ -236,7 +236,7 @@ const CookiePolicyPage: React.FC = () => {
 
             {/* Cookie Consent */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Your Consent</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Your Consent</h2>
               
               <div className="space-y-4">
                 <div className="flex items-start space-x-4">
@@ -273,7 +273,7 @@ const CookiePolicyPage: React.FC = () => {
 
             {/* Updates to Policy */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Updates to This Policy</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Updates to This Policy</h2>
               
               <div className="bg-gray-50 rounded-lg p-6">
                 <p className="text-gray-700 leading-relaxed">
@@ -285,7 +285,7 @@ const CookiePolicyPage: React.FC = () => {
 
             {/* Contact Information */}
             <section className="mb-8">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Questions About Cookies</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Questions About Cookies</h2>
               
               <div className="bg-gray-50 rounded-lg p-6">
                 <p className="text-gray-700 mb-4">

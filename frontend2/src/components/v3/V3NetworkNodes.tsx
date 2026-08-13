@@ -129,7 +129,7 @@ const V3NetworkNodes = ({ currentUser, theme, onOpenChat }: V3NetworkNodesProps)
                   {avatar ? (
                     <img src={avatar} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   ) : (
-                    <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#7C3AED,#06B6D4)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700, fontSize: '13px' }}>
+                    <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#2F5A8C,#0284C7)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700, fontSize: '13px' }}>
                       {name[0]?.toUpperCase()}
                     </div>
                   )}
@@ -142,7 +142,7 @@ const V3NetworkNodes = ({ currentUser, theme, onOpenChat }: V3NetworkNodesProps)
                   width: '10px',
                   height: '10px',
                   borderRadius: '50%',
-                  background: online ? '#22C55E' : theme.textMuted,
+                  background: online ? '#12B76A' : theme.textMuted,
                   border: `2px solid ${theme.sidebar}`,
                 }} />
               </div>
@@ -195,8 +195,8 @@ const V3NetworkNodes = ({ currentUser, theme, onOpenChat }: V3NetworkNodesProps)
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span style={{ fontSize: '14px', fontWeight: 700, color: theme.textPrimary }}>Network Nodes</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-            <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#22C55E', boxShadow: '0 0 6px #22C55E' }} />
-            <span style={{ fontSize: '10px', fontWeight: 700, color: '#22C55E', letterSpacing: '0.05em' }}>LIVE</span>
+            <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#12B76A', boxShadow: '0 0 6px #12B76A' }} />
+            <span style={{ fontSize: '10px', fontWeight: 700, color: '#12B76A', letterSpacing: '0.05em' }}>LIVE</span>
           </div>
         </div>
       </div>

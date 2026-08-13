@@ -238,7 +238,7 @@ const DocumentsTab: React.FC<DocumentsTabProps> = ({ project, currentUser }) => 
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center space-x-3">
           <AlertCircle className="h-5 w-5 text-red-500 flex-shrink-0" />
-          <p className="text-red-700 text-sm">{error}</p>
+          <p className="text-danger-700 text-sm">{error}</p>
           <button
             onClick={() => setError('')}
             className="ml-auto text-red-400 hover:text-red-600"

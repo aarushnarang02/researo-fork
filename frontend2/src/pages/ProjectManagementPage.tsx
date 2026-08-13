@@ -123,7 +123,7 @@ const ProjectManagementPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-cream">
         <Navbar />
         <div className="flex items-center justify-center h-screen">
           <div className="text-center">
@@ -138,12 +138,12 @@ const ProjectManagementPage: React.FC = () => {
 
   if (error || !project) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-cream">
         <Navbar />
         <div className="flex items-center justify-center h-screen">
           <div className="text-center">
             <AlertCircle className="h-16 w-16 text-red-600 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Project Not Found</h2>
+            <h2 className="text-2xl font-semibold text-gray-900 mb-2">Project Not Found</h2>
             <p className="text-gray-600 mb-6">{error || 'This project does not exist or you do not have access to it.'}</p>
             <button
               onClick={() => navigate('/dashboard')}
@@ -188,7 +188,7 @@ const ProjectManagementPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-cream">
       <Navbar />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -209,9 +209,9 @@ const ProjectManagementPage: React.FC = () => {
               <div className="flex items-center gap-4 min-w-0 flex-1">
                 {/* Avatar with gradient ring */}
                 {(() => {
-                  const ring = creatorInfo.type === 'professor' ? 'linear-gradient(135deg, #c4b5fd, #a78bfa)' :
-                               creatorInfo.type === 'business'  ? 'linear-gradient(135deg, #6ee7b7, #34d399)' :
-                                                                  'linear-gradient(135deg, #93c5fd, #60a5fa)';
+                  const ring = creatorInfo.type === 'professor' ? 'linear-gradient(135deg, #BBCEE4, #BBCEE4)' :
+                               creatorInfo.type === 'business'  ? 'linear-gradient(135deg, #6CE9A6, #32D583)' :
+                                                                  'linear-gradient(135deg, #BBCEE4, #2F5A8C)';
                   const CreatorIcon = creatorInfo.type === 'professor' ? GraduationCap : creatorInfo.type === 'business' ? Building2 : User;
                   return (
                     <>
@@ -221,26 +221,26 @@ const ProjectManagementPage: React.FC = () => {
                             <img src={creatorInfo.avatar} alt={creatorInfo.name} className="w-full h-full object-cover" />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500 to-amber-600">
-                              <span className="text-white font-bold text-[1.13rem]">{creatorInfo.name[0]?.toUpperCase()}</span>
+                              <span className="text-white font-semibold text-2xl">{creatorInfo.name[0]?.toUpperCase()}</span>
                             </div>
                           )}
                         </div>
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2.5 flex-wrap">
-                          <h3 className="font-bold text-[1.13rem] text-gray-900">{creatorInfo.name}</h3>
-                          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.92rem] font-semibold flex-shrink-0 ${
+                          <h3 className="font-semibold text-2xl text-gray-900">{creatorInfo.name}</h3>
+                          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-base font-semibold flex-shrink-0 ${
                             creatorInfo.type === 'professor' ? 'bg-purple-100 text-purple-700' :
                             creatorInfo.type === 'business'  ? 'bg-green-100 text-green-700' :
                                                                'bg-blue-100 text-blue-700'
                           }`}>
-                            <CreatorIcon className="h-[1.09rem] w-[1.09rem]" />
+                            <CreatorIcon className="h-4 w-4" />
                             <span className="capitalize">{creatorInfo.type === 'business' ? 'Industry Partner' : creatorInfo.type}</span>
                           </span>
                         </div>
-                        <p className="text-[0.92rem] text-teal-600 mt-0.5 line-clamp-1">{creatorInfo.organization}</p>
-                        <p className="text-[0.83rem] text-teal-500 mt-0.5 flex items-center gap-1.5">
-                          <Briefcase className="h-[0.95rem] w-[0.95rem] flex-shrink-0" />
+                        <p className="text-base text-teal-600 mt-0.5 line-clamp-1">{creatorInfo.organization}</p>
+                        <p className="text-sm text-teal-500 mt-0.5 flex items-center gap-1.5">
+                          <Briefcase className="h-4 w-4 flex-shrink-0" />
                           <span>Posted a new project • {project.createdAt ? new Date(project.createdAt).toLocaleDateString('en-GB') : ''}</span>
                         </p>
                       </div>
@@ -259,15 +259,15 @@ const ProjectManagementPage: React.FC = () => {
                   };
                   const s = sMap[project.status?.toUpperCase()] ?? { pill: 'bg-gray-100 text-gray-600', dot: 'bg-gray-400' };
                   return (
-                    <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[0.92rem] font-bold ${s.pill}`}>
+                    <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-base font-semibold ${s.pill}`}>
                       <span className={`w-1.5 h-1.5 rounded-full ${s.dot}`} />
                       {project.status}
                     </span>
                   );
                 })()}
                 {!isCreator && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[0.92rem] font-semibold bg-purple-100 text-purple-700">
-                    <Users className="h-[1.09rem] w-[1.09rem]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-base font-semibold bg-purple-100 text-purple-700">
+                    <Users className="h-4 w-4" />
                     Team Member
                   </span>
                 )}
@@ -277,16 +277,16 @@ const ProjectManagementPage: React.FC = () => {
 
           {/* Project body */}
           <div className="px-6 py-5">
-            <h1 className="text-[1.75rem] font-bold text-gray-900 leading-tight mb-3">{project.topic}</h1>
+            <h1 className="text-4xl font-semibold text-gray-900 leading-tight mb-3">{project.topic}</h1>
             {project.content && (
-              <p className="text-[1.09rem] text-gray-600 line-clamp-3 mb-5">{project.content}</p>
+              <p className="text-lg text-gray-600 line-clamp-3 mb-5">{project.content}</p>
             )}
 
             {project.tags && project.tags.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-5">
                 {project.tags.map((tag: string, index: number) => (
-                  <span key={index} className="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg text-[0.83rem] font-medium">
-                    <Hash className="h-[0.85rem] w-[0.85rem]" />
+                  <span key={index} className="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg text-sm font-medium">
+                    <Hash className="h-3.5 w-3.5" />
                     {tag}
                   </span>
                 ))}
@@ -299,10 +299,10 @@ const ProjectManagementPage: React.FC = () => {
                   <Clock className="h-5 w-5 text-purple-600" />
                 </div>
                 <div>
-                  <p className="text-[0.78rem] font-medium text-gray-500 uppercase tracking-wide">Duration</p>
-                  <p className="text-[0.95rem] text-gray-900 font-semibold">{project.duration || 'Not specified'}</p>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Duration</p>
+                  <p className="text-lg text-gray-900 font-semibold">{project.duration || 'Not specified'}</p>
                   {project.deadline && (
-                    <p className="text-[0.83rem] text-teal-600">Due: {new Date(project.deadline).toLocaleDateString('en-GB')}</p>
+                    <p className="text-sm text-teal-600">Due: {new Date(project.deadline).toLocaleDateString('en-GB')}</p>
                   )}
                 </div>
               </div>
@@ -311,8 +311,8 @@ const ProjectManagementPage: React.FC = () => {
                   <Calendar className="h-5 w-5 text-blue-600" />
                 </div>
                 <div>
-                  <p className="text-[0.78rem] font-medium text-gray-500 uppercase tracking-wide">Deadline</p>
-                  <p className="text-[0.95rem] text-gray-900 font-semibold">{project.deadline ? new Date(project.deadline).toLocaleDateString('en-GB') : 'Not set'}</p>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Deadline</p>
+                  <p className="text-lg text-gray-900 font-semibold">{project.deadline ? new Date(project.deadline).toLocaleDateString('en-GB') : 'Not set'}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
@@ -320,8 +320,8 @@ const ProjectManagementPage: React.FC = () => {
                   <DollarSign className="h-5 w-5 text-green-600" />
                 </div>
                 <div>
-                  <p className="text-[0.78rem] font-medium text-gray-500 uppercase tracking-wide">Funding</p>
-                  <p className={`text-[0.95rem] font-semibold ${project.isFunded ? 'text-green-600' : 'text-gray-900'}`}>{project.isFunded ? 'Funded' : 'Unfunded'}</p>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Funding</p>
+                  <p className={`text-lg font-semibold ${project.isFunded ? 'text-green-600' : 'text-gray-900'}`}>{project.isFunded ? 'Funded' : 'Unfunded'}</p>
                 </div>
               </div>
             </div>
@@ -338,7 +338,7 @@ const ProjectManagementPage: React.FC = () => {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold whitespace-nowrap transition-colors ${
+                    className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold whitespace-nowrap transition-colors ${
                       activeTab === tab.id
                         ? 'bg-red-600 text-white shadow-sm'
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'

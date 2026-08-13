@@ -304,7 +304,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({ currentUser, onChatSelect, se
                 }
               </p>
               {chat.unreadCount > 0 && (
-                <span className="bg-red-500 text-white text-xs rounded-full px-2 py-1 min-w-[20px] text-center">
+                <span className="bg-red-500 text-white text-xs rounded-full px-2 py-1 min-w-5 text-center">
                   {chat.unreadCount}
                 </span>
               )}
@@ -344,7 +344,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({ currentUser, onChatSelect, se
             placeholder="Search conversations..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
+            className="w-full pl-10 pr-4 py-2 border border-navy-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-600 text-sm"
           />
         </div>
       </div>
@@ -364,7 +364,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({ currentUser, onChatSelect, se
               <MessageCircle className="w-4 h-4" />
               <span>Users</span>
               {getUnreadCountForTab('individual') > 0 && (
-                <span className="bg-red-500 text-white text-xs rounded-full px-1 min-w-[16px] text-center">
+                <span className="bg-red-500 text-white text-xs rounded-full px-1 min-w-4 text-center">
                   {getUnreadCountForTab('individual')}
                 </span>
               )}
@@ -383,7 +383,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({ currentUser, onChatSelect, se
               <Briefcase className="w-4 h-4" />
               <span>Projects</span>
               {getUnreadCountForTab('projects') > 0 && (
-                <span className="bg-red-500 text-white text-xs rounded-full px-1 min-w-[16px] text-center">
+                <span className="bg-red-500 text-white text-xs rounded-full px-1 min-w-4 text-center">
                   {getUnreadCountForTab('projects')}
                 </span>
               )}
@@ -402,7 +402,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({ currentUser, onChatSelect, se
               <Users className="w-4 h-4" />
               <span>Groups</span>
               {getUnreadCountForTab('groups') > 0 && (
-                <span className="bg-red-500 text-white text-xs rounded-full px-1 min-w-[16px] text-center">
+                <span className="bg-red-500 text-white text-xs rounded-full px-1 min-w-4 text-center">
                   {getUnreadCountForTab('groups')}
                 </span>
               )}

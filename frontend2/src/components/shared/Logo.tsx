@@ -36,7 +36,7 @@ const Logo = ({
               }}
             />
             <div
-              className={`${config.container} ${LOGO_PATHS.FALLBACK_GRADIENT} rounded-lg items-center justify-center text-white font-bold ${config.text}`}
+              className={`${config.container} ${LOGO_PATHS.FALLBACK_GRADIENT} rounded-lg items-center justify-center text-white font-semibold ${config.text}`}
               style={{ display: 'none' }}
             >
               {LOGO_PATHS.FALLBACK_TEXT}
@@ -57,7 +57,7 @@ const Logo = ({
               }}
             />
             <div 
-              className={`${config.container} bg-white/20 rounded-lg items-center justify-center text-white font-bold ${config.text}`}
+              className={`${config.container} bg-white/20 rounded-lg items-center justify-center text-white font-semibold ${config.text}`}
               style={{ display: 'none' }}
             >
               {LOGO_PATHS.FALLBACK_TEXT}
@@ -68,7 +68,7 @@ const Logo = ({
         {variant === 'compact' && (
           <>
             <div className={`${config.container} ${LOGO_PATHS.FALLBACK_GRADIENT} rounded-lg flex items-center justify-center`}>
-              <span className={`text-white font-bold ${config.text}`}>{LOGO_PATHS.FALLBACK_TEXT}</span>
+              <span className={`text-white font-semibold ${config.text}`}>{LOGO_PATHS.FALLBACK_TEXT}</span>
             </div>
           </>
         )}
@@ -76,7 +76,7 @@ const Logo = ({
       
       {/* App Name */}
       {showText && (
-        <span className={`font-bold text-slate-800 font-caveat ${config.text} ${variant === 'white' ? 'text-white' : ''}`}>
+        <span className={`font-semibold text-slate-800 font-display ${config.text} ${variant === 'white' ? 'text-white' : ''}`}>
           {APP_NAME}
         </span>
       )}

@@ -171,7 +171,7 @@ const V3Sidebar = ({ activeTab, onTabChange, currentUser, theme, isDark, notific
           {getUserAvatar() ? (
             <img src={getUserAvatar()} alt={getUserDisplayName()} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           ) : (
-            <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #7C3AED, #06B6D4)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700, fontSize: '14px' }}>
+            <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #2F5A8C, #0284C7)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700, fontSize: '14px' }}>
               {getUserDisplayName()[0]?.toUpperCase()}
             </div>
           )}
@@ -191,7 +191,7 @@ const V3Sidebar = ({ activeTab, onTabChange, currentUser, theme, isDark, notific
             justifyContent: 'center',
             transition: 'all 0.18s',
           }}
-          onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.color = '#EF4444'; (e.currentTarget as HTMLButtonElement).style.background = 'rgba(239,68,68,0.1)'; }}
+          onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.color = '#2F5A8C'; (e.currentTarget as HTMLButtonElement).style.background = 'rgba(239,68,68,0.1)'; }}
           onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.color = theme.textMuted; (e.currentTarget as HTMLButtonElement).style.background = 'transparent'; }}
         >
           <LogOut size={15} />

@@ -203,13 +203,13 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
         initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.4, ease: 'easeOut' }}
-        className="bg-white rounded-3xl overflow-hidden border border-gray-200">
-        <div className="p-4 border-b border-orange-100" style={{ background: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)' }}>
+        className="bg-white rounded-3xl overflow-hidden border border-navy-300">
+        <div className="p-4 border-b border-navy-100" style={{ background: 'linear-gradient(135deg, #EFF4FA 0%, #DCE7F3 100%)' }}>
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #f97316, #ea580c)' }}>
-              <TrendingUp className="h-[1.3rem] w-[1.3rem] text-white" />
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #2F5A8C, #12345C)' }}>
+              <TrendingUp className="h-5 w-5 text-white" />
             </div>
-            <h2 className="text-[1.24rem] font-cal text-orange-900 tracking-[0.2em]">Trending Now</h2>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-700">Trending Now</h2>
           </div>
         </div>
         
@@ -231,16 +231,16 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
           ) : trendingProjects.length === 0 && trendingDiscussions.length === 0 ? (
             <div className="text-center py-6 text-gray-500">
               <TrendingUp className="w-10 h-10 mx-auto mb-3 text-gray-300" />
-              <p className="text-[1.09rem]">No trending topics yet</p>
-              <p className="text-[0.83rem] text-gray-400 mt-1">Check back later for updates</p>
+              <p className="text-lg">No trending topics yet</p>
+              <p className="text-sm text-gray-400 mt-1">Check back later for updates</p>
             </div>
           ) : (
             <>
               {/* Trending Projects */}
               {trendingProjects.length > 0 && (
                 <div className="space-y-3">
-                  <h3 className="text-[0.83rem] font-semibold text-orange-600 flex items-center uppercase tracking-wide">
-                    <Briefcase className="w-[1.21rem] h-[1.21rem] mr-1.5" />
+                  <h3 className="text-sm font-semibold text-orange-600 flex items-center uppercase tracking-wide">
+                    <Briefcase className="w-5 h-5 mr-1.5" />
                     Hot Projects
                   </h3>
                   {trendingProjects.map((project, index) => (
@@ -252,12 +252,12 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
                       className="group cursor-pointer hover:bg-orange-50 rounded-lg p-2 transition-colors"
                     >
                       <div className="flex items-start space-x-3">
-                        <span className="text-[1.13rem] font-bold text-orange-500">#{index + 1}</span>
+                        <span className="text-sm font-semibold text-mustard-600">#{index + 1}</span>
                         <div className="flex-1">
-                          <p className="font-semibold text-gray-900 text-[1.13rem] group-hover:text-amber-600 transition-colors line-clamp-1">
+                          <p className="font-semibold text-gray-900 text-base group-hover:text-amber-600 transition-colors line-clamp-2">
                             {project.title || project.topic || project.name || 'Untitled Project'}
                           </p>
-                          <p className="text-[0.83rem] text-gray-600 mt-1">
+                          <p className="text-sm text-gray-600 mt-1">
                             {project.applications || project.posts || 0} {project.applications ? 'applications' : 'posts'} • {project.category || project.type || 'project'}
                           </p>
                         </div>
@@ -270,8 +270,8 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
               {/* Trending Discussions */}
               {trendingDiscussions.length > 0 && (
                 <div className="space-y-3">
-                  <h3 className="text-[0.83rem] font-semibold text-purple-600 flex items-center uppercase tracking-wide">
-                    <MessageCircle className="w-[1.21rem] h-[1.21rem] mr-1.5" />
+                  <h3 className="text-sm font-semibold text-purple-600 flex items-center uppercase tracking-wide">
+                    <MessageCircle className="w-5 h-5 mr-1.5" />
                     Hot Discussions
                   </h3>
                   {trendingDiscussions.map((discussion, index) => (
@@ -283,12 +283,12 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
                       className="group cursor-pointer hover:bg-purple-50 rounded-lg p-2 transition-colors"
                     >
                       <div className="flex items-start space-x-3">
-                        <span className="text-[1.13rem] font-bold text-purple-500">#{index + 1}</span>
+                        <span className="text-sm font-semibold text-navy-500">#{index + 1}</span>
                         <div className="flex-1">
-                          <p className="font-semibold text-gray-900 text-[1.13rem] group-hover:text-amber-600 transition-colors line-clamp-1">
+                          <p className="font-semibold text-gray-900 text-base group-hover:text-amber-600 transition-colors line-clamp-2">
                             {discussion.title}
                           </p>
-                          <p className="text-[0.83rem] text-gray-600 mt-1">
+                          <p className="text-sm text-gray-600 mt-1">
                             {discussion.replies || discussion.posts || discussion.metadata?.answerCount || 0} replies
                           </p>
                         </div>
@@ -298,9 +298,9 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
                 </div>
               )}
 
-              <button className="w-full mt-2 text-[1.09rem] text-orange-600 hover:text-orange-700 font-semibold flex items-center justify-center space-x-1 py-2 hover:bg-orange-50 rounded-xl transition-all duration-200">
+              <button className="w-full mt-2 text-lg text-orange-600 hover:text-orange-700 font-semibold flex items-center justify-center space-x-1 py-2 hover:bg-orange-50 rounded-xl transition-all duration-200">
                 <span>See all trends</span>
-                <ArrowRight className="h-[1.21rem] w-[1.21rem]" />
+                <ArrowRight className="h-5 w-5" />
               </button>
             </>
           )}
@@ -313,13 +313,13 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4, delay: 0.1, ease: 'easeOut' }}
-          className="bg-white rounded-3xl overflow-hidden border border-gray-200">
-          <div className="p-4 border-b border-blue-100" style={{ background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)' }}>
+          className="bg-white rounded-3xl overflow-hidden border border-navy-300">
+          <div className="p-4 border-b border-navy-100" style={{ background: 'linear-gradient(135deg, #EFF4FA 0%, #DCE7F3 100%)' }}>
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #3b82f6, #2563eb)' }}>
-                <Users className="h-[1.3rem] w-[1.3rem] text-white" />
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #2F5A8C, #12345C)' }}>
+                <Users className="h-5 w-5 text-white" />
               </div>
-              <h2 className="text-[1.24rem] font-cal text-blue-900 tracking-[0.2em]">People you may know</h2>
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-700">People you may know</h2>
             </div>
           </div>
 
@@ -329,7 +329,7 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
                 {[1, 2, 3].map((i) => (
                   <div key={i} className="animate-pulse">
                     <div className="flex items-center space-x-3">
-                      <div className="w-12 h-12 bg-gray-200 rounded-full"></div>
+                      <div className="w-10 h-10 bg-gray-200 rounded-full"></div>
                       <div className="flex-1 space-y-2">
                         <div className="h-4 bg-gray-200 rounded w-3/4"></div>
                         <div className="h-3 bg-gray-200 rounded w-1/2"></div>
@@ -349,7 +349,7 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
                 >
                   <div className="relative">
                     <div
-                      className="w-12 h-12 bg-gray-200 rounded-full overflow-hidden cursor-pointer"
+                      className="w-10 h-10 bg-gray-200 rounded-full overflow-hidden cursor-pointer"
                       onClick={() => onViewProfile && person.role && onViewProfile(person.id, person.role as 'student' | 'professor' | 'business')}
                     >
                       {getAvatarUrl(person) ? (
@@ -360,7 +360,7 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
                         />
                       ) : (
                         <div className="w-full h-full bg-amber-100 flex items-center justify-center">
-                          <span className="text-amber-600 font-semibold text-[1.13rem]">
+                          <span className="text-amber-600 font-semibold text-base">
                             {getDisplayName(person)[0]?.toUpperCase()}
                           </span>
                         </div>
@@ -370,12 +370,12 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
 
                   <div className="flex-1 min-w-0">
                     <p
-                      className="font-semibold text-gray-900 text-[1.13rem] truncate group-hover:text-amber-600 transition-colors cursor-pointer"
+                      className="font-semibold text-gray-900 text-base truncate group-hover:text-amber-600 transition-colors cursor-pointer"
                       onClick={() => onViewProfile && person.role && onViewProfile(person.id, person.role as 'student' | 'professor' | 'business')}
                     >
                       {getDisplayName(person)}
                     </p>
-                    <p className="text-[0.83rem] text-gray-600 truncate">
+                    <p className="text-sm text-gray-600 truncate">
                       {getDisplayTitle(person)}
                     </p>
                   </div>
@@ -385,21 +385,21 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
                     disabled={person.connected}
                     whileHover={!person.connected ? { scale: 1.07 } : {}}
                     whileTap={!person.connected ? { scale: 0.93 } : {}}
-                    className={`px-4 py-2 rounded-full text-[0.92rem] font-semibold transition-all duration-200 ${
+                    className={`shrink-0 px-3 py-1.5 rounded-full text-sm font-semibold transition-all duration-200 ${
                       person.connected
                         ? 'bg-green-100 text-green-700 cursor-default'
                         : 'text-white shadow-sm'
                     }`}
-                    style={!person.connected ? { background: 'linear-gradient(135deg, #3b82f6, #2563eb)' } : {}}
+                    style={!person.connected ? { background: 'linear-gradient(135deg, #2F5A8C, #12345C)' } : {}}
                   >
                     {person.connected ? (
                       <div className="flex items-center space-x-1">
-                        <Check className="h-[1.09rem] w-[1.09rem]" />
+                        <Check className="h-3.5 w-3.5" />
                         <span>Sent</span>
                       </div>
                     ) : (
                       <div className="flex items-center space-x-1">
-                        <Plus className="h-[1.09rem] w-[1.09rem]" />
+                        <Plus className="h-3.5 w-3.5" />
                         <span>Connect</span>
                       </div>
                     )}
@@ -409,22 +409,22 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
             ) : (
               <div className="text-center py-8 text-gray-500">
                 <Users className="w-12 h-12 mx-auto mb-3 text-gray-300" />
-                <p className="text-[1.09rem]">No suggestions available</p>
+                <p className="text-lg">No suggestions available</p>
               </div>
             )}
 
             <button
               onClick={onNavigateToDiscover}
-              className="w-full mt-2 text-[1.09rem] text-blue-600 hover:text-blue-700 font-semibold flex items-center justify-center space-x-1 py-2 hover:bg-blue-50 rounded-xl transition-all duration-200"
+              className="w-full mt-2 text-lg text-blue-600 hover:text-blue-700 font-semibold flex items-center justify-center space-x-1 py-2 hover:bg-blue-50 rounded-xl transition-all duration-200"
             >
               <span>View all suggestions</span>
-              <ArrowRight className="h-[1.21rem] w-[1.21rem]" />
+              <ArrowRight className="h-5 w-5" />
             </button>
           </div>
         </motion.div>
       ) : (
         /* Show AdSense instead when on Network tab */
-        <div className="bg-white rounded-3xl overflow-hidden p-6" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+        <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden p-6" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
           <div className="text-center mb-3">
             <p className="text-xs text-gray-500 uppercase tracking-wider">Advertisement</p>
           </div>
@@ -442,7 +442,7 @@ const ModernRightSidebar: React.FC<ModernRightSidebarProps> = ({ activeTab, onNa
       )}
 
       {/* Google AdSense Ad */}
-      <div className="bg-white rounded-3xl overflow-hidden p-6" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden p-6" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
         <div className="text-center mb-3">
           <p className="text-xs text-gray-500 uppercase tracking-wider">Advertisement</p>
         </div>

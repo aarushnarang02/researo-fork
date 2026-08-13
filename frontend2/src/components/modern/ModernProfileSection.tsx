@@ -365,8 +365,8 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
       transition={{ duration: 0.4, ease: 'easeOut' }}
       className="space-y-6">
       {/* Header Card */}
-      <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
-      <div className="p-6 text-white rounded-3xl" style={{ background: 'linear-gradient(135deg, #7c3aed, #6d28d9)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+      <div className="p-6 text-white rounded-3xl" style={{ background: 'linear-gradient(135deg, #2F5A8C, #12345C)' }}>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-3">
             {!isOwnProfile && onBack && (
@@ -379,7 +379,7 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
               </button>
             )}
             <User className="h-6 w-6" />
-            <h2 className="text-xl font-bold font-cal">{isOwnProfile ? 'My Profile' : 'Profile'}</h2>
+            <h2 className="text-xl font-semibold font-display">{isOwnProfile ? 'My Profile' : 'Profile'}</h2>
           </div>
           {!isOwnProfile && (
             <div className="flex items-center space-x-2">
@@ -451,7 +451,7 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
       </div>
 
       {/* Content Card */}
-      <div className="bg-white rounded-3xl overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
+      <div className="bg-white rounded-3xl border border-navy-300 overflow-hidden" style={{ boxShadow: '0 1px 5px -4px rgba(19,19,22,0.7), 0 0 0 1px rgba(34,42,53,0.08), 0 4px 8px rgba(34,42,53,0.05)' }}>
       <div className="p-6">
         {/* Profile Header */}
         <div className="flex items-start gap-5 mb-8 pb-8 border-b border-gray-100">
@@ -461,10 +461,10 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
               className={`w-28 h-28 rounded-full p-[3px] ${isOwnProfile && isEditing ? 'cursor-pointer' : ''}`}
               style={{
                 background: profileData.role === 'professor'
-                  ? 'linear-gradient(135deg, #c4b5fd, #a78bfa)'
+                  ? 'linear-gradient(135deg, #BBCEE4, #BBCEE4)'
                   : profileData.role === 'business'
-                  ? 'linear-gradient(135deg, #6ee7b7, #34d399)'
-                  : 'linear-gradient(135deg, #93c5fd, #60a5fa)'
+                  ? 'linear-gradient(135deg, #6CE9A6, #32D583)'
+                  : 'linear-gradient(135deg, #BBCEE4, #2F5A8C)'
               }}
               onClick={() => isOwnProfile && isEditing && fileInputRef.current?.click()}
             >
@@ -473,7 +473,7 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
                   <img src={profileImagePreview || getUserAvatar()} alt={getUserDisplayName()} className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-purple-500 to-purple-700">
-                    <span className="text-white font-bold text-[1.5rem]">{getUserDisplayName()[0]?.toUpperCase()}</span>
+                    <span className="text-white font-semibold text-3xl">{getUserDisplayName()[0]?.toUpperCase()}</span>
                   </div>
                 )}
                 {isOwnProfile && isEditing && (
@@ -488,22 +488,22 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
 
           <div className="flex-1 min-w-0 pt-1">
             <div className="flex items-center gap-2.5 flex-wrap mb-1">
-              <h3 className="text-[1.38rem] font-bold text-gray-900 font-cal">{getUserDisplayName()}</h3>
+              <h3 className="text-3xl font-semibold text-gray-900 font-display">{getUserDisplayName()}</h3>
               {(() => {
                 const RoleIcon = profileData.role === 'professor' ? GraduationCap : profileData.role === 'business' ? Building : User;
                 return (
-                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.92rem] font-semibold flex-shrink-0 ${
+                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-base font-semibold flex-shrink-0 ${
                     profileData.role === 'professor' ? 'bg-purple-100 text-purple-700' :
                     profileData.role === 'business'  ? 'bg-green-100 text-green-700' :
                                                        'bg-blue-100 text-blue-700'
                   }`}>
-                    <RoleIcon className="h-[1.09rem] w-[1.09rem]" />
+                    <RoleIcon className="h-4 w-4" />
                     <span className="capitalize">{profileData.role}</span>
                   </span>
                 );
               })()}
             </div>
-            <p className="text-[1.09rem] text-teal-600 mb-3">
+            <p className="text-lg text-teal-600 mb-3">
               {profileData.role === 'professor'
                 ? [profileData.title, profileData.department, profileData.university].filter(Boolean).join(' · ')
                 : profileData.role === 'business'
@@ -514,19 +514,19 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
               <textarea
                 value={editedData?.bio || ''}
                 onChange={(e) => handleInputChange('bio', e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent text-[1.09rem]"
+                className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent text-lg"
                 rows={3}
                 placeholder="Tell us about yourself..."
               />
             ) : (
-              <p className="text-[1.09rem] text-gray-700 leading-relaxed">{profileData.bio || 'No bio added yet'}</p>
+              <p className="text-lg text-gray-700 leading-relaxed">{profileData.bio || 'No bio added yet'}</p>
             )}
           </div>
         </div>
 
         {/* Contact Information */}
         <div className="mb-8">
-          <h4 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-cal">
+          <h4 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-display">
             <Mail className="h-5 w-5 mr-2 text-purple-600" />
             Contact Information
           </h4>
@@ -563,7 +563,7 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
         {/* Student Specific Fields */}
         {profileData.role === 'student' && (
           <div className="mb-8">
-            <h4 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-cal">
+            <h4 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-display">
               <GraduationCap className="h-5 w-5 mr-2 text-purple-600" />
               Education
             </h4>
@@ -632,7 +632,7 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
         {/* Professor Specific Fields */}
         {profileData.role === 'professor' && (
           <div className="mb-8">
-            <h4 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-cal">
+            <h4 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-display">
               <Award className="h-5 w-5 mr-2 text-purple-600" />
               Academic Information
             </h4>
@@ -698,7 +698,7 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
         {/* Business Specific Fields */}
         {profileData.role === 'business' && (
           <div className="mb-8">
-            <h4 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-cal">
+            <h4 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-display">
               <Building className="h-5 w-5 mr-2 text-purple-600" />
               Company Information
             </h4>
@@ -748,13 +748,13 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
         {/* Activity Tabs */}
         {!isEditing && (
           <div className="mb-8">
-            <h4 className="text-[1.38rem] font-semibold text-gray-900 mb-4 font-cal">Activity</h4>
+            <h4 className="text-3xl font-semibold text-gray-900 mb-4 font-display">Activity</h4>
             <div className="flex items-center gap-2 flex-wrap mb-5">
               {(['projects', 'posts', 'discussions'] as ActivityTab[]).map(tab => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`flex items-center gap-2 px-5 py-2 rounded-full text-[1.09rem] font-semibold capitalize transition-colors ${
+                  className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-semibold capitalize transition-colors ${
                     activeTab === tab
                       ? 'bg-purple-600 text-white shadow-sm'
                       : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -773,26 +773,26 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
                 <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
               </div>
             ) : activityData[activeTab].length === 0 ? (
-              <p className="text-center text-gray-400 py-8 text-[1.09rem]">No {activeTab} yet.</p>
+              <p className="text-center text-gray-400 py-8 text-lg">No {activeTab} yet.</p>
             ) : (
               <div className="space-y-4">
                 {activeTab === 'projects' && activityData.projects.map((project: any) => (
                   <div key={project.id} className="border border-gray-200 rounded-2xl p-5 hover:border-purple-200 transition-colors">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
-                        <h5 className="text-[1.13rem] font-bold text-gray-900 truncate">{project.topic || project.title}</h5>
+                        <h5 className="text-2xl font-semibold text-gray-900 truncate">{project.topic || project.title}</h5>
                         {project.content && (
-                          <p className="text-[1.09rem] text-gray-500 mt-1 line-clamp-2">{project.content}</p>
+                          <p className="text-lg text-gray-500 mt-1 line-clamp-2">{project.content}</p>
                         )}
                         {project.category && (
-                          <span className="inline-flex items-center gap-1 mt-2 px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg text-[0.83rem]">
+                          <span className="inline-flex items-center gap-1 mt-2 px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg text-sm">
                             # {project.category.replace(/_/g, ' ').toLowerCase()}
                           </span>
                         )}
                       </div>
                       <div className="flex-shrink-0 flex flex-col items-end gap-2">
                         {project.status && (
-                          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.83rem] font-semibold ${
+                          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold ${
                             project.status === 'OPEN' ? 'bg-green-100 text-green-700' :
                             project.status === 'ONGOING' ? 'bg-blue-100 text-blue-700' :
                             'bg-gray-100 text-gray-600'
@@ -806,7 +806,7 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
                           </span>
                         )}
                         {project.deadline && (
-                          <span className="flex items-center text-[0.83rem] text-gray-400 gap-1">
+                          <span className="flex items-center text-sm text-gray-400 gap-1">
                             <Calendar className="w-3 h-3" />
                             {new Date(project.deadline).toLocaleDateString()}
                           </span>
@@ -818,9 +818,9 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
 
                 {activeTab === 'posts' && activityData.posts.map((post: any) => (
                   <div key={post.id} className="border border-gray-200 rounded-2xl p-5 hover:border-purple-200 transition-colors">
-                    {post.title && <h5 className="text-[1.13rem] font-bold text-gray-900 mb-1">{post.title}</h5>}
-                    {post.content && <p className="text-[1.09rem] text-gray-600 line-clamp-3">{post.content}</p>}
-                    <div className="flex items-center gap-4 mt-3 text-[0.83rem] text-gray-400">
+                    {post.title && <h5 className="text-2xl font-semibold text-gray-900 mb-1">{post.title}</h5>}
+                    {post.content && <p className="text-lg text-gray-600 line-clamp-3">{post.content}</p>}
+                    <div className="flex items-center gap-4 mt-3 text-sm text-gray-400">
                       <span className="flex items-center gap-1"><Heart className="w-3.5 h-3.5" />{post.likesCount ?? post.likes ?? 0}</span>
                       <span className="flex items-center gap-1"><MessageCircle className="w-3.5 h-3.5" />{post.commentsCount ?? 0}</span>
                       {post.createdAt && <span>{new Date(post.createdAt).toLocaleDateString()}</span>}
@@ -830,9 +830,9 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
 
                 {activeTab === 'discussions' && activityData.discussions.map((d: any) => (
                   <div key={d.id} className="border border-gray-200 rounded-2xl p-5 hover:border-purple-200 transition-colors">
-                    {d.title && <h5 className="text-[1.13rem] font-bold text-gray-900 mb-1">{d.title}</h5>}
-                    {d.content && <p className="text-[1.09rem] text-gray-600 line-clamp-2">{d.content}</p>}
-                    <div className="flex items-center gap-4 mt-3 text-[0.83rem] text-gray-400">
+                    {d.title && <h5 className="text-2xl font-semibold text-gray-900 mb-1">{d.title}</h5>}
+                    {d.content && <p className="text-lg text-gray-600 line-clamp-2">{d.content}</p>}
+                    <div className="flex items-center gap-4 mt-3 text-sm text-gray-400">
                       <span className="flex items-center gap-1"><Heart className="w-3.5 h-3.5" />{d.likesCount ?? d.likes ?? 0}</span>
                       <span className="flex items-center gap-1"><MessageCircle className="w-3.5 h-3.5" />{d.commentsCount ?? 0} replies</span>
                       {d.createdAt && <span>{new Date(d.createdAt).toLocaleDateString()}</span>}
@@ -846,7 +846,7 @@ const ModernProfileSection: React.FC<ModernProfileSectionProps> = ({
 
         {/* Social Links */}
         <div className="mb-8">
-          <h4 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-cal">
+          <h4 className="text-lg font-semibold text-gray-900 mb-4 flex items-center font-display">
             <Globe className="h-5 w-5 mr-2 text-purple-600" />
             Social Links
           </h4>

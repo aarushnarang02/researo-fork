@@ -80,7 +80,7 @@ const ProfessorCard: React.FC<{
                 className="w-full h-full rounded-full object-cover"
               />
             ) : (
-              <span className="text-2xl font-bold text-red-600">
+              <span className="text-2xl font-semibold text-red-600">
                 {professor.fullName?.charAt(0) || 'P'}
               </span>
             )}
@@ -285,7 +285,7 @@ const ProfessorsPage: React.FC = () => {
   }, [searchQuery]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       
       {/* Hero Section */}
@@ -302,7 +302,7 @@ const ProfessorsPage: React.FC = () => {
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
               <input
-                className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none bg-white"
+                className="w-full pl-10 pr-4 py-3 border border-navy-300 rounded-lg focus:ring-2 focus:ring-navy-600 focus:border-transparent outline-none bg-white"
                 placeholder="Search professors by name, designation, department, university, or country..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -330,7 +330,7 @@ const ProfessorsPage: React.FC = () => {
         {!loading && !error && (
           <>
             <div className="mb-6">
-              <h2 className="text-2xl font-bold text-gray-900">
+              <h2 className="text-2xl font-semibold text-gray-900">
                 Faculty/Scientists ({professors.length})
               </h2>
               {totalPages > 1 && (

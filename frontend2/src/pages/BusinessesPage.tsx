@@ -12,7 +12,7 @@ const stats = [
 
 const BusinessesPage = () => {
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col">
       <Navbar />
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-20">
         <motion.div
@@ -29,7 +29,7 @@ const BusinessesPage = () => {
             <Building2 size={48} className="text-white" />
           </motion.div>
 
-          <h1 className="text-5xl font-bold text-slate-800 mb-4 font-caveat">Industry Partners</h1>
+          <h1 className="text-5xl font-semibold text-slate-800 mb-4 font-display">Industry Partners</h1>
           <p className="text-xl text-gray-600 mb-8 leading-relaxed">
             Explore partnerships with innovative businesses and organizations driving research and innovation.
           </p>
@@ -54,7 +54,7 @@ const BusinessesPage = () => {
                 className="bg-gray-50 border border-gray-100 rounded-xl p-5 flex flex-col items-center gap-2 shadow-sm"
               >
                 <div className="text-red-600">{stat.icon}</div>
-                <div className="text-2xl font-bold text-slate-800">{stat.value}</div>
+                <div className="text-2xl font-semibold text-slate-800">{stat.value}</div>
                 <div className="text-xs text-gray-500 font-medium text-center">{stat.label}</div>
               </motion.div>
             ))}

@@ -126,7 +126,7 @@ const GlobalChatBox = ({ currentUser }: GlobalChatBoxProps) => {
       >
         <MessageCircle className="w-6 h-6" />
         {totalUnreadCount > 0 && (
-          <span className="absolute -top-2 -right-2 bg-amber-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">
+          <span className="absolute -top-2 -right-2 bg-amber-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-semibold">
             {totalUnreadCount > 9 ? '9+' : totalUnreadCount}
           </span>
         )}

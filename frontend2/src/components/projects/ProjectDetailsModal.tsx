@@ -144,7 +144,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
             >
               {/* Header */}
               <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-gray-800">Project Details</h2>
+                <h2 className="text-2xl font-semibold text-gray-800">Project Details</h2>
                 <button
                   onClick={onClose}
                   className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -162,7 +162,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                   </div>
                 ) : error ? (
                   <div className="text-center py-12">
-                    <div className="text-red-600 mb-4">⚠️ {error}</div>
+                    <div className="text-danger-600 mb-4">⚠️ {error}</div>
                     <button
                       onClick={fetchProjectDetails}
                       className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
@@ -176,7 +176,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                     <div>
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex-1">
-                          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                          <h1 className="text-3xl font-semibold text-gray-900 mb-2">
                             {project.topic}
                           </h1>
                           <div className="flex items-center space-x-4">

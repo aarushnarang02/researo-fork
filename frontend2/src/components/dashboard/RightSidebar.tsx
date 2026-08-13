@@ -152,7 +152,7 @@ const RightSidebar = ({ }: RightSidebarProps) => {
             <div className="w-8 h-8 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-lg flex items-center justify-center">
               <TrendingUp className="h-4 w-4 text-white" />
             </div>
-            <h3 className="font-bold text-gray-900 text-lg">Trending Now</h3>
+            <h3 className="font-semibold text-gray-900 text-lg">Trending Now</h3>
           </div>
         </div>
         <div className="p-6 space-y-4">
@@ -227,7 +227,7 @@ const RightSidebar = ({ }: RightSidebarProps) => {
             <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-lg flex items-center justify-center">
               <Users className="h-4 w-4 text-white" />
             </div>
-            <h3 className="font-bold text-gray-900 text-lg">People you may know</h3>
+            <h3 className="font-semibold text-gray-900 text-lg">People you may know</h3>
           </div>
         </div>
         <div className="p-6 space-y-4">
@@ -329,20 +329,20 @@ const RightSidebar = ({ }: RightSidebarProps) => {
       {/* Your Impact This Week */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         <div className="p-6 border-b border-gray-100 bg-gradient-to-r from-green-50 to-emerald-50">
-          <h3 className="font-bold text-gray-900 text-lg">Your Impact This Week</h3>
+          <h3 className="font-semibold text-gray-900 text-lg">Your Impact This Week</h3>
         </div>
         <div className="p-6">
           <div className="grid grid-cols-3 gap-4 text-center mb-6">
             <div className="p-3 bg-purple-50 rounded-lg">
-              <p className="text-2xl font-bold text-purple-600">15</p>
+              <p className="text-2xl font-semibold text-purple-600">15</p>
               <p className="text-xs text-gray-600 font-medium">Publications</p>
             </div>
             <div className="p-3 bg-blue-50 rounded-lg">
-              <p className="text-2xl font-bold text-blue-600">89</p>
+              <p className="text-2xl font-semibold text-blue-600">89</p>
               <p className="text-xs text-gray-600 font-medium">Connections</p>
             </div>
             <div className="p-3 bg-green-50 rounded-lg">
-              <p className="text-2xl font-bold text-green-600">4.8</p>
+              <p className="text-2xl font-semibold text-green-600">4.8</p>
               <p className="text-xs text-gray-600 font-medium">H-Index</p>
             </div>
           </div>

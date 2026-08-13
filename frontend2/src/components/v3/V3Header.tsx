@@ -197,7 +197,7 @@ const V3Header = ({
                   onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.background = theme.cardHover; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.background = 'transparent'; }}
                 >
-                  <div style={{ width: '32px', height: '32px', borderRadius: '50%', overflow: 'hidden', background: 'linear-gradient(135deg,#7C3AED,#06B6D4)', flexShrink: 0 }}>
+                  <div style={{ width: '32px', height: '32px', borderRadius: '50%', overflow: 'hidden', background: 'linear-gradient(135deg,#2F5A8C,#0284C7)', flexShrink: 0 }}>
                     {avatar ? <img src={avatar} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : (
                       <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700, fontSize: '12px' }}>{name[0]}</div>
                     )}
@@ -265,7 +265,7 @@ const V3Header = ({
           {getUserAvatar() ? (
             <img src={getUserAvatar()} alt={getUserDisplayName()} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           ) : (
-            <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#7C3AED,#06B6D4)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700, fontSize: '13px' }}>
+            <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#2F5A8C,#0284C7)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700, fontSize: '13px' }}>
               {getUserDisplayName()[0]?.toUpperCase()}
             </div>
           )}

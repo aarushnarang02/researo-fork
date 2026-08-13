@@ -103,7 +103,7 @@ const LoginPage = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="text-white text-xl font-caveat"
+          className="text-white text-xl font-display"
         >
           Loading...
         </motion.div>
@@ -112,7 +112,7 @@ const LoginPage = () => {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
+    <div className="flex flex-col min-h-screen bg-cream">
       <Navbar />
       
       <main className="flex-grow flex items-center justify-center py-24 px-4">
@@ -120,8 +120,8 @@ const LoginPage = () => {
           
           {/* Left Side - Illustration */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="flex-1 text-center md:text-left"
           >
@@ -131,7 +131,7 @@ const LoginPage = () => {
               className="w-full max-w-lg mx-auto rounded-2xl shadow-xl"
             />
             <div className="mt-8">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
+              <h2 className="text-3xl md:text-4xl font-semibold text-slate-800 mb-4">
                 Welcome Back to {APP_NAME}
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed">
@@ -142,14 +142,14 @@ const LoginPage = () => {
 
           {/* Right Side - Login Form */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="flex-1 w-full max-w-md"
           >
             <div className="researo-card p-8">
               <div className="text-center mb-8">
-                <h1 className="text-3xl font-bold text-slate-800 mb-2">Sign In</h1>
+                <h1 className="text-3xl font-semibold text-slate-800 mb-2">Sign In</h1>
                 <p className="text-gray-600">Enter your credentials to access your account</p>
               </div>
 

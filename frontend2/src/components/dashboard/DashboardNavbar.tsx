@@ -281,7 +281,7 @@ const DashboardNavbar = ({ currentUser }: DashboardNavbarProps) => {
                                 className="w-full flex items-start space-x-3 p-2 hover:bg-gray-50 rounded-lg transition-colors text-left"
                               >
                                 <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
-                                  <span className="text-white text-xs font-bold">P</span>
+                                  <span className="text-white text-xs font-semibold">P</span>
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <p className="text-sm font-medium text-gray-900 truncate">{project.title}</p>
@@ -306,7 +306,7 @@ const DashboardNavbar = ({ currentUser }: DashboardNavbarProps) => {
                                 className="w-full flex items-start space-x-3 p-2 hover:bg-gray-50 rounded-lg transition-colors text-left"
                               >
                                 <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
-                                  <span className="text-white text-xs font-bold">D</span>
+                                  <span className="text-white text-xs font-semibold">D</span>
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <p className="text-sm font-medium text-gray-900 truncate">{discussion.title}</p>
@@ -389,7 +389,7 @@ const DashboardNavbar = ({ currentUser }: DashboardNavbarProps) => {
                 <div className="relative">
                   <Bell className="h-5 w-5" />
                   {unreadNotificationCount > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-amber-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium text-[10px]">
+                    <span className="absolute -top-1 -right-1 bg-amber-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium text-xs">
                       {unreadNotificationCount > 9 ? '9+' : unreadNotificationCount}
                     </span>
                   )}

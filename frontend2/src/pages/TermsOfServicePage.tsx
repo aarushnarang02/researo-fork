@@ -12,7 +12,7 @@ const TermsOfServicePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       
       {/* Hero Section */}
@@ -36,7 +36,7 @@ const TermsOfServicePage: React.FC = () => {
 
             {/* Acceptance of Terms */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Acceptance of Terms</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Acceptance of Terms</h2>
               
               <div className="bg-red-50 border border-red-200 rounded-lg p-6">
                 <p className="text-red-800 leading-relaxed">
@@ -48,7 +48,7 @@ const TermsOfServicePage: React.FC = () => {
 
             {/* Description of Service */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Description of Service</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Description of Service</h2>
               
               <div className="space-y-6">
                 <p className="text-gray-600 leading-relaxed">
@@ -82,7 +82,7 @@ const TermsOfServicePage: React.FC = () => {
 
             {/* User Accounts */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">User Accounts and Registration</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">User Accounts and Registration</h2>
               
               <div className="space-y-6">
                 <div className="border-l-4 border-red-500 pl-6">
@@ -110,7 +110,7 @@ const TermsOfServicePage: React.FC = () => {
 
             {/* Acceptable Use */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Acceptable Use Policy</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Acceptable Use Policy</h2>
               
               <div className="space-y-8">
                 <div>
@@ -144,7 +144,7 @@ const TermsOfServicePage: React.FC = () => {
 
             {/* Intellectual Property */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Intellectual Property</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Intellectual Property</h2>
               
               <div className="space-y-6">
                 <div className="bg-purple-50 border border-purple-200 rounded-lg p-6">
@@ -167,7 +167,7 @@ const TermsOfServicePage: React.FC = () => {
 
             {/* Privacy and Data */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Privacy and Data Protection</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Privacy and Data Protection</h2>
               
               <div className="bg-red-50 border border-red-200 rounded-lg p-6">
                 <p className="text-red-800 leading-relaxed mb-4">
@@ -197,7 +197,7 @@ const TermsOfServicePage: React.FC = () => {
 
             {/* Limitation of Liability */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Limitation of Liability</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Limitation of Liability</h2>
               
               <div className="space-y-4">
                 <div className="flex items-start space-x-4">
@@ -234,7 +234,7 @@ const TermsOfServicePage: React.FC = () => {
 
             {/* Modification of Terms */}
             <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Modification of Terms</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Modification of Terms</h2>
               
               <div className="bg-gray-50 rounded-lg p-6">
                 <p className="text-gray-700 leading-relaxed">
@@ -246,7 +246,7 @@ const TermsOfServicePage: React.FC = () => {
 
             {/* Contact Information */}
             <section className="mb-8">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Contact Information</h2>
+              <h2 className="text-3xl font-semibold text-gray-900 mb-6">Contact Information</h2>
               
               <div className="bg-gray-50 rounded-lg p-6">
                 <p className="text-gray-700 mb-4">

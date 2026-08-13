@@ -45,7 +45,7 @@ const CountUpAnimation: React.FC<CountUpAnimationProps> = ({
 
   return (
     <div className="text-center">
-      <div className="text-4xl font-bold text-red-600">{count}</div>
+      <div className="text-4xl font-semibold text-red-600">{count}</div>
       <div className="text-sm text-gray-600">{label}</div>
     </div>
   );
@@ -91,7 +91,7 @@ const AboutPage = () => {
           transition={{ delay: 0.2 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold text-gray-900 mb-6">Our Mission</h2>
+          <h2 className="text-4xl font-semibold text-gray-900 mb-6">Our Mission</h2>
           <p className="text-xl text-gray-600 max-w-4xl mx-auto">
             Bridging the gap between academia and industry to ensure practical impacts and actionable solutions that drive innovation and create meaningful change in the world.
           </p>
@@ -105,7 +105,7 @@ const AboutPage = () => {
           transition={{ delay: 0.3 }}
           className="mb-20"
         >
-          <h2 className="text-4xl font-bold text-gray-900 mb-8 text-center">About {APP_NAME}</h2>
+          <h2 className="text-4xl font-semibold text-gray-900 mb-8 text-center">About {APP_NAME}</h2>
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <p className="text-lg text-gray-700 leading-relaxed">
@@ -115,7 +115,7 @@ const AboutPage = () => {
                 Our platform serves as a dynamic ecosystem where students, professors, and industry professionals collaborate on cutting-edge projects, share knowledge, and drive technological advancement. Through our innovative approach, we are reshaping how STEM education translates into real-world impact.
               </p>
               <div className="bg-red-50 p-6 rounded-lg">
-                <h3 className="text-xl font-bold text-red-900 mb-4">Our Objectives:</h3>
+                <h3 className="text-xl font-semibold text-red-900 mb-4">Our Objectives:</h3>
                 <ul className="space-y-3 text-gray-700">
                   <li className="flex items-start">
                     <div className="w-2 h-2 bg-red-600 rounded-full mt-2 mr-3 flex-shrink-0" />
@@ -135,7 +135,7 @@ const AboutPage = () => {
             <div className="relative">
               <div className="bg-gradient-to-br from-red-500 to-red-700 rounded-lg p-8 text-white text-center">
                 <Rocket size={64} className="mx-auto mb-4" />
-                <h3 className="text-2xl font-bold mb-4">Innovation Hub</h3>
+                <h3 className="text-2xl font-semibold mb-4">Innovation Hub</h3>
                 <p className="text-red-100">
                   Where groundbreaking ideas meet practical solutions, fostering a community of researchers, innovators, and industry leaders working together to solve tomorrow's challenges.
                 </p>
@@ -152,20 +152,20 @@ const AboutPage = () => {
           transition={{ delay: 0.4 }}
           className="mb-20"
         >
-          <h2 className="text-4xl font-bold text-gray-900 mb-12 text-center">Core Features</h2>
+          <h2 className="text-4xl font-semibold text-gray-900 mb-12 text-center">Core Features</h2>
           
           {/* First Row */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             <motion.div
-              initial={{ x: -100, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
+              initial={{ y: 24, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.5 }}
               className="bg-white rounded-xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-shadow"
             >
               <div className="flex items-center mb-6">
                 <Building className="text-red-600 mr-4" size={32} />
-                <h3 className="text-2xl font-bold text-gray-900">Industry Collaboration</h3>
+                <h3 className="text-2xl font-semibold text-gray-900">Industry Collaboration</h3>
               </div>
               <p className="text-gray-700 leading-relaxed">
                 In today's era of rapid innovation, academia and industry often operate in isolation. We bridge this gap by empowering researchers to make meaningful contributions aligned with real-world applications, while enabling industry partners to connect with expert consultants in academia.
@@ -173,15 +173,15 @@ const AboutPage = () => {
             </motion.div>
 
             <motion.div
-              initial={{ x: 100, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
+              initial={{ y: 24, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.6 }}
               className="bg-white rounded-xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-shadow"
             >
               <div className="flex items-center mb-6">
                 <Users className="text-red-600 mr-4" size={32} />
-                <h3 className="text-2xl font-bold text-gray-900">Knowledge Exchange</h3>
+                <h3 className="text-2xl font-semibold text-gray-900">Knowledge Exchange</h3>
               </div>
               <p className="text-gray-700 leading-relaxed">
                 Our discussion forum fosters insightful conversations and Q&A sessions on a wide range of topics. We ensure that all discussions are accurate and trustworthy, helping students navigate challenges and advance their careers through reliable academic discourse.
@@ -192,15 +192,15 @@ const AboutPage = () => {
           {/* Second Row */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <motion.div
-              initial={{ x: -100, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
+              initial={{ y: 24, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.7 }}
               className="bg-white rounded-xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-shadow"
             >
               <div className="flex items-center mb-6">
                 <BookOpen className="text-red-600 mr-4" size={32} />
-                <h3 className="text-2xl font-bold text-gray-900">Research Projects</h3>
+                <h3 className="text-2xl font-semibold text-gray-900">Research Projects</h3>
               </div>
               <p className="text-gray-700 leading-relaxed">
                 Connect with cutting-edge research projects across multiple disciplines. Whether you're a student seeking experience or a researcher looking for collaboration, our platform provides access to innovative projects that bridge theory and practice.
@@ -208,15 +208,15 @@ const AboutPage = () => {
             </motion.div>
 
             <motion.div
-              initial={{ x: 100, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
+              initial={{ y: 24, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.8 }}
               className="bg-white rounded-xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-shadow"
             >
               <div className="flex items-center mb-6">
                 <Lightbulb className="text-red-600 mr-4" size={32} />
-                <h3 className="text-2xl font-bold text-gray-900">Innovation Corner</h3>
+                <h3 className="text-2xl font-semibold text-gray-900">Innovation Corner</h3>
               </div>
               <p className="text-gray-700 leading-relaxed">
                 A platform for researchers to showcase breakthroughs and impactful discoveries. Share announcements, call for collaboration, promote events, and enhance professional networking within our vibrant research community.
@@ -233,7 +233,7 @@ const AboutPage = () => {
           transition={{ delay: 0.2, duration: 0.7 }}
           className="text-center bg-gray-50 rounded-2xl p-12"
         >
-          <h2 className="text-4xl font-bold text-gray-900 mb-8">Why Choose {APP_NAME}?</h2>
+          <h2 className="text-4xl font-semibold text-gray-900 mb-8">Why Choose {APP_NAME}?</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               { icon: <Globe className="text-red-600 mx-auto mb-4" size={48} />, title: 'Global Network', desc: 'Connect with researchers, students, and professionals from around the world' },
@@ -250,7 +250,7 @@ const AboutPage = () => {
                 whileHover={{ scale: 1.05 }}
               >
                 {item.icon}
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">{item.title}</h3>
                 <p className="text-gray-600">{item.desc}</p>
               </motion.div>
             ))}

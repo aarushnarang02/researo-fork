@@ -118,7 +118,7 @@ const FAQPage = () => {
   const categories = [...new Set(faqData.map(item => item.category))];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       
       {/* Blue Banner Header */}
@@ -129,7 +129,7 @@ const FAQPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 font-caveat">
+            <h1 className="text-4xl md:text-6xl font-semibold mb-6 font-display">
               Frequently Asked Questions
             </h1>
             <p className="text-lg md:text-xl leading-relaxed max-w-4xl mx-auto">

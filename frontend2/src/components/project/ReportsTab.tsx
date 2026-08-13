@@ -193,7 +193,7 @@ const ReportsTab: React.FC<ReportsTabProps> = ({ project, currentUser }) => {
     );
   };
 
-  const TASK_COLORS = ['#9ca3af', '#3b82f6', '#22c55e'];
+  const TASK_COLORS = ['#B9C4D0', '#2F5A8C', '#12B76A'];
 
   if (loading) {
     return (
@@ -241,13 +241,13 @@ const ReportsTab: React.FC<ReportsTabProps> = ({ project, currentUser }) => {
   const getMilestoneBarColor = (status: string) => {
     switch (status) {
       case 'COMPLETED':
-        return '#22c55e';
+        return '#12B76A';
       case 'IN_PROGRESS':
-        return '#3b82f6';
+        return '#2F5A8C';
       case 'OVERDUE':
-        return '#ef4444';
+        return '#2F5A8C';
       default:
-        return '#9ca3af';
+        return '#B9C4D0';
     }
   };
 
@@ -267,7 +267,7 @@ const ReportsTab: React.FC<ReportsTabProps> = ({ project, currentUser }) => {
           <div>
             <div className="flex items-center space-x-2 mb-2">
               <FileText className="h-6 w-6 text-red-500" />
-              <h2 className="text-xl font-bold text-gray-900">Project Report</h2>
+              <h2 className="text-xl font-semibold text-gray-900">Project Report</h2>
             </div>
             <h3 className="text-lg text-gray-700 mb-1">{project.topic || project.title}</h3>
             <div className="flex items-center space-x-2 text-sm text-gray-500">
@@ -303,7 +303,7 @@ const ReportsTab: React.FC<ReportsTabProps> = ({ project, currentUser }) => {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-medium text-gray-700">Overall Progress</span>
-                  <span className={`text-lg font-bold ${getProgressTextColor(progressData.overallProgress)}`}>
+                  <span className={`text-lg font-semibold ${getProgressTextColor(progressData.overallProgress)}`}>
                     {progressData.overallProgress}%
                   </span>
                 </div>
@@ -322,7 +322,7 @@ const ReportsTab: React.FC<ReportsTabProps> = ({ project, currentUser }) => {
                     <CheckCircle className="h-4 w-4 text-green-500" />
                     <span className="text-sm text-gray-500">Milestones</span>
                   </div>
-                  <p className="text-xl font-bold text-gray-900">
+                  <p className="text-xl font-semibold text-gray-900">
                     {progressData.milestones.completed}
                     <span className="text-sm font-normal text-gray-400">
                       /{progressData.milestones.total}
@@ -334,7 +334,7 @@ const ReportsTab: React.FC<ReportsTabProps> = ({ project, currentUser }) => {
                     <CheckCircle className="h-4 w-4 text-blue-500" />
                     <span className="text-sm text-gray-500">Tasks</span>
                   </div>
-                  <p className="text-xl font-bold text-gray-900">
+                  <p className="text-xl font-semibold text-gray-900">
                     {progressData.tasks.completed}
                     <span className="text-sm font-normal text-gray-400">
                       /{progressData.tasks.total}
@@ -389,12 +389,12 @@ const ReportsTab: React.FC<ReportsTabProps> = ({ project, currentUser }) => {
           {milestoneBarData.length > 0 ? (
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={milestoneBarData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#EDF1F5" />
                 <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} label={{ value: 'Progress %', angle: -90, position: 'insideLeft', style: { fontSize: 12 } }} />
                 <Tooltip
                   formatter={(value: number) => [`${value}%`, 'Progress']}
-                  contentStyle={{ borderRadius: '8px', border: '1px solid #e5e7eb' }}
+                  contentStyle={{ borderRadius: '8px', border: '1px solid #DCE7F3' }}
                 />
                 <Bar dataKey="progress" radius={[4, 4, 0, 0]}>
                   {milestoneBarData.map((entry: any, index: number) => (
@@ -471,19 +471,19 @@ const ReportsTab: React.FC<ReportsTabProps> = ({ project, currentUser }) => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="bg-gray-50 rounded-xl p-4">
                 <p className="text-sm text-gray-500 mb-1">Total Planned</p>
-                <p className="text-xl font-bold text-gray-900">
+                <p className="text-xl font-semibold text-gray-900">
                   ${budgetData.totalPlanned?.toLocaleString() ?? '0'}
                 </p>
               </div>
               <div className="bg-gray-50 rounded-xl p-4">
                 <p className="text-sm text-gray-500 mb-1">Total Actual</p>
-                <p className="text-xl font-bold text-gray-900">
+                <p className="text-xl font-semibold text-gray-900">
                   ${budgetData.totalActual?.toLocaleString() ?? '0'}
                 </p>
               </div>
               <div className="bg-gray-50 rounded-xl p-4">
                 <p className="text-sm text-gray-500 mb-1">Remaining</p>
-                <p className={`text-xl font-bold ${(budgetData.remaining ?? 0) >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                <p className={`text-xl font-semibold ${(budgetData.remaining ?? 0) >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                   ${budgetData.remaining?.toLocaleString() ?? '0'}
                 </p>
               </div>
@@ -495,16 +495,16 @@ const ReportsTab: React.FC<ReportsTabProps> = ({ project, currentUser }) => {
                 <p className="text-sm font-medium text-gray-600 mb-3">Category Breakdown</p>
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={budgetBarData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#EDF1F5" />
                     <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                     <YAxis tick={{ fontSize: 12 }} />
                     <Tooltip
                       formatter={(value: number) => [`$${value.toLocaleString()}`, '']}
-                      contentStyle={{ borderRadius: '8px', border: '1px solid #e5e7eb' }}
+                      contentStyle={{ borderRadius: '8px', border: '1px solid #DCE7F3' }}
                     />
                     <Legend />
-                    <Bar dataKey="planned" name="Planned" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="actual" name="Actual" fill="#ef4444" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="planned" name="Planned" fill="#2F5A8C" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="actual" name="Actual" fill="#2F5A8C" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

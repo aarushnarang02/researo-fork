@@ -46,20 +46,20 @@ interface LeagueData {
 }
 
 const LEAGUE_TIERS = [
-  { name: 'Bronze',   color: '#CD7C2F', bgClass: 'bg-orange-50',   borderClass: 'border-orange-200', textClass: 'text-orange-600',  emoji: '▲', min: 0,    max: 300  },
-  { name: 'Silver',   color: '#6B7280', bgClass: 'bg-gray-50',     borderClass: 'border-gray-200',   textClass: 'text-gray-500',    emoji: '◆', min: 300,  max: 800  },
-  { name: 'Gold',     color: '#D97706', bgClass: 'bg-amber-50',    borderClass: 'border-amber-200',  textClass: 'text-amber-600',   emoji: '★', min: 800,  max: 2000 },
-  { name: 'Platinum', color: '#7C3AED', bgClass: 'bg-violet-50',   borderClass: 'border-violet-200', textClass: 'text-violet-600',  emoji: '✦', min: 2000, max: 5000 },
-  { name: 'Diamond',  color: '#0891B2', bgClass: 'bg-cyan-50',     borderClass: 'border-cyan-200',   textClass: 'text-cyan-600',    emoji: '💎', min: 5000, max: Infinity },
+  { name: 'Bronze',   color: '#D4A017', bgClass: 'bg-orange-50',   borderClass: 'border-orange-200', textClass: 'text-orange-600',  emoji: '▲', min: 0,    max: 300  },
+  { name: 'Silver',   color: '#64768B', bgClass: 'bg-gray-50',     borderClass: 'border-gray-200',   textClass: 'text-gray-500',    emoji: '◆', min: 300,  max: 800  },
+  { name: 'Gold',     color: '#D4A017', bgClass: 'bg-amber-50',    borderClass: 'border-amber-200',  textClass: 'text-amber-600',   emoji: '★', min: 800,  max: 2000 },
+  { name: 'Platinum', color: '#2F5A8C', bgClass: 'bg-violet-50',   borderClass: 'border-violet-200', textClass: 'text-violet-600',  emoji: '✦', min: 2000, max: 5000 },
+  { name: 'Diamond',  color: '#0284C7', bgClass: 'bg-cyan-50',     borderClass: 'border-cyan-200',   textClass: 'text-cyan-600',    emoji: '💎', min: 5000, max: Infinity },
 ];
 
 const PRIMARY_CATS = [
-  { key: 'tasksCompleted',     label: 'Tasks Completed',      icon: '✓', pts: 15, color: '#0891B2', bg: 'bg-cyan-50',    text: 'text-cyan-600'    },
-  { key: 'milestonesCompleted',label: 'Milestones Achieved',  icon: '⚑', pts: 20, color: '#7C3AED', bg: 'bg-violet-50', text: 'text-violet-600'  },
-  { key: 'projectsCompleted',  label: 'Projects Delivered',   icon: '🏁', pts: 50, color: '#059669', bg: 'bg-emerald-50',text: 'text-emerald-600' },
-  { key: 'postsCreated',       label: 'Posts Published',      icon: '✎', pts: 5,  color: '#D97706', bg: 'bg-amber-50',  text: 'text-amber-600'   },
-  { key: 'projectsCreated',    label: 'Projects Created',     icon: '⊕', pts: 30, color: '#DB2777', bg: 'bg-pink-50',   text: 'text-pink-600'    },
-  { key: 'discussionsStarted', label: 'Discussions Started',  icon: '◎', pts: 10, color: '#7C3AED', bg: 'bg-purple-50', text: 'text-purple-600'  },
+  { key: 'tasksCompleted',     label: 'Tasks Completed',      icon: '✓', pts: 15, color: '#0284C7', bg: 'bg-cyan-50',    text: 'text-cyan-600'    },
+  { key: 'milestonesCompleted',label: 'Milestones Achieved',  icon: '⚑', pts: 20, color: '#2F5A8C', bg: 'bg-violet-50', text: 'text-violet-600'  },
+  { key: 'projectsCompleted',  label: 'Projects Delivered',   icon: '🏁', pts: 50, color: '#15803D', bg: 'bg-emerald-50',text: 'text-emerald-600' },
+  { key: 'postsCreated',       label: 'Posts Published',      icon: '✎', pts: 5,  color: '#D4A017', bg: 'bg-amber-50',  text: 'text-amber-600'   },
+  { key: 'projectsCreated',    label: 'Projects Created',     icon: '⊕', pts: 30, color: '#12345C', bg: 'bg-pink-50',   text: 'text-pink-600'    },
+  { key: 'discussionsStarted', label: 'Discussions Started',  icon: '◎', pts: 10, color: '#2F5A8C', bg: 'bg-purple-50', text: 'text-purple-600'  },
 ];
 
 const SECONDARY_CATS = [
@@ -103,7 +103,7 @@ function Avatar({ src, name, size = 44 }: { src: string | null; name: string; si
   const hue = ((name.charCodeAt(0) || 0) * 37 + (name.charCodeAt(name.length - 1) || 0) * 13) % 360;
   if (src) return <img src={src} alt={name} className="rounded-full object-cover flex-shrink-0" style={{ width: size, height: size }} />;
   return (
-    <div className="rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold"
+    <div className="rounded-full flex items-center justify-center flex-shrink-0 text-white font-semibold"
       style={{ width: size, height: size, background: `hsl(${hue},55%,45%)`, fontSize: size * 0.38 }}>
       {(name[0] || '?').toUpperCase()}
     </div>
@@ -111,10 +111,10 @@ function Avatar({ src, name, size = 44 }: { src: string | null; name: string; si
 }
 
 function RankBadge({ rank }: { rank: number }) {
-  if (rank === 1) return <span className="text-[1.5rem]">👑</span>;
-  if (rank === 2) return <span className="text-[1.21rem] font-bold text-gray-400">2nd</span>;
-  if (rank === 3) return <span className="text-[1.21rem] font-bold text-orange-400">3rd</span>;
-  return <span className="text-[1.09rem] font-bold text-gray-400">#{rank}</span>;
+  if (rank === 1) return <span className="text-3xl">👑</span>;
+  if (rank === 2) return <span className="text-2xl font-semibold text-gray-400">2nd</span>;
+  if (rank === 3) return <span className="text-2xl font-semibold text-orange-400">3rd</span>;
+  return <span className="text-lg font-semibold text-gray-400">#{rank}</span>;
 }
 
 function getDaysLeftInWeek() {
@@ -152,7 +152,7 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
   const nextTier = LEAGUE_TIERS[tierIdx + 1];
 
   const TAB_CLASSES = (active: boolean) =>
-    `px-6 py-2.5 rounded-xl text-[1.13rem] font-semibold transition-all cursor-pointer border-0 outline-none ${
+    `px-6 py-2.5 rounded-xl text-2xl font-semibold transition-all cursor-pointer border-0 outline-none ${
       active
         ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-sm'
         : 'bg-white text-gray-500 hover:bg-amber-50 hover:text-amber-600'
@@ -163,7 +163,7 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-500 mx-auto mb-4" />
-          <p className="text-[1.13rem] text-gray-500 font-medium">Crunching your stats…</p>
+          <p className="text-2xl text-gray-500 font-medium">Crunching your stats…</p>
         </div>
       </div>
     );
@@ -174,7 +174,7 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
 
       {/* ── Hero ── */}
       <div className="bg-white rounded-3xl shadow-sm border border-amber-100 overflow-hidden">
-        <div className="h-1.5 w-full" style={{ background: 'linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e)' }} />
+        <div className="h-1.5 w-full" style={{ background: 'linear-gradient(90deg, #2F5A8C, #12345C, #D4A017, #12B76A)' }} />
 
         <div className="p-8 md:p-10">
           <div className="flex flex-wrap items-center gap-8">
@@ -182,19 +182,19 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
             {/* Score donut */}
             <div className="relative flex-shrink-0" style={{ width: 148, height: 148 }}>
               <svg width="148" height="148" style={{ transform: 'rotate(-90deg)' }}>
-                <circle cx="74" cy="74" r="62" fill="none" stroke="#F3F4F6" strokeWidth="11" />
+                <circle cx="74" cy="74" r="62" fill="none" stroke="#EFF4FA" strokeWidth="11" />
                 <circle cx="74" cy="74" r="62" fill="none"
-                  stroke="#ef4444" strokeWidth="11" strokeLinecap="round"
+                  stroke="#2F5A8C" strokeWidth="11" strokeLinecap="round"
                   strokeDasharray={`${2 * Math.PI * 62}`}
                   strokeDashoffset={`${2 * Math.PI * 62 * (1 - leagueProgress)}`}
                   style={{ transition: 'stroke-dashoffset 1.4s cubic-bezier(0.34,1.56,0.64,1)' }}
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-3xl font-extrabold text-gray-800 leading-none">
+                <span className="text-3xl font-semibold text-gray-800 leading-none">
                   {loadingScore ? '…' : <AnimatedNumber target={score} />}
                 </span>
-                <span className="text-[0.92rem] text-gray-400 font-semibold uppercase tracking-wide mt-0.5">pts</span>
+                <span className="text-base text-gray-400 font-semibold uppercase tracking-wide mt-0.5">pts</span>
               </div>
             </div>
 
@@ -203,20 +203,20 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
               {/* League badge */}
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border mb-3"
                 style={{ background: `${league.color}15`, borderColor: `${league.color}44` }}>
-                <span className="text-[1.21rem]">{league.emoji}</span>
-                <span className="text-[1.09rem] font-bold" style={{ color: league.color }}>{league.name} League</span>
+                <span className="text-2xl">{league.emoji}</span>
+                <span className="text-lg font-semibold" style={{ color: league.color }}>{league.name} League</span>
               </div>
 
-              <h2 className="text-[1.5rem] font-extrabold text-gray-800 mb-1 truncate">
+              <h2 className="text-3xl font-semibold text-gray-800 mb-1 truncate">
                 {currentUser?.fullName || currentUser?.companyName || 'Researcher'}
               </h2>
-              <p className="text-[1.09rem] text-gray-400 capitalize mb-5">
+              <p className="text-lg text-gray-400 capitalize mb-5">
                 {userRole} · {leagueData ? `#${leagueData.myRank} in your league this week` : 'Loading rank…'}
               </p>
 
               {/* Progress bar */}
               <div>
-                <div className="flex justify-between text-[0.92rem] mb-2">
+                <div className="flex justify-between text-base mb-2">
                   <span className="text-gray-400 font-medium">{score} / {league.max === Infinity ? '∞' : league.max} pts</span>
                   <span className="font-semibold" style={{ color: league.color }}>
                     {nextTier ? `${nextTier.min - score} pts to ${nextTier.name}` : 'Max tier! 🎉'}
@@ -226,7 +226,7 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
                   <div className="h-full rounded-full transition-all duration-[1400ms] ease-out"
                     style={{
                       width: `${leagueProgress * 100}%`,
-                      background: 'linear-gradient(90deg, #ef4444, #f97316)',
+                      background: 'linear-gradient(90deg, #2F5A8C, #12345C)',
                     }} />
                 </div>
               </div>
@@ -235,10 +235,10 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
             {/* Quick stat grid */}
             <div className="grid grid-cols-2 gap-3 flex-shrink-0">
               {[
-                { label: 'Primary',  value: (scoreData?.primaryScore ?? 0).toLocaleString(),      color: '#ef4444' },
-                { label: 'Bonus',    value: (scoreData?.secondaryScore ?? 0).toLocaleString(),    color: '#0891B2' },
+                { label: 'Primary',  value: (scoreData?.primaryScore ?? 0).toLocaleString(),      color: '#2F5A8C' },
+                { label: 'Bonus',    value: (scoreData?.secondaryScore ?? 0).toLocaleString(),    color: '#0284C7' },
                 { label: 'Rank',     value: leagueData ? `#${leagueData.myRank}` : '–',           color: league.color },
-                { label: 'Week',     value: leagueData ? `W${leagueData.weekNum % 52 + 1}` : '–', color: '#7C3AED' },
+                { label: 'Week',     value: leagueData ? `W${leagueData.weekNum % 52 + 1}` : '–', color: '#2F5A8C' },
               ].map(({ label, value, color }, index) => (
                 <motion.div
                   key={label}
@@ -247,8 +247,8 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
                   transition={{ duration: 0.35, delay: index * 0.07, type: 'spring', stiffness: 260, damping: 20 }}
                   className="bg-gray-50 rounded-xl px-5 py-3.5 text-center border border-gray-100 min-w-[90px]"
                 >
-                  <div className="text-[1.21rem] font-extrabold" style={{ color }}>{value}</div>
-                  <div className="text-[0.92rem] text-gray-400 font-semibold uppercase tracking-wide mt-0.5">{label}</div>
+                  <div className="text-2xl font-semibold" style={{ color }}>{value}</div>
+                  <div className="text-base text-gray-400 font-semibold uppercase tracking-wide mt-0.5">{label}</div>
                 </motion.div>
               ))}
             </div>
@@ -270,21 +270,25 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
         <div className="space-y-7">
 
           {/* Row 1: Primary Score (left, wider) + League Tiers (right) */}
-          <div className="grid grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 gap-7 lg:grid-cols-3">
 
             {/* Primary Score — spans 2/3 */}
-            <div className="col-span-2 bg-white rounded-3xl shadow-sm border border-amber-100 p-7">
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <h3 className="text-[1.21rem] font-bold text-gray-800">Primary Score</h3>
-                  <p className="text-[0.92rem] text-gray-400 mt-0.5">Direct contributions — full point value</p>
+            <div className="lg:col-span-2 bg-white rounded-3xl shadow-sm border border-amber-100 p-7">
+              <div className="flex items-start justify-between gap-4 mb-6">
+                <div className="min-w-0">
+                  <h3 className="text-2xl font-semibold text-gray-800">Primary Score</h3>
+                  <p className="text-base text-gray-400 mt-0.5">Direct contributions — full point value</p>
                 </div>
-                <div className="bg-amber-50 text-amber-600 rounded-xl px-5 py-2 text-[1.09rem] font-extrabold border border-amber-100">
+                <div className="shrink-0 whitespace-nowrap bg-amber-50 text-amber-600 rounded-xl px-5 py-2 text-lg font-semibold border border-amber-100">
                   {(scoreData?.primaryScore ?? 0).toLocaleString()} pts
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 xl:grid-cols-3 gap-4">
+              {/* Two columns, not three. Tailwind breakpoints measure the
+                  viewport, but this panel is two thirds of a column inside
+                  the feed area — at xl the container is still only ~430px,
+                  so grid-cols-3 produced 127px cards that nothing fits in. */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {PRIMARY_CATS.map(cat => {
                   const count = scoreData?.counts[cat.key as keyof ScoreCounts] ?? 0;
                   const pts = count * cat.pts;
@@ -293,19 +297,23 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
                   return (
                     <div key={cat.key}
                       className={`${cat.bg} rounded-2xl p-4 border border-gray-100 hover:-translate-y-0.5 transition-transform cursor-default`}>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-2">
-                          <div className="w-9 h-9 rounded-xl flex items-center justify-center text-[1rem] font-bold"
-                            style={{ background: `${cat.color}20`, color: cat.color }}>
-                            {cat.icon}
-                          </div>
-                          <span className="text-[0.97rem] font-semibold text-gray-700 leading-tight">{cat.label}</span>
+                      {/* min-w-0 is the fix: a flex item defaults to
+                          min-width:auto, so the label refused to shrink below
+                          its text width and pushed out of the card. The icon
+                          gets shrink-0 so it is never squashed instead. */}
+                      <div className="flex items-center gap-2 mb-3 min-w-0">
+                        <div className="w-8 h-8 shrink-0 rounded-lg flex items-center justify-center text-base font-semibold"
+                          style={{ background: `${cat.color}20`, color: cat.color }}>
+                          {cat.icon}
                         </div>
+                        <span className="min-w-0 text-base font-semibold text-gray-700 leading-tight">{cat.label}</span>
                       </div>
-                      <div className="text-[1.21rem] font-extrabold mb-1" style={{ color: cat.color }}>{pts} pts</div>
-                      <div className="flex justify-between text-[0.83rem] text-gray-400 mb-2">
-                        <span>{count} × {cat.pts} pts</span>
-                        <span>{count} done</span>
+                      <div className="text-2xl font-semibold mb-1" style={{ color: cat.color }}>{pts} pts</div>
+                      {/* nowrap keeps each figure on one line; the gap lets
+                          them sit closer rather than wrapping mid phrase. */}
+                      <div className="flex items-baseline justify-between gap-2 text-xs text-gray-400 mb-2">
+                        <span className="whitespace-nowrap">{count} × {cat.pts} pts</span>
+                        <span className="whitespace-nowrap">{count} done</span>
                       </div>
                       <div className="h-2 rounded-full bg-white/80 overflow-hidden">
                         <div className="h-full rounded-full transition-all duration-700"
@@ -318,35 +326,52 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
             </div>
 
             {/* League Tiers — spans 1/3 */}
-            <div className="col-span-1 bg-white rounded-3xl shadow-sm border border-amber-100 p-7">
-              <h3 className="text-[1.21rem] font-bold text-gray-800 mb-6">League Tiers</h3>
-              <div className="space-y-3">
+            {/* Tighter padding than the Primary Score panel. This column is
+                a third of ~562px, so every 4px of padding is 4px the text
+                does not get. */}
+            {/* flex column so the tier list can absorb the height the grid
+                gives this panel. It stretches to match the taller Primary
+                Score column, which previously left 164px of dead white
+                space below Bronze. */}
+            <div className="bg-white rounded-3xl shadow-sm border border-amber-100 p-5 flex flex-col">
+              <h3 className="text-2xl font-semibold text-gray-800">League Tiers</h3>
+              {/* "pts" stated once here so each row can drop the suffix and
+                  keep its range on one line. */}
+              <p className="text-xs text-gray-400 mt-0.5 mb-4">Points required</p>
+              <div className="flex-1 flex flex-col gap-2">
                 {[...LEAGUE_TIERS].reverse().map(tier => {
                   const isCurrent = tier.name === league.name;
                   return (
                     <div key={tier.name}
-                      className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-all ${
+                      className={`flex-1 flex items-center gap-2 p-2 rounded-2xl border transition-all ${
                         isCurrent ? `${tier.bgClass} ${tier.borderClass}` : 'border-gray-100 hover:bg-gray-50'
                       }`}>
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center text-[1.09rem] flex-shrink-0 ${tier.bgClass}`}>
+                      <div className={`w-7 h-7 rounded-full flex items-center justify-center text-sm shrink-0 ${tier.bgClass}`}>
                         {tier.emoji}
                       </div>
                       <div className="flex-1 min-w-0">
+                        {/* Wraps rather than truncates: at 75px the name and
+                            the YOU pill cannot share a line, and clipping a
+                            six letter tier name to "Bronz…" is worse than
+                            letting the pill drop below it. */}
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className={`text-[0.97rem] font-bold ${isCurrent ? tier.textClass : 'text-gray-700'}`}>
+                          <span className={`text-base font-semibold ${isCurrent ? tier.textClass : 'text-gray-700'}`}>
                             {tier.name}
                           </span>
                           {isCurrent && (
-                            <span className="text-[0.75rem] font-bold text-white px-1.5 py-0.5 rounded-full"
+                            <span className="shrink-0 text-[10px] font-semibold leading-none text-white px-1.5 py-0.5 rounded-full"
                               style={{ background: tier.color }}>YOU</span>
                           )}
                         </div>
-                        <div className="text-[0.83rem] text-gray-400">
-                          {tier.min}+{tier.max !== Infinity ? `–${tier.max}` : ''} pts
+                        {/* "+" means "and above", so pairing it with an upper
+                            bound contradicted itself: "2000+–5000". Only the
+                            open ended top tier gets the plus. */}
+                        <div className="text-xs text-gray-400 whitespace-nowrap">
+                          {tier.max === Infinity ? `${tier.min}+` : `${tier.min}–${tier.max}`}
                         </div>
                         {isCurrent && (
-                          <div className="text-[0.83rem] font-semibold mt-0.5" style={{ color: tier.color }}>
-                            {score} pts · {Math.round(leagueProgress * 100)}% through
+                          <div className="text-xs font-semibold whitespace-nowrap" style={{ color: tier.color }}>
+                            {score} pts · {Math.round(leagueProgress * 100)}%
                           </div>
                         )}
                       </div>
@@ -361,10 +386,10 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
           <div className="bg-white rounded-3xl shadow-sm border border-amber-100 p-7">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="text-[1.21rem] font-bold text-gray-800">Participation Bonus</h3>
-                <p className="text-[0.92rem] text-gray-400 mt-0.5">Collaboration & community — 50% point value</p>
+                <h3 className="text-2xl font-semibold text-gray-800">Participation Bonus</h3>
+                <p className="text-base text-gray-400 mt-0.5">Collaboration & community — 50% point value</p>
               </div>
-              <div className="bg-cyan-50 text-cyan-600 rounded-xl px-5 py-2 text-[1.09rem] font-extrabold border border-cyan-100">
+              <div className="bg-cyan-50 text-cyan-600 rounded-xl px-5 py-2 text-lg font-semibold border border-cyan-100">
                 {(scoreData?.secondaryScore ?? 0).toLocaleString()} pts
               </div>
             </div>
@@ -377,11 +402,11 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
                 return (
                   <div key={cat.key}
                     className="bg-gray-50 rounded-2xl p-5 border border-gray-100 hover:-translate-y-0.5 transition-transform cursor-default">
-                    <div className="text-[1.5rem] mb-2.5">{cat.icon}</div>
-                    <div className="text-[1.09rem] font-semibold text-gray-700 mb-1.5">{cat.label}</div>
-                    <div className="text-[1.5rem] font-extrabold text-gray-800 mb-1.5">{count}</div>
-                    <div className="text-[0.92rem] text-gray-400">
-                      {raw} raw → <span className={`font-bold ${cat.text}`}>+{final} pts</span>
+                    <div className="text-3xl mb-2.5">{cat.icon}</div>
+                    <div className="text-lg font-semibold text-gray-700 mb-1.5">{cat.label}</div>
+                    <div className="text-3xl font-semibold text-gray-800 mb-1.5">{count}</div>
+                    <div className="text-base text-gray-400">
+                      {raw} raw → <span className={`font-semibold ${cat.text}`}>+{final} pts</span>
                     </div>
                   </div>
                 );
@@ -396,33 +421,33 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
         <div className="bg-white rounded-3xl shadow-sm border border-amber-100 p-7">
           <div className="flex items-center justify-between mb-7">
             <div>
-              <h3 className="text-[1.21rem] font-bold text-gray-800">
+              <h3 className="text-2xl font-semibold text-gray-800">
                 {league.emoji} {league.name} League
               </h3>
-              <p className="text-[0.92rem] text-gray-400 mt-0.5">
+              <p className="text-base text-gray-400 mt-0.5">
                 20 researchers competing this week — {getDaysLeftInWeek()} days left
               </p>
             </div>
             {leagueData && (
               <div className="text-center px-5 py-3 rounded-2xl border"
                 style={{ background: `${league.color}12`, borderColor: `${league.color}40` }}>
-                <div className="text-[1.5rem] font-extrabold" style={{ color: league.color }}>
+                <div className="text-3xl font-semibold" style={{ color: league.color }}>
                   #{leagueData.myRank}
                 </div>
-                <div className="text-[0.92rem] text-gray-400 font-semibold uppercase tracking-wide">Your Rank</div>
+                <div className="text-base text-gray-400 font-semibold uppercase tracking-wide">Your Rank</div>
               </div>
             )}
           </div>
 
           {loadingLeague ? (
-            <div className="text-center py-12 text-[1.13rem] text-gray-400">Loading league…</div>
+            <div className="text-center py-12 text-2xl text-gray-400">Loading league…</div>
           ) : leagueData ? (
             <div className="space-y-2">
               {leagueData.members.map((member, idx) => {
                 const isMe = member.isCurrentUser;
                 const topScore = leagueData.members[0]?.score || 1;
                 const bar = member.score / topScore;
-                const podiumColor = idx === 0 ? '#D97706' : idx === 1 ? '#6B7280' : idx === 2 ? '#CD7C2F' : '#ef4444';
+                const podiumColor = idx === 0 ? '#D4A017' : idx === 1 ? '#64768B' : idx === 2 ? '#D4A017' : '#2F5A8C';
 
                 return (
                   <motion.div key={member.id}
@@ -444,34 +469,34 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1.5">
-                        <span className={`text-[1.09rem] font-semibold truncate ${isMe ? 'text-amber-600' : 'text-gray-800'}`}>
+                        <span className={`text-lg font-semibold truncate ${isMe ? 'text-amber-600' : 'text-gray-800'}`}>
                           {isMe ? `${member.name} (You)` : member.name}
                         </span>
-                        <span className="text-[0.92rem] text-gray-300 capitalize flex-shrink-0">{member.role}</span>
+                        <span className="text-base text-gray-300 capitalize flex-shrink-0">{member.role}</span>
                       </div>
                       <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
                         <div className="h-full rounded-full transition-all duration-500"
                           style={{
                             width: `${bar * 100}%`,
                             background: isMe
-                              ? 'linear-gradient(90deg, #ef4444, #f97316)'
+                              ? 'linear-gradient(90deg, #2F5A8C, #12345C)'
                               : podiumColor,
                           }} />
                       </div>
                     </div>
 
                     <div className="text-right flex-shrink-0">
-                      <div className={`text-[1.09rem] font-extrabold ${isMe ? 'text-amber-600' : 'text-gray-700'}`}>
+                      <div className={`text-lg font-semibold ${isMe ? 'text-amber-600' : 'text-gray-700'}`}>
                         {member.score.toLocaleString()}
                       </div>
-                      <div className="text-[0.92rem] text-gray-300">pts</div>
+                      <div className="text-base text-gray-300">pts</div>
                     </div>
                   </motion.div>
                 );
               })}
             </div>
           ) : (
-            <p className="text-center text-[1.13rem] text-gray-400 py-10">League data unavailable.</p>
+            <p className="text-center text-2xl text-gray-400 py-10">League data unavailable.</p>
           )}
         </div>
       )}
@@ -480,8 +505,8 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
       {view === 'achievements' && (
         <div className="bg-white rounded-3xl shadow-sm border border-amber-100 p-7">
           <div className="mb-6">
-            <h3 className="text-[1.21rem] font-bold text-gray-800">Achievements</h3>
-            <p className="text-[0.92rem] text-gray-400 mt-0.5">
+            <h3 className="text-2xl font-semibold text-gray-800">Achievements</h3>
+            <p className="text-base text-gray-400 mt-0.5">
               {ACHIEVEMENTS.filter(a => (scoreData?.counts[a.key as keyof ScoreCounts] ?? 0) >= a.threshold).length} / {ACHIEVEMENTS.length} unlocked
             </p>
           </div>
@@ -506,17 +531,17 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
                   <div className={`text-4xl transition-all ${unlocked ? '' : 'grayscale'}`}>
                     {ach.icon}
                   </div>
-                  <div className="text-[0.92rem] font-bold text-gray-800">{ach.label}</div>
-                  <div className="text-[0.92rem] text-gray-400">{ach.desc}</div>
+                  <div className="text-base font-semibold text-gray-800">{ach.label}</div>
+                  <div className="text-base text-gray-400">{ach.desc}</div>
 
                   {unlocked && (
-                    <div className="text-[0.92rem] font-bold text-amber-500 bg-amber-50 rounded-full px-2.5 py-0.5 border border-amber-200">
+                    <div className="text-base font-semibold text-amber-500 bg-amber-50 rounded-full px-2.5 py-0.5 border border-amber-200">
                       ✓ Unlocked
                     </div>
                   )}
 
                   <div className="w-full space-y-1">
-                    <div className="flex justify-between text-[0.92rem] text-gray-300">
+                    <div className="flex justify-between text-base text-gray-300">
                       <span>{count}</span><span>{ach.threshold}</span>
                     </div>
                     <div className="h-2 rounded-full bg-gray-200 overflow-hidden">
@@ -524,8 +549,8 @@ export default function ModernAnalyticsSection({ currentUser }: Props) {
                         style={{
                           width: `${pct * 100}%`,
                           background: unlocked
-                            ? 'linear-gradient(90deg, #ef4444, #f97316)'
-                            : '#D1D5DB',
+                            ? 'linear-gradient(90deg, #2F5A8C, #12345C)'
+                            : '#BBCEE4',
                         }} />
                     </div>
                   </div>

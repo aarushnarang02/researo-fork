@@ -31,27 +31,27 @@ const MOCK_CARDS = [
   {
     type: 'LAB REPORT',
     icon: FlaskConical,
-    iconColor: '#7C3AED',
-    iconBg: '#EDE9FE',
+    iconColor: '#2F5A8C',
+    iconBg: '#EFF4FA',
     title: 'Graphene Superconductivity at 40K',
     excerpt: 'Preliminary data from the CERN cluster suggests a 15% increase in phase stability...',
     meta: 'Applied Physics Lab',
-    metaColor: '#06B6D4',
+    metaColor: '#0284C7',
     action: null,
-    accentBar: '#7C3AED',
+    accentBar: '#2F5A8C',
     timestamp: '2h ago',
   },
   {
     type: 'UPCOMING',
     icon: Calendar,
-    iconColor: '#C026D3',
-    iconBg: '#FAE8FF',
+    iconColor: '#12345C',
+    iconBg: '#EFF4FA',
     title: 'Global AI Ethics Summit',
     excerpt: 'Join Dr. Aris for a keynote presentation on algorithmic transparency next Tuesday.',
     meta: null,
     metaColor: null,
     action: 'Add to Calendar',
-    accentBar: '#C026D3',
+    accentBar: '#12345C',
     timestamp: '5h ago',
   },
 ];
@@ -182,7 +182,7 @@ const V3HomeTab = ({ currentUser, theme }: V3HomeTabProps) => {
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = 'none';
               const parent = (e.target as HTMLImageElement).parentElement;
-              if (parent) parent.style.background = 'linear-gradient(135deg,#1a1030,#2d1f5e)';
+              if (parent) parent.style.background = 'linear-gradient(135deg,#0D1B2A,#12345C)';
             }}
           />
           {/* Gradient overlay */}
@@ -210,7 +210,7 @@ const V3HomeTab = ({ currentUser, theme }: V3HomeTabProps) => {
                     const el = e.target as HTMLImageElement;
                     el.style.display = 'none';
                     const p = el.parentElement;
-                    if (p) { p.style.background = 'linear-gradient(135deg,#7C3AED,#06B6D4)'; p.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:12px">E</div>`; }
+                    if (p) { p.style.background = 'linear-gradient(135deg,#2F5A8C,#0284C7)'; p.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:12px">E</div>`; }
                   }}
                 />
               </div>
@@ -241,9 +241,9 @@ const V3HomeTab = ({ currentUser, theme }: V3HomeTabProps) => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
             <button
               onClick={() => setFeaturedLiked(!featuredLiked)}
-              style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'transparent', border: 'none', cursor: 'pointer', color: featuredLiked ? '#EF4444' : theme.textMuted, fontSize: '13px', fontWeight: 500, padding: 0, fontFamily: 'inherit' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'transparent', border: 'none', cursor: 'pointer', color: featuredLiked ? '#2F5A8C' : theme.textMuted, fontSize: '13px', fontWeight: 500, padding: 0, fontFamily: 'inherit' }}
             >
-              <Heart size={16} fill={featuredLiked ? '#EF4444' : 'none'} />
+              <Heart size={16} fill={featuredLiked ? '#2F5A8C' : 'none'} />
               {MOCK_FEATURED.likes}
             </button>
             <button style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'transparent', border: 'none', cursor: 'pointer', color: theme.textMuted, fontSize: '13px', fontWeight: 500, padding: 0, fontFamily: 'inherit' }}>

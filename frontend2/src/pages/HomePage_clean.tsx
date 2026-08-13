@@ -35,7 +35,7 @@ const HomePage = () => {
   }, [heroImages.length]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       
       <main className="pt-20">
@@ -67,7 +67,7 @@ const HomePage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
             >
-              <h1 className="text-5xl md:text-7xl font-bold mb-6 font-caveat">
+              <h1 className="text-5xl md:text-7xl font-semibold mb-6 font-display">
                 Welcome to {APP_NAME}
               </h1>
               <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">
@@ -78,13 +78,13 @@ const HomePage = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button 
                   onClick={() => setIsAuthModalOpen(true)}
-                  className="bg-white text-red-600 hover:bg-gray-100 font-bold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105"
+                  className="bg-white text-red-600 hover:bg-gray-100 font-semibold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105"
                 >
                   Get Started Today
                 </button>
                 <Link 
                   to="/about" 
-                  className="border-2 border-white text-white hover:bg-white hover:text-red-600 font-bold py-4 px-8 rounded-lg transition-all duration-300"
+                  className="border-2 border-white text-white hover:bg-white hover:text-red-600 font-semibold py-4 px-8 rounded-lg transition-all duration-300"
                 >
                   Learn More
                 </Link>
@@ -97,7 +97,7 @@ const HomePage = () => {
         <section className="py-20 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-800">
+              <h2 className="text-4xl md:text-5xl font-semibold mb-6 text-slate-800">
                 Why Choose {APP_NAME}?
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -147,7 +147,7 @@ const HomePage = () => {
                   className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
                 >
                   <div className="mb-6">{feature.icon}</div>
-                  <h3 className="text-2xl font-bold mb-4 text-slate-800">{feature.title}</h3>
+                  <h3 className="text-2xl font-semibold mb-4 text-slate-800">{feature.title}</h3>
                   <p className="text-gray-600 leading-relaxed">{feature.description}</p>
                 </motion.div>
               ))}
@@ -165,7 +165,7 @@ const HomePage = () => {
               viewport={{ once: true }}
               className="text-white"
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              <h2 className="text-4xl md:text-5xl font-semibold mb-6">
                 Ready to Start Your Research Journey?
               </h2>
               <p className="text-xl mb-8 opacity-90">
@@ -174,13 +174,13 @@ const HomePage = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button 
                   onClick={() => setIsAuthModalOpen(true)}
-                  className="bg-white text-red-600 hover:bg-gray-100 font-bold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105"
+                  className="bg-white text-red-600 hover:bg-gray-100 font-semibold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105"
                 >
                   Get Started Free
                 </button>
                 <Link 
                   to="/projects" 
-                  className="border-2 border-white text-white hover:bg-white hover:text-red-600 font-bold py-4 px-8 rounded-lg transition-all duration-300"
+                  className="border-2 border-white text-white hover:bg-white hover:text-red-600 font-semibold py-4 px-8 rounded-lg transition-all duration-300"
                 >
                   Explore Projects
                 </Link>

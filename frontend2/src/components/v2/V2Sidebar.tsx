@@ -103,14 +103,14 @@ const V2Sidebar = ({
   ];
 
   // Theme tokens
-  const bg = isDark ? 'bg-[#0d1117] border-white/[0.07]' : 'bg-white border-gray-200';
+  const bg = isDark ? 'bg-[#0D1B2A] border-white/[0.07]' : 'bg-white border-gray-200';
   const itemColor = isDark ? 'text-gray-400' : 'text-gray-500';
   const itemTextColor = isDark ? 'text-gray-200' : 'text-gray-700';
   const hoverBg = isDark ? 'hover:bg-white/[0.05]' : 'hover:bg-gray-100';
   const activeBg = isDark ? 'bg-violet-500/[0.15]' : 'bg-violet-50';
   const activeText = isDark ? 'text-violet-400' : 'text-violet-700';
   const divider = isDark ? 'border-white/[0.07]' : 'border-gray-200';
-  const dropdownBg = isDark ? 'bg-[#1a2035] border-white/10 shadow-2xl' : 'bg-white border-gray-200 shadow-lg';
+  const dropdownBg = isDark ? 'bg-[#0D2340] border-white/10 shadow-2xl' : 'bg-white border-gray-200 shadow-lg';
   const dropdownItem = isDark ? 'text-gray-300 hover:bg-white/[0.05]' : 'text-gray-700 hover:bg-gray-50';
 
   return (
@@ -128,7 +128,7 @@ const V2Sidebar = ({
                 className="h-7 w-7"
                 onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
               />
-              <span className={`font-bold text-base ${isDark ? 'text-white' : 'text-gray-900'}`}>Researo</span>
+              <span className={`font-semibold text-base ${isDark ? 'text-white' : 'text-gray-900'}`}>Researo</span>
             </div>
             <button
               onClick={onToggleExpanded}
@@ -166,7 +166,7 @@ const V2Sidebar = ({
               <div className="relative flex-shrink-0">
                 <Icon className="h-5 w-5" />
                 {item.badge !== undefined && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-violet-600 text-white text-[9px] font-bold px-1 rounded-full min-w-[16px] text-center leading-4">
+                  <span className="absolute -top-1.5 -right-1.5 bg-violet-600 text-white text-xs font-semibold px-1 rounded-full min-w-4 text-center leading-4">
                     {item.badge > 99 ? '99+' : item.badge}
                   </span>
                 )}
