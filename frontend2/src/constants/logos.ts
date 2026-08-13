@@ -2,20 +2,24 @@
 // Update these paths to match your actual logo files
 
 export const LOGO_PATHS = {
-  // SVG logo (preferred)
+  // Tiled mark. Self contained, so it reads on light and dark alike.
   SVG: '/logo.svg',
 
-  // Main logo parts (like homepage)
+  // Transparent variant for dark surfaces such as the dashboard rail.
+  MARK: '/logo-mark.svg',
+
+  // The white variant is now the transparent vector mark.
+  WHITE: '/logo-mark.svg',
+
+  // Legacy raster parts. Superseded by the vector mark above, kept only
+  // because the V2 and V3 screens still reference them directly.
   LEFT: '/logo-left.png',
   RIGHT: '/logo-right.png',
-
-  // Full logos
   FULL: '/logo.png',
-  WHITE: '/White.png',
 
-  // Fallback colors for when images fail to load
+  // Fallback for when images fail to load
   FALLBACK_GRADIENT: 'researo-gradient',
-  FALLBACK_TEXT: 'R'
+  FALLBACK_TEXT: 'Re'
 } as const;
 
 // Logo size configurations
